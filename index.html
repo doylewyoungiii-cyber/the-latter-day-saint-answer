@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<title>The Latter-day Saint Answer · 5.11</title>
+<title>The Latter-day Saint Answer · 5.12</title>
 <style>
 :root{--navy:#102b46;--navy2:#173c5d;--blue:#28618a;--gold:#c5a15b;--cream:#f7f5ef;--paper:#fffefa;--ink:#1c2d3a;--muted:#687783;--line:#d9e0e4;--pale:#eaf0f3;--red:#8c302b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -16,6 +16,17 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 @media(max-width:520px){.wrap{padding:15px 12px 40px}.head{padding:14px 13px}.panel{padding:16px}.hero{padding:25px 19px}.sidecol{display:block}.sidecard{margin-bottom:12px}.bubble{max-width:100%}.counter{margin-left:0;width:100%}}
 
 .assignment-chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}.assignment-chat .bubble{max-width:100%}.notes-area{min-height:180px}.readerhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#edf2f4;border-left:3px solid var(--gold);margin:12px 0}.readerhead a{font-size:13px;font-weight:750;color:#205d86}#scriptureReader{display:block;width:100%;height:620px;border:1px solid var(--line);background:#fff}
+
+.account-panel{border-top-color:var(--gold)}
+.account-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.account-heading h2{margin-bottom:6px}
+.account-badge{background:#edf2f4;color:var(--navy);border:1px solid var(--line);padding:7px 11px;font-size:12px;font-weight:800}
+.account-badge.signed-in{background:#e8f3ec;border-color:#b8d5c2;color:#205b37}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auth-grid input{width:100%;padding:12px;border:1px solid #bdcbd4;background:#fff;color:var(--ink);font:inherit;border-radius:2px}
+.auth-grid input:focus{outline:3px solid #b9d6e8;outline-offset:2px}
+@media(max-width:600px){.auth-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -26,6 +37,40 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 </div></header>
 <nav class="topnav"><div class="topnavin"><a href="#bishops-office">Bishop's Office</a><a href="#classroom">Bishop's Classroom</a><a href="#notes">Notes</a><a href="#study-room">Theological Study Room</a><a href="#scripture-library">Source Method</a></div></nav>
 <main class="wrap">
+
+<section class="panel account-panel" id="account">
+  <div class="account-heading">
+    <div>
+      <div class="eyebrow" style="color:#98783d">Personal account</div>
+      <h2>Sign in or create an account</h2>
+      <p class="intro">Create an account to establish your own sign-in. Account synchronization and private cloud storage will be connected in the next integration step.</p>
+    </div>
+    <div id="accountBadge" class="account-badge">Not signed in</div>
+  </div>
+  <div id="authForm">
+    <div class="auth-grid">
+      <div>
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+      </div>
+      <div>
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="signInBtn" type="button" disabled>Sign in</button>
+      <button class="secondary" id="createAccountBtn" type="button" disabled>Create account</button>
+      <button class="secondary" id="resetPasswordBtn" type="button" disabled>Send password-reset email</button>
+    </div>
+  </div>
+  <div id="signedInPanel" class="hidden">
+    <p class="small" style="margin:8px 0 12px">Signed in as <strong id="signedInEmail"></strong></p>
+    <button class="secondary" id="signOutBtn" type="button">Sign out</button>
+  </div>
+  <p id="authStatus" class="status" role="status" aria-live="polite">Connecting to Firebase Authentication…</p>
+  <p class="small">For now, this step adds account creation, sign-in, password recovery, and sign-out. Your existing notes and classroom progress are not yet synced to this account, and the AI service is not yet restricted to signed-in users.</p>
+</section>
 <section class="hero">
 <div class="eyebrow">A place to think, study, and grow</div>
 <h1>Faith deserves thoughtful answers.</h1>
@@ -248,4 +293,168 @@ document.getElementById('churchQuery').addEventListener('keydown',e=>{if(e.key==
 if(classState.active){for(const c of COURSES){const found=c.lessons.find(l=>l.id===classState.active);if(found){courseSelect.value=c.id;refreshLessons();lessonSelect.value=found.id;document.getElementById('lessonOutput').style.display='block';document.getElementById('lessonText').textContent=classState.lessonText||'Your saved lesson is not available in this browser session. You can teach it again using the button above.';document.getElementById('assignmentArea').classList.remove('hidden');renderAssignmentHistory();if(classState.assessment===found.id){document.getElementById('completeLesson').classList.remove('hidden');}break;}}}
 renderHistory();
 </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAC_VYt90vB98jRgtThCx3UU8gtSFJsSgE",
+  authDomain: "latter-day-answers.firebaseapp.com",
+  projectId: "latter-day-answers",
+  storageBucket: "latter-day-answers.firebasestorage.app",
+  messagingSenderId: "921197781557",
+  appId: "1:921197781557:web:a619eae687494be4ff077c"
+};
+
+const emailField = document.getElementById("authEmail");
+const passwordField = document.getElementById("authPassword");
+const authStatus = document.getElementById("authStatus");
+const authForm = document.getElementById("authForm");
+const signedInPanel = document.getElementById("signedInPanel");
+const accountBadge = document.getElementById("accountBadge");
+const actionButtons = [
+  document.getElementById("signInBtn"),
+  document.getElementById("createAccountBtn"),
+  document.getElementById("resetPasswordBtn")
+];
+
+function showAuthStatus(message, isError = false) {
+  authStatus.textContent = message;
+  authStatus.className = "status" + (isError ? " error" : "");
+}
+function friendlyAuthError(error) {
+  const code = error?.code || "";
+  const messages = {
+    "auth/email-already-in-use": "An account already exists for that email address. Try signing in instead.",
+    "auth/invalid-email": "Enter a valid email address.",
+    "auth/weak-password": "Choose a stronger password with at least 6 characters.",
+    "auth/invalid-credential": "The email address or password is incorrect.",
+    "auth/user-not-found": "No account was found for that email address.",
+    "auth/wrong-password": "The email address or password is incorrect.",
+    "auth/too-many-requests": "Too many attempts. Wait a little while and try again.",
+    "auth/network-request-failed": "The connection failed. Check your internet connection and try again.",
+    "auth/operation-not-allowed": "Email/password sign-in is not enabled in the Firebase project."
+  };
+  return messages[code] || error?.message || "Authentication failed. Please try again.";
+}
+function setBusy(isBusy) {
+  actionButtons.forEach(button => button.disabled = isBusy);
+  document.getElementById("signOutBtn").disabled = isBusy;
+}
+function requireEmail() {
+  const email = emailField.value.trim();
+  if (!email) {
+    showAuthStatus("Enter your email address first.", true);
+    emailField.focus();
+    return null;
+  }
+  return email;
+}
+
+let auth;
+try {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  actionButtons.forEach(button => button.disabled = false);
+  showAuthStatus("Firebase Authentication is ready. Sign in or create your account.");
+} catch (error) {
+  console.error("Firebase initialization failed:", error);
+  showAuthStatus("Firebase could not initialize. Check the web-app configuration and reload this page.", true);
+}
+
+document.getElementById("createAccountBtn").addEventListener("click", async () => {
+  if (!auth) return;
+  const email = requireEmail();
+  if (!email) return;
+  const password = passwordField.value;
+  if (password.length < 6) {
+    showAuthStatus("Choose a password with at least 6 characters.", true);
+    passwordField.focus();
+    return;
+  }
+  setBusy(true);
+  showAuthStatus("Creating your account…");
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    passwordField.value = "";
+    showAuthStatus("Your account has been created and you are signed in.");
+  } catch (error) {
+    showAuthStatus(friendlyAuthError(error), true);
+  } finally {
+    setBusy(false);
+  }
+});
+
+document.getElementById("signInBtn").addEventListener("click", async () => {
+  if (!auth) return;
+  const email = requireEmail();
+  if (!email) return;
+  if (!passwordField.value) {
+    showAuthStatus("Enter your password first.", true);
+    passwordField.focus();
+    return;
+  }
+  setBusy(true);
+  showAuthStatus("Signing in…");
+  try {
+    await signInWithEmailAndPassword(auth, email, passwordField.value);
+    passwordField.value = "";
+    showAuthStatus("You are signed in.");
+  } catch (error) {
+    showAuthStatus(friendlyAuthError(error), true);
+  } finally {
+    setBusy(false);
+  }
+});
+
+document.getElementById("resetPasswordBtn").addEventListener("click", async () => {
+  if (!auth) return;
+  const email = requireEmail();
+  if (!email) return;
+  setBusy(true);
+  showAuthStatus("Sending password-reset email…");
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showAuthStatus("If an account exists for that address, Firebase has sent a password-reset email. Check your inbox and spam folder.");
+  } catch (error) {
+    showAuthStatus(friendlyAuthError(error), true);
+  } finally {
+    setBusy(false);
+  }
+});
+
+document.getElementById("signOutBtn").addEventListener("click", async () => {
+  if (!auth) return;
+  setBusy(true);
+  try {
+    await signOut(auth);
+    showAuthStatus("You have signed out.");
+  } catch (error) {
+    showAuthStatus(friendlyAuthError(error), true);
+  } finally {
+    setBusy(false);
+  }
+});
+
+if (auth) {
+  onAuthStateChanged(auth, user => {
+    const signedIn = Boolean(user);
+    authForm.classList.toggle("hidden", signedIn);
+    signedInPanel.classList.toggle("hidden", !signedIn);
+    accountBadge.textContent = signedIn ? "Signed in" : "Not signed in";
+    accountBadge.classList.toggle("signed-in", signedIn);
+    document.getElementById("signedInEmail").textContent = user?.email || "";
+    if (signedIn) showAuthStatus("You are signed in. Your account is ready.");
+  });
+}
+</script>
+
 </body></html>
