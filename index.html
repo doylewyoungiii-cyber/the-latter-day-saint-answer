@@ -50,7 +50,7 @@ What I would honestly do: Start with one specific boundary and observe what chan
 </main>
 <script>
 'use strict';
-const WORKER_URL='https://latter-day-saint-answer.doyleyoungiii.workers.dev';
+const WORKER_URL='https://latter-day-saint-answer.doylewyoungiii.workers.dev';
 const problem=document.getElementById('problem'),statusBox=document.getElementById('status'),result=document.getElementById('result'),passagesBox=document.getElementById('passages');let voice='member',lastText=result.textContent;
 const STORAGE_KEY='lds-answer-history-v1';
 document.getElementById('member').onclick=()=>setVoice('member');document.getElementById('anyone').onclick=()=>setVoice('anyone');function setVoice(v){voice=v;document.getElementById('member').setAttribute('aria-pressed',String(v==='member'));document.getElementById('anyone').setAttribute('aria-pressed',String(v==='anyone'));}
