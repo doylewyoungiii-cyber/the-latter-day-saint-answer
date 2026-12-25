@@ -36,3 +36,6 @@ IMPORTANT LIMITATIONS
 - Course progress and responses remain in local browser storage on that device.
 - This is independent and unofficial, not affiliated with or endorsed by the Church, and not an actual bishop or ecclesiastical evaluation.
 - Do not share publicly until the smoke tests pass and Cloudflare usage limits are set. Origin checks and rate limiting are abuse controls, not user authentication.
+
+
+Version 5.1 repair: failed conversation requests now restore the user's message in the input box so it is not lost. The Worker and website must be deployed as a matching pair.

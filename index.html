@@ -143,7 +143,13 @@ document.getElementById('submit').onclick=async()=>{
   if(typeof data.answer!=='string')throw new Error(data.error||'The service did not return an answer.');
   addBubble('Bishop’s Office',data.answer);turns.push({role:'user',content:q},{role:'assistant',content:data.answer});turns=turns.slice(-8);renderPassages(data.passages||[]);renderSources(data.sources||[]);
   const first=turns.find(t=>t.role==='user')?.content||'Conversation';let items=[];try{items=JSON.parse(sessionStorage.getItem(KEY)||'[]')}catch{}const title=first.length>54?first.slice(0,51)+'…':first;if(!items.includes(title))items.unshift(title);sessionStorage.setItem(KEY,JSON.stringify(items.slice(0,8)));renderHistory();
- }catch(e){statusBox.className='status error';statusBox.textContent=e.message||'Connection problem. Please try again.';addBubble('Connection notice',e.message||'The service is unavailable.')}
+ }catch(e){
+  // Preserve the user's draft whenever the service rejects or cannot process a request.
+  if(!problem.value.trim()){problem.value=q;problem.dispatchEvent(new Event('input'));}
+  statusBox.className='status error';
+  statusBox.textContent=(e.message||'Connection problem. Please try again.')+' Your message has been restored above; you can retry without retyping.';
+  addBubble('Connection notice',e.message||'The service is unavailable. Your message has been restored in the message box.');
+ }
  finally{busy=false;btn.disabled=false;btn.textContent='Continue conversation';}
 };
 
