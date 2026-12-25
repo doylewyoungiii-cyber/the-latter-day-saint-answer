@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<title>The Latter-day Saint Answer · 5.12</title>
+<title>The Latter-day Saint Answer · 5.13</title>
 <style>
 :root{--navy:#102b46;--navy2:#173c5d;--blue:#28618a;--gold:#c5a15b;--cream:#f7f5ef;--paper:#fffefa;--ink:#1c2d3a;--muted:#687783;--line:#d9e0e4;--pale:#eaf0f3;--red:#8c302b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -27,50 +27,82 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 .auth-grid input:focus{outline:3px solid #b9d6e8;outline-offset:2px}
 @media(max-width:600px){.auth-grid{grid-template-columns:1fr}}
 
+
+/* Version 5.13: dedicated sign-in experience and book-first Bible navigation */
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(circle at 50% 12%,#244a67 0,#102b46 46%,#091a2b 100%)}
+.login-card{width:min(100%,440px);background:#fffefa;padding:38px 38px 28px;border:1px solid #d8c89f;border-top:5px solid var(--gold);box-shadow:0 24px 70px #0005}
+.login-mark{width:44px;height:44px;border:1px solid #c5a15b;border-radius:50%;display:grid;place-items:center;color:#98783d;font-size:24px;margin-bottom:20px}
+.login-kicker{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:#98783d;font-weight:850}
+.login-card h1{font:700 clamp(34px,8vw,43px)/1.05 Georgia,serif;color:var(--navy);margin:12px 0}
+.login-lede{font:15px/1.6 Georgia,serif;color:#63717a;margin:0}
+.login-rule{height:1px;background:linear-gradient(90deg,var(--gold),#e8e1d2);margin:23px 0}
+.login-card label{font-size:12px;margin:14px 0 6px}
+.login-card input{width:100%;padding:13px 14px;border:1px solid #cbd3d7;background:white;color:var(--ink);font:inherit;border-radius:2px}
+.login-card input:focus{outline:3px solid #c8d9e5;outline-offset:1px}
+.login-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.login-primary,.login-secondary{padding:13px 12px;min-height:48px;font-weight:800;cursor:pointer}
+.login-primary{background:var(--navy);border:0;border-bottom:3px solid var(--gold);color:white}
+.login-secondary{background:white;border:1px solid #aabac5;color:var(--navy)}
+.login-primary:disabled,.login-secondary:disabled,.login-link:disabled{opacity:.5;cursor:wait}
+.login-link{display:block;margin:13px auto 0;background:none;border:0;color:#28618a;text-decoration:underline;font:700 12px inherit;cursor:pointer}
+.login-status{min-height:20px;margin:16px 0 0;font-size:12px;color:#63717a;text-align:center}
+.login-error{color:#8c302b;background:#fff0ed;padding:9px}
+.login-foot{border-top:1px solid #e5e0d5;padding-top:15px;margin:22px 0 0;text-align:center;color:#849098;font-size:10px;letter-spacing:.5px}
+.header-signout{margin-left:auto;background:transparent;color:#e9edf0;border:1px solid #ffffff50;padding:8px 12px;font-size:11px;font-weight:750;cursor:pointer}
+.bible-toolbar{max-width:420px;margin:18px 0 22px}
+.bible-toolbar input{width:100%;padding:12px 14px;border:1px solid #bdcbd4;background:white;color:var(--ink);font:inherit}
+.bible-collection{margin:22px 0}
+.bible-collection-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d8dedf;padding:0 0 9px;margin-bottom:12px;color:var(--navy);font:700 19px Georgia,serif}
+.bible-count{font:700 10px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8a969d}
+.bible-book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.bible-book{min-height:76px;text-align:left;background:#fff;border:1px solid #d9e0e4;border-left:3px solid var(--gold);padding:12px 13px;color:var(--navy);font:700 16px Georgia,serif;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.bible-book:hover{transform:translateY(-2px);background:#f7f8f6;border-color:#9eafba}
+.bible-book-count{display:block;margin-top:5px;color:#87939a;font:600 10px system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase}
+.bible-chapter-panel{margin-top:18px;padding:20px;background:#f5f4ef;border:1px solid #e0ddd4}
+.bible-chapter-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bible-chapter-head h3{margin:2px 0 0;color:var(--navy);font:700 27px Georgia,serif}
+.bible-back{background:transparent;border:0;color:#28618a;text-decoration:underline;font:700 12px system-ui,sans-serif;cursor:pointer;padding:8px 0}
+.bible-chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:16px}
+.bible-chapter{height:48px;background:white;border:1px solid #cbd5da;color:var(--navy);font:700 16px Georgia,serif;cursor:pointer}
+.bible-chapter:hover{background:var(--navy);border-color:var(--navy);color:white}
+@media(max-width:520px){.login-card{padding:30px 23px 24px}.login-actions{grid-template-columns:1fr}.headnote{display:none}.bible-book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-mark">✦</div>
+    <div class="login-kicker">A place for study and reflection</div>
+    <h1>The Latter-day<br>Saint Answer</h1>
+    <p class="login-lede">A thoughtful space for scripture, theology, and personal study.</p>
+    <div class="login-rule"></div>
+    <div id="loginFields">
+      <label for="authEmail">Email address</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password">
+      <div class="login-actions">
+        <button class="login-primary" id="signInBtn" type="button" disabled>Sign in</button>
+        <button class="login-secondary" id="createAccountBtn" type="button" disabled>Create account</button>
+      </div>
+      <button class="login-link" id="resetPasswordBtn" type="button" disabled>Forgot your password?</button>
+    </div>
+    <p id="authStatus" class="login-status" role="status" aria-live="polite">Preparing secure sign-in…</p>
+    <p class="login-foot">Independent and unofficial · Your study begins here</p>
+  </div>
+</section>
+<div id="appShell" class="hidden">
+
 <header><div class="head">
 <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M4 19V5h16v14H4Z"/><path d="M12 5v14M7 9h2m6 0h2M7 13h2m6 0h2"/></svg></div>
 <div><div class="brand">The Latter-day Saint Answer</div><div class="tag">Faith · Scripture · Evidence · Thoughtful Counsel</div></div>
-<div class="headnote">AN INDEPENDENT<br>PASTORAL &amp; THEOLOGICAL RESOURCE</div>
+<div class="headnote">AN INDEPENDENT<br>PASTORAL &amp; THEOLOGICAL RESOURCE</div><button id="signOutBtn" class="header-signout" type="button">Sign out</button>
 </div></header>
 <nav class="topnav"><div class="topnavin"><a href="#bishops-office">Bishop's Office</a><a href="#classroom">Bishop's Classroom</a><a href="#notes">Notes</a><a href="#study-room">Theological Study Room</a><a href="#scripture-library">Source Method</a></div></nav>
 <main class="wrap">
 
-<section class="panel account-panel" id="account">
-  <div class="account-heading">
-    <div>
-      <div class="eyebrow" style="color:#98783d">Personal account</div>
-      <h2>Sign in or create an account</h2>
-      <p class="intro">Create an account to establish your own sign-in. Account synchronization and private cloud storage will be connected in the next integration step.</p>
-    </div>
-    <div id="accountBadge" class="account-badge">Not signed in</div>
-  </div>
-  <div id="authForm">
-    <div class="auth-grid">
-      <div>
-        <label for="authEmail">Email address</label>
-        <input id="authEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-      </div>
-      <div>
-        <label for="authPassword">Password</label>
-        <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
-      </div>
-    </div>
-    <div class="actions">
-      <button class="primary" id="signInBtn" type="button" disabled>Sign in</button>
-      <button class="secondary" id="createAccountBtn" type="button" disabled>Create account</button>
-      <button class="secondary" id="resetPasswordBtn" type="button" disabled>Send password-reset email</button>
-    </div>
-  </div>
-  <div id="signedInPanel" class="hidden">
-    <p class="small" style="margin:8px 0 12px">Signed in as <strong id="signedInEmail"></strong></p>
-    <button class="secondary" id="signOutBtn" type="button">Sign out</button>
-  </div>
-  <p id="authStatus" class="status" role="status" aria-live="polite">Connecting to Firebase Authentication…</p>
-  <p class="small">For now, this step adds account creation, sign-in, password recovery, and sign-out. Your existing notes and classroom progress are not yet synced to this account, and the AI service is not yet restricted to signed-in users.</p>
-</section>
+
 <section class="hero">
 <div class="eyebrow">A place to think, study, and grow</div>
 <h1>Faith deserves thoughtful answers.</h1>
@@ -131,19 +163,30 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 
 <section class="panel" id="church-search"><h2>Find more from the Church</h2><p class="intro">The Bishop prioritizes relevant official Church resources and General Conference talks. When the Worker can retrieve the actual page text, it uses that material in its answer; otherwise it must say the source text was not available rather than pretending to have researched it.</p><label for="churchQuery">Search official Church resources</label><input id="churchQuery" type="search" placeholder="e.g. grace, revelation, agency, forgiveness" style="width:100%;padding:12px;border:1px solid #bdcbd4;font:inherit"><div class="actions"><button class="primary" id="churchSearchBtn" type="button">Search Church website</button><button class="secondary" id="conferenceSearchBtn" type="button">Find conference talks on YouTube</button></div><p class="small">YouTube results are searched through the official General Conference channel. Check the channel and talk title before relying on a result.</p></section>
 
+
 <section class="panel" id="study-room">
-<div class="eyebrow" style="color:#98783d">Phase IV · Study and inquiry</div>
-<h2>Theological Study Room</h2>
-<p class="intro">Explore the standard works by collection, book, reference, or topic. Search the approved chapter-and-section index and open the official scripture page to read the text in context.</p>
-<div class="studygrid">
- <div class="studyfield"><label for="collectionFilter">Standard work</label><select id="collectionFilter"><option value="">All standard works</option><option>Old Testament</option><option>New Testament</option><option>Book of Mormon</option><option>Doctrine and Covenants</option><option>Pearl of Great Price</option></select></div>
- <div class="studyfield"><label for="topicFilter">Topic</label><select id="topicFilter"><option value="">All topics</option><option value="faith">Faith</option><option value="covenants">Covenants</option><option value="wisdom">Wisdom</option><option value="justice">Justice</option><option value="worship">Worship</option></select></div>
-</div>
-<div style="margin-top:13px"><label for="scriptureSearch">Find a book, chapter, or reference</label><input id="scriptureSearch" type="search" placeholder="e.g. Alma 32, Genesis, D&C 121" style="width:100%;padding:12px;border:1px solid #bdcbd4;font:inherit"></div>
-<div class="actions"><span class="small" id="catalogStatus">Loading scripture index…</span><span class="small counter" id="resultCount"></span></div>
-<div class="results" id="scriptureResults"></div>
-<div class="actions"><button class="secondary" id="showMore" type="button">Show more</button></div>
-<div class="notice">This is a reference index, not a full-text searchable scripture database. Topic labels are broad discovery aids, not authoritative doctrinal classifications. Always read the linked chapter or section in context.</div>
+  <div class="eyebrow" style="color:#98783d">The Bible · Study library</div>
+  <h2>Explore the Bible</h2>
+  <p class="intro">Choose a book to see its chapters. Select a chapter to open the official scripture text.</p>
+  <div class="bible-toolbar">
+    <label for="bibleSearch">Find a book</label>
+    <input id="bibleSearch" type="search" placeholder="Search Bible books…" autocomplete="off">
+  </div>
+  <div id="bibleBooks" class="bible-books">
+    <p class="small">Loading the Bible library…</p>
+  </div>
+  <div id="bibleChapterPanel" class="bible-chapter-panel hidden">
+    <div class="bible-chapter-head">
+      <button id="backToBooks" class="bible-back" type="button">← All books</button>
+      <div>
+        <div class="eyebrow" style="color:#98783d">Selected book</div>
+        <h3 id="selectedBookTitle"></h3>
+      </div>
+    </div>
+    <p class="small">Choose a chapter to open it at ChurchofJesusChrist.org.</p>
+    <div id="bibleChapters" class="bible-chapters"></div>
+  </div>
+  <div class="notice">Scripture text opens on the official Church website. This library organizes Bible chapter references; it does not reproduce the full Bible text.</div>
 </section>
 <section class="panel" id="scripture-library">
 <h2>Ways to examine a theological question</h2>
@@ -156,6 +199,7 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 </section>
 <footer class="foot">The Latter-day Saint Answer is independent and unofficial. It is not affiliated with, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints and does not speak for the Church.</footer>
 </main>
+</div>
 <script>
 'use strict';
 const WORKER_URL='https://latter-day-saint-answer.doylewyoungiii.workers.dev';
@@ -203,59 +247,74 @@ document.getElementById('submit').onclick=async()=>{
  finally{busy=false;btn.disabled=false;btn.textContent='Continue conversation';}
 };
 // Phase III scripture index explorer.
-let catalogEntries=[];
-let visibleLimit=24;
-const searchInput=document.getElementById('scriptureSearch');
-const collectionInput=document.getElementById('collectionFilter');
-const topicInput=document.getElementById('topicFilter');
-const resultBox=document.getElementById('scriptureResults');
-const catalogStatus=document.getElementById('catalogStatus');
-const resultCount=document.getElementById('resultCount');
-function renderCatalog(){
- if(!resultBox)return;
- const q=(searchInput.value||'').trim().toLowerCase();
- const collection=collectionInput.value;
- const topic=topicInput.value;
- const found=catalogEntries.filter(p=>{
-  const text=[p.reference,p.book,p.collection,String(p.chapter||''),...(p.topics||[])].join(' ').toLowerCase();
-  return (!collection||p.collection===collection)&&(!topic||(p.topics||[]).includes(topic))&&(!q||text.includes(q));
- });
- resultCount.textContent=found.length+' references';
- resultBox.replaceChildren();
- found.slice(0,visibleLimit).forEach(p=>{
-  const card=el('article','result');
-  card.append(el('strong','',p.reference||p.book||'Scripture reference'));
-  const meta=[p.collection,p.book].filter(Boolean).join(' · ');
-  if(meta)card.append(el('p','',meta));
-  if(Array.isArray(p.topics)){const tags=el('div','');p.topics.slice(0,5).forEach(t=>tags.append(el('span','pill',t)));card.append(tags)}
-  const read=el('button','secondary','Read together here');read.type='button';read.addEventListener('click',()=>openScripture(p.reference,p.url));card.append(read);const a=el('a','');a.href=p.url||'#';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open scripture at ChurchofJesusChrist.org';a.style.marginLeft='12px';card.append(a);
-  resultBox.append(card);
- });
- if(!found.length)resultBox.append(el('p','small','No matching references. Try a book name, reference, or another filter.'));
- document.getElementById('showMore').classList.toggle('hidden',found.length<=visibleLimit);
-}
-async function loadCatalog(){
- try{
-  const response=await fetch('./passages.json',{cache:'no-store'});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const data=await response.json();
-  if(!Array.isArray(data.entries))throw new Error('Unexpected scripture index format');
-  catalogEntries=data.entries;
-  catalogStatus.textContent='Loaded '+catalogEntries.length.toLocaleString()+' chapter and section references.';
-  renderCatalog();
- }catch(error){
-  catalogStatus.textContent='Could not load passages.json. Confirm it is in the GitHub Pages repository root.';
-  resultBox.append(el('p','error','Scripture index unavailable: '+String(error.message||error)));
- }
-}
-if(searchInput){
- searchInput.addEventListener('input',()=>{visibleLimit=24;renderCatalog()});
- collectionInput.addEventListener('change',()=>{visibleLimit=24;renderCatalog()});
- topicInput.addEventListener('change',()=>{visibleLimit=24;renderCatalog()});
- document.getElementById('showMore').onclick=()=>{visibleLimit+=24;renderCatalog()};
- loadCatalog();
-}
 
+let catalogEntries=[];
+const bibleBooksBox=document.getElementById('bibleBooks');
+const bibleSearch=document.getElementById('bibleSearch');
+const chapterPanel=document.getElementById('bibleChapterPanel');
+const chapterGrid=document.getElementById('bibleChapters');
+const bibleBookTitle=document.getElementById('selectedBookTitle');
+const collectionOrder=['Old Testament','New Testament'];
+function renderBibleBooks(){
+  const q=(bibleSearch.value||'').trim().toLowerCase();
+  bibleBooksBox.replaceChildren();
+  collectionOrder.forEach(collection=>{
+    const books=[...new Set(catalogEntries.filter(x=>x.collection===collection).map(x=>x.book))]
+      .filter(book=>book&&book.toLowerCase().includes(q));
+    if(!books.length)return;
+    const section=el('section','bible-collection');
+    const heading=el('div','bible-collection-heading');
+    heading.append(el('span','',collection));
+    heading.append(el('span','bible-count',books.length+' books'));
+    section.append(heading);
+    const grid=el('div','bible-book-grid');
+    books.forEach(book=>{
+      const count=catalogEntries.filter(x=>x.collection===collection&&x.book===book).length;
+      const button=el('button','bible-book',book);
+      button.type='button';
+      button.append(el('span','bible-book-count',count+' chapters'));
+      button.addEventListener('click',()=>showBibleChapters(collection,book));
+      grid.append(button);
+    });
+    section.append(grid);
+    bibleBooksBox.append(section);
+  });
+  if(!bibleBooksBox.children.length)bibleBooksBox.append(el('p','small','No Bible books match that search.'));
+}
+function showBibleChapters(collection,book){
+  const rows=catalogEntries.filter(x=>x.collection===collection&&x.book===book)
+    .sort((a,b)=>(a.chapter||0)-(b.chapter||0));
+  bibleBookTitle.textContent=book;
+  chapterGrid.replaceChildren();
+  rows.forEach(entry=>{
+    const button=el('button','bible-chapter',String(entry.chapter));
+    button.type='button';
+    button.setAttribute('aria-label',book+' chapter '+entry.chapter);
+    button.addEventListener('click',()=>openScripture(entry.reference,entry.url));
+    chapterGrid.append(button);
+  });
+  bibleBooksBox.classList.add('hidden');
+  chapterPanel.classList.remove('hidden');
+  chapterPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.getElementById('backToBooks').addEventListener('click',()=>{
+  chapterPanel.classList.add('hidden');
+  bibleBooksBox.classList.remove('hidden');
+});
+bibleSearch.addEventListener('input',renderBibleBooks);
+async function loadCatalog(){
+  try{
+    const response=await fetch('./passages.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const data=await response.json();
+    if(!Array.isArray(data.entries))throw new Error('Unexpected scripture index format');
+    catalogEntries=data.entries.filter(x=>x.collection==='Old Testament'||x.collection==='New Testament');
+    renderBibleBooks();
+  }catch(error){
+    bibleBooksBox.replaceChildren(el('p','error','Could not load the Bible index. Confirm passages.json is in the GitHub Pages repository root.'));
+  }
+}
+loadCatalog();
 
 // Classroom curriculum, assignment dialogue, and progress are local to this browser/device.
 const COURSES=[
@@ -294,16 +353,10 @@ if(classState.active){for(const c of COURSES){const found=c.lessons.find(l=>l.id
 renderHistory();
 </script>
 
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
-  getAuth,
-  onAuthStateChanged,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAC_VYt90vB98jRgtThCx3UU8gtSFJsSgE",
@@ -313,147 +366,70 @@ const firebaseConfig = {
   messagingSenderId: "921197781557",
   appId: "1:921197781557:web:a619eae687494be4ff077c"
 };
-
-const emailField = document.getElementById("authEmail");
-const passwordField = document.getElementById("authPassword");
-const authStatus = document.getElementById("authStatus");
-const authForm = document.getElementById("authForm");
-const signedInPanel = document.getElementById("signedInPanel");
-const accountBadge = document.getElementById("accountBadge");
-const actionButtons = [
-  document.getElementById("signInBtn"),
-  document.getElementById("createAccountBtn"),
-  document.getElementById("resetPasswordBtn")
-];
-
-function showAuthStatus(message, isError = false) {
-  authStatus.textContent = message;
-  authStatus.className = "status" + (isError ? " error" : "");
+const emailField=document.getElementById("authEmail");
+const passwordField=document.getElementById("authPassword");
+const authStatus=document.getElementById("authStatus");
+const loginScreen=document.getElementById("loginScreen");
+const appShell=document.getElementById("appShell");
+const signInBtn=document.getElementById("signInBtn");
+const createBtn=document.getElementById("createAccountBtn");
+const resetBtn=document.getElementById("resetPasswordBtn");
+const signOutBtn=document.getElementById("signOutBtn");
+function status(message,error=false){authStatus.textContent=message;authStatus.className="login-status"+(error?" login-error":"");}
+function friendly(error){
+ const map={
+  "auth/email-already-in-use":"An account already exists for this email. Please sign in.",
+  "auth/invalid-email":"Please enter a valid email address.",
+  "auth/weak-password":"Choose a stronger password with at least 6 characters.",
+  "auth/invalid-credential":"The email address or password is incorrect.",
+  "auth/user-not-found":"No account was found for that email address.",
+  "auth/too-many-requests":"Too many attempts. Please wait and try again.",
+  "auth/network-request-failed":"Connection failed. Check your internet connection.",
+  "auth/operation-not-allowed":"Email/password sign-in is not enabled in Firebase."
+ };
+ return map[error?.code]||"We couldn't complete that request. Please try again.";
 }
-function friendlyAuthError(error) {
-  const code = error?.code || "";
-  const messages = {
-    "auth/email-already-in-use": "An account already exists for that email address. Try signing in instead.",
-    "auth/invalid-email": "Enter a valid email address.",
-    "auth/weak-password": "Choose a stronger password with at least 6 characters.",
-    "auth/invalid-credential": "The email address or password is incorrect.",
-    "auth/user-not-found": "No account was found for that email address.",
-    "auth/wrong-password": "The email address or password is incorrect.",
-    "auth/too-many-requests": "Too many attempts. Wait a little while and try again.",
-    "auth/network-request-failed": "The connection failed. Check your internet connection and try again.",
-    "auth/operation-not-allowed": "Email/password sign-in is not enabled in the Firebase project."
-  };
-  return messages[code] || error?.message || "Authentication failed. Please try again.";
-}
-function setBusy(isBusy) {
-  actionButtons.forEach(button => button.disabled = isBusy);
-  document.getElementById("signOutBtn").disabled = isBusy;
-}
-function requireEmail() {
-  const email = emailField.value.trim();
-  if (!email) {
-    showAuthStatus("Enter your email address first.", true);
-    emailField.focus();
-    return null;
-  }
-  return email;
-}
-
+function setBusy(value){[signInBtn,createBtn,resetBtn,signOutBtn].forEach(x=>{if(x)x.disabled=value;});}
+function getEmail(){const email=emailField.value.trim();if(!email){status("Enter your email address.",true);emailField.focus();return null;}return email;}
 let auth;
-try {
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  actionButtons.forEach(button => button.disabled = false);
-  showAuthStatus("Firebase Authentication is ready. Sign in or create your account.");
-} catch (error) {
-  console.error("Firebase initialization failed:", error);
-  showAuthStatus("Firebase could not initialize. Check the web-app configuration and reload this page.", true);
-}
+try{
+ const app=initializeApp(firebaseConfig);
+ auth=getAuth(app);
+ [signInBtn,createBtn,resetBtn].forEach(x=>x.disabled=false);
+ status("Sign in to continue, or create your account.");
+}catch(error){console.error(error);status("Firebase sign-in could not start. Please reload or contact the site administrator.",true);}
 
-document.getElementById("createAccountBtn").addEventListener("click", async () => {
-  if (!auth) return;
-  const email = requireEmail();
-  if (!email) return;
-  const password = passwordField.value;
-  if (password.length < 6) {
-    showAuthStatus("Choose a password with at least 6 characters.", true);
-    passwordField.focus();
-    return;
-  }
-  setBusy(true);
-  showAuthStatus("Creating your account…");
-  try {
-    await createUserWithEmailAndPassword(auth, email, password);
-    passwordField.value = "";
-    showAuthStatus("Your account has been created and you are signed in.");
-  } catch (error) {
-    showAuthStatus(friendlyAuthError(error), true);
-  } finally {
-    setBusy(false);
-  }
+signInBtn.addEventListener("click",async()=>{
+ if(!auth)return;const email=getEmail();if(!email)return;
+ if(!passwordField.value){status("Enter your password.",true);passwordField.focus();return;}
+ setBusy(true);status("Signing you in…");
+ try{await signInWithEmailAndPassword(auth,email,passwordField.value);passwordField.value="";}
+ catch(error){status(friendly(error),true);}finally{setBusy(false);}
 });
-
-document.getElementById("signInBtn").addEventListener("click", async () => {
-  if (!auth) return;
-  const email = requireEmail();
-  if (!email) return;
-  if (!passwordField.value) {
-    showAuthStatus("Enter your password first.", true);
-    passwordField.focus();
-    return;
-  }
-  setBusy(true);
-  showAuthStatus("Signing in…");
-  try {
-    await signInWithEmailAndPassword(auth, email, passwordField.value);
-    passwordField.value = "";
-    showAuthStatus("You are signed in.");
-  } catch (error) {
-    showAuthStatus(friendlyAuthError(error), true);
-  } finally {
-    setBusy(false);
-  }
+createBtn.addEventListener("click",async()=>{
+ if(!auth)return;const email=getEmail();if(!email)return;
+ if(passwordField.value.length<6){status("Use a password with at least 6 characters.",true);passwordField.focus();return;}
+ setBusy(true);status("Creating your account…");
+ try{await createUserWithEmailAndPassword(auth,email,passwordField.value);passwordField.value="";}
+ catch(error){status(friendly(error),true);}finally{setBusy(false);}
 });
-
-document.getElementById("resetPasswordBtn").addEventListener("click", async () => {
-  if (!auth) return;
-  const email = requireEmail();
-  if (!email) return;
-  setBusy(true);
-  showAuthStatus("Sending password-reset email…");
-  try {
-    await sendPasswordResetEmail(auth, email);
-    showAuthStatus("If an account exists for that address, Firebase has sent a password-reset email. Check your inbox and spam folder.");
-  } catch (error) {
-    showAuthStatus(friendlyAuthError(error), true);
-  } finally {
-    setBusy(false);
-  }
+resetBtn.addEventListener("click",async()=>{
+ if(!auth)return;const email=getEmail();if(!email)return;
+ setBusy(true);status("Sending password-reset email…");
+ try{await sendPasswordResetEmail(auth,email);status("If an account exists for that address, a reset email has been sent. Check your inbox and spam folder.");}
+ catch(error){status(friendly(error),true);}finally{setBusy(false);}
 });
-
-document.getElementById("signOutBtn").addEventListener("click", async () => {
-  if (!auth) return;
-  setBusy(true);
-  try {
-    await signOut(auth);
-    showAuthStatus("You have signed out.");
-  } catch (error) {
-    showAuthStatus(friendlyAuthError(error), true);
-  } finally {
-    setBusy(false);
-  }
+signOutBtn.addEventListener("click",async()=>{
+ if(!auth)return;setBusy(true);
+ try{await signOut(auth);}catch(error){status(friendly(error),true);}finally{setBusy(false);}
 });
-
-if (auth) {
-  onAuthStateChanged(auth, user => {
-    const signedIn = Boolean(user);
-    authForm.classList.toggle("hidden", signedIn);
-    signedInPanel.classList.toggle("hidden", !signedIn);
-    accountBadge.textContent = signedIn ? "Signed in" : "Not signed in";
-    accountBadge.classList.toggle("signed-in", signedIn);
-    document.getElementById("signedInEmail").textContent = user?.email || "";
-    if (signedIn) showAuthStatus("You are signed in. Your account is ready.");
-  });
+if(auth){
+ onAuthStateChanged(auth,user=>{
+  const signedIn=Boolean(user);
+  loginScreen.classList.toggle("hidden",signedIn);
+  appShell.classList.toggle("hidden",!signedIn);
+  if(!signedIn)status("Sign in to continue, or create your account.");
+ });
 }
 </script>
 
