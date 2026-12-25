@@ -1,0 +1,204 @@
+{
+  "title": "The Latter-day Saint Answer — Separated Source Library",
+  "version": 1,
+  "note": "This is a curated discovery index, not a full-text corpus. Each source must be opened and read in context. Categories must remain separate in every answer.",
+  "entries": [
+    {
+      "id": "BY-CH06",
+      "category": "brigham_young",
+      "author": "Brigham Young",
+      "title": "The Communication between God and Man",
+      "date": "Teachings of Presidents of the Church: Brigham Young (1997), chapter 6",
+      "url": "https://www.churchofjesuschrist.org/study/manual/teachings-brigham-young/chapter-6?lang=eng",
+      "description": "Official Church curriculum chapter presenting historical teachings attributed to Brigham Young on revelation and communication with God.",
+      "topics": [
+        "revelation",
+        "discernment",
+        "prayer"
+      ]
+    },
+    {
+      "id": "BY-CH11",
+      "category": "brigham_young",
+      "author": "Brigham Young",
+      "title": "Choosing to Walk in Obedience",
+      "date": "Teachings of Presidents of the Church: Brigham Young (1997), chapter 11",
+      "url": "https://www.churchofjesuschrist.org/study/manual/teachings-brigham-young/chapter-11?lang=eng",
+      "description": "Official Church curriculum chapter discussing agency, obedience, choice, and consequences through selected historical teachings.",
+      "topics": [
+        "agency",
+        "obedience",
+        "choice"
+      ]
+    },
+    {
+      "id": "BY-CH20",
+      "category": "brigham_young",
+      "author": "Brigham Young",
+      "title": "Church Organization and Government",
+      "date": "Teachings of Presidents of the Church: Brigham Young (1997), chapter 20",
+      "url": "https://www.churchofjesuschrist.org/study/manual/teachings-brigham-young/chapter-20?lang=eng",
+      "description": "Official Church curriculum chapter presenting historical teachings on Church organization and authority. Treat as historical teaching, not as a substitute for current policy or scripture.",
+      "topics": [
+        "church_history",
+        "leadership",
+        "authority"
+      ]
+    },
+    {
+      "id": "BY-CH25",
+      "category": "brigham_young",
+      "author": "Brigham Young",
+      "title": "Cultivating Gratitude, Humility, and Honesty",
+      "date": "Teachings of Presidents of the Church: Brigham Young (1997), chapter 25",
+      "url": "https://www.churchofjesuschrist.org/study/manual/teachings-brigham-young/chapter-25?lang=eng",
+      "description": "Official Church curriculum chapter collecting selected historical teachings on honesty, humility, gratitude, and character.",
+      "topics": [
+        "honesty",
+        "character",
+        "humility"
+      ]
+    },
+    {
+      "id": "BY-CH27",
+      "category": "brigham_young",
+      "author": "Brigham Young",
+      "title": "Learning by Study and by Faith",
+      "date": "Teachings of Presidents of the Church: Brigham Young (1997), chapter 27",
+      "url": "https://www.churchofjesuschrist.org/study/manual/teachings-brigham-young/chapter-27?lang=eng",
+      "description": "Official Church curriculum chapter on education, learning, study, and faith.",
+      "topics": [
+        "education",
+        "learning",
+        "faith"
+      ]
+    },
+    {
+      "id": "BY-CH30",
+      "category": "brigham_young",
+      "author": "Brigham Young",
+      "title": "Developing Christlike Attitudes toward Others",
+      "date": "Teachings of Presidents of the Church: Brigham Young (1997), chapter 30",
+      "url": "https://www.churchofjesuschrist.org/study/manual/teachings-brigham-young/chapter-30?lang=eng",
+      "description": "Official Church curriculum chapter presenting selected teachings and historical examples related to charity and treatment of others.",
+      "topics": [
+        "charity",
+        "service",
+        "relationships"
+      ]
+    },
+    {
+      "id": "BY-CH31",
+      "category": "brigham_young",
+      "author": "Brigham Young",
+      "title": "Thrift, Industry, and Self-Reliance",
+      "date": "Teachings of Presidents of the Church: Brigham Young (1997), chapter 31",
+      "url": "https://www.churchofjesuschrist.org/study/manual/teachings-brigham-young/chapter-31?lang=eng",
+      "description": "Official Church curriculum chapter on work, time, thrift, industry, and self-reliance.",
+      "topics": [
+        "work",
+        "self_reliance",
+        "stewardship"
+      ]
+    },
+    {
+      "id": "GC-UCHTDORF-2009",
+      "category": "general_conference",
+      "author": "Dieter F. Uchtdorf",
+      "title": "The Love of God",
+      "date": "October 2009 General Conference",
+      "url": "https://www.churchofjesuschrist.org/study/general-conference/2009/10/the-love-of-god?lang=eng",
+      "description": "Conference address on love of God as a defining characteristic of discipleship.",
+      "topics": [
+        "love",
+        "discipleship",
+        "character"
+      ]
+    },
+    {
+      "id": "GC-CHRISTOFFERSON-2021",
+      "category": "general_conference",
+      "author": "D. Todd Christofferson",
+      "title": "The Love of God",
+      "date": "October 2021 General Conference",
+      "url": "https://www.churchofjesuschrist.org/study/general-conference/2021/10/15christofferson?lang=eng",
+      "description": "Conference address on divine love, commandments, agency, and discipleship.",
+      "topics": [
+        "love",
+        "agency",
+        "commandments"
+      ]
+    },
+    {
+      "id": "GC-MONSON-2014",
+      "category": "general_conference",
+      "author": "Thomas S. Monson",
+      "title": "Love—the Essence of the Gospel",
+      "date": "April 2014 General Conference",
+      "url": "https://www.churchofjesuschrist.org/study/general-conference/2014/04/love-the-essence-of-the-gospel?lang=eng",
+      "description": "Conference address on love of God and neighbor as central gospel obligations.",
+      "topics": [
+        "love",
+        "service",
+        "relationships"
+      ]
+    },
+    {
+      "id": "GC-PORTER-2021",
+      "category": "general_conference",
+      "author": "Susan H. Porter",
+      "title": "God’s Love: The Most Joyous to the Soul",
+      "date": "October 2021 General Conference",
+      "url": "https://www.churchofjesuschrist.org/study/general-conference/2021/10/24porter?lang=eng",
+      "description": "Conference address on divine love, self-understanding, and difficult circumstances.",
+      "topics": [
+        "love",
+        "grace",
+        "self_worth"
+      ]
+    },
+    {
+      "id": "ROMNEY-FAITH-2007",
+      "category": "mitt_romney_public_example",
+      "author": "Mitt Romney",
+      "title": "Faith in America",
+      "date": "December 6, 2007 — prepared remarks at the George H. W. Bush Presidential Library",
+      "url": "https://www.cbsnews.com/news/text-romneys-faith-in-america-address/",
+      "description": "A public address by Romney discussing religious conviction, pluralism, tolerance, constitutional duty, and public office. This is a civic/public example, not Church doctrine or an authoritative LDS interpretation.",
+      "topics": [
+        "faith_and_public_life",
+        "pluralism",
+        "civic_duty",
+        "integrity"
+      ]
+    },
+    {
+      "id": "ROMNEY-MTP-2007",
+      "category": "mitt_romney_public_example",
+      "author": "Mitt Romney",
+      "title": "Interview with Tim Russert on Meet the Press",
+      "date": "December 16, 2007",
+      "url": "https://www.presidency.ucsb.edu/documents/interview-with-tim-russert-nbc-news-meet-the-press-7",
+      "description": "A contemporaneous interview discussing Romney’s faith and the relationship between religion, morality, and constitutional government. Public political commentary, not Church doctrine.",
+      "topics": [
+        "faith_and_public_life",
+        "religion_and_government",
+        "pluralism"
+      ]
+    },
+    {
+      "id": "ROMNEY-CAREER-2024",
+      "category": "mitt_romney_public_example",
+      "author": "Mitt Romney",
+      "title": "Romney reflects on 25-year career in public service",
+      "date": "December 17, 2024",
+      "url": "https://utahpolicy.com/news-release/72903-romney-reflects-on-25-year-career-in-public-service?noamp=mobile",
+      "description": "Interview highlights and statements about public service, character, family, and faith. Attribute statements to Romney and the interviewer; do not infer private motives.",
+      "topics": [
+        "public_service",
+        "character",
+        "leadership"
+      ]
+    }
+  ]
+}
