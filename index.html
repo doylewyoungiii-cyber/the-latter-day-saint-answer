@@ -1,65 +1,115 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173d5b"><title>The Latter-day Saint Answer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>The Latter-day Saint Answer</title>
 <style>
-:root{--navy:#173d5b;--blue:#315f80;--ink:#263746;--muted:#647583;--paper:#f7f7f4;--line:#dce2e5;--gold:#b18b4c;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#fff;border-bottom:1px solid var(--line)}.head{max-width:900px;margin:auto;padding:18px 20px;display:flex;align-items:center;gap:13px}.mark{width:43px;height:43px;background:var(--navy);color:white;border-radius:5px;display:grid;place-items:center;flex:none}.brand{font-family:Georgia,serif;font-size:clamp(19px,4vw,25px);line-height:1.15;color:var(--navy)}.tag{font-size:10px;letter-spacing:1.4px;color:var(--muted);margin-top:4px}.wrap{max-width:900px;margin:0 auto;padding:26px 18px 60px}.hero{padding:27px 22px;background:linear-gradient(120deg,#e9eff2,#f4f0e6);border:1px solid #dce3e5;border-radius:9px;position:relative;overflow:hidden}.hero h1{font: bold clamp(29px,6vw,43px)/1.13 Georgia,serif;color:var(--navy);max-width:620px;margin:0 0 12px}.hero p{max-width:650px;margin:0;color:#4c6272}.land{width:100%;height:100px;display:block;margin-top:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:18px;box-shadow:0 2px 10px #16344a08}h2{font: bold 24px/1.25 Georgia,serif;color:var(--navy);margin:0 0 14px}h3{font: bold 20px/1.3 Georgia,serif;color:var(--navy);margin:22px 0 8px}label{font-weight:650;display:block;margin-bottom:8px}textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #bfcbd2;border-radius:6px;padding:14px;font:inherit;color:var(--ink);background:#fff}textarea:focus,button:focus-visible{outline:3px solid #b9d4e6;outline-offset:2px}.small{font-size:13px;color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.voices{display:flex;gap:8px;margin:15px 0}.voice{flex:1;min-width:120px;background:#f4f6f7;border:1px solid #cbd5db;color:var(--navy);padding:12px;border-radius:6px;font-weight:650}.voice[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}button{font:inherit;cursor:pointer}.primary{background:var(--navy);color:white;border:0;border-radius:6px;padding:13px 20px;font-weight:700;min-height:48px}.secondary{background:white;border:1px solid #aebdc7;color:var(--navy);border-radius:6px;padding:10px 14px;font-weight:650;min-height:44px}.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sample{text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px;color:var(--ink);min-height:65px}.sample:hover,.secondary:hover{background:#f1f5f7}.notice{background:#f3f5f6;border-left:4px solid var(--gold);padding:12px 14px;font-size:13px;color:#526371}.answer{white-space:pre-wrap;overflow-wrap:anywhere}.passage{padding:12px;background:#f3f6f7;border-radius:6px;margin:10px 0}.passage a{color:#20577b;font-weight:650}.pill{display:inline-block;background:#edf2f5;color:#36556b;padding:3px 8px;border-radius:20px;font-size:12px}.history-item{border-top:1px solid var(--line);padding:12px 0}.hidden{display:none!important}.error{color:#8b2c24;background:#fff0ed;padding:12px;border-radius:6px}.footer{font-size:12px;color:var(--muted);margin-top:22px}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}.exampletag{font-size:11px;letter-spacing:1px;color:#87672e;font-weight:750}@media(max-width:520px){.wrap{padding:16px 12px 42px}.panel{padding:16px;margin-top:13px}.hero{padding:21px 16px}.samples{grid-template-columns:1fr}.voices{gap:6px}.voice{padding:11px 7px}.head{padding:14px 13px}}
+:root{--navy:#102b46;--navy2:#173c5d;--blue:#28618a;--gold:#c5a15b;--cream:#f7f5ef;--paper:#fffefa;--ink:#1c2d3a;--muted:#687783;--line:#d9e0e4;--pale:#eaf0f3;--red:#8c302b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.head{max-width:1120px;margin:auto;padding:19px 22px;display:flex;align-items:center;gap:15px}.seal{width:49px;height:49px;border:1px solid #d7bd82;border-radius:50%;display:grid;place-items:center;color:#e4cc97;flex:none}.seal svg{width:29px}.brand{font: bold clamp(20px,3vw,27px)/1.15 Georgia,serif;letter-spacing:.1px}.tag{font-size:10px;letter-spacing:2px;color:#d8c99f;margin-top:5px;text-transform:uppercase}.headnote{margin-left:auto;text-align:right;color:#d8e1e8;font-size:12px}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 65px}.hero{background:linear-gradient(115deg,#102b46 0%,#1c4c70 72%,#275d7d 100%);color:white;border-radius:4px;padding:clamp(25px,5vw,48px);position:relative;overflow:hidden;box-shadow:0 12px 32px #102b4622}.hero:after{content:"";position:absolute;right:-25px;bottom:-68px;width:340px;height:220px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 22px #ffffff08,0 0 0 48px #ffffff06}.eyebrow{color:#e2c783;font-size:11px;letter-spacing:2.2px;font-weight:800;text-transform:uppercase}.hero h1{font: bold clamp(34px,6vw,54px)/1.08 Georgia,serif;max-width:700px;margin:12px 0}.hero p{max-width:660px;color:#e0e8ed;font-size:17px;margin:0}.herofoot{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}.herofoot span{border:1px solid #ffffff40;padding:6px 10px;font-size:11px;letter-spacing:.7px;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:20px;margin-top:22px}.maincol,.sidecol{min-width:0}.panel{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--navy2);padding:22px;margin-bottom:17px;box-shadow:0 3px 14px #172e3d0a}.panel h2{font: bold 25px/1.2 Georgia,serif;color:var(--navy);margin:0 0 8px}.intro{color:var(--muted);font-size:14px;margin:0 0 17px}.modebar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.mode{background:#f0f3f5;border:1px solid #cbd6dd;color:var(--navy);padding:10px 15px;font-weight:750;cursor:pointer}.mode[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}.voicebar{display:flex;gap:8px;margin:12px 0 16px}.voice{border:1px solid #bdcbd4;background:white;color:var(--navy);padding:9px 13px;font-weight:700;cursor:pointer}.voice[aria-pressed=true]{background:#e8eef2;border-color:var(--blue);box-shadow:inset 0 -3px var(--gold)}label{font-weight:750;color:var(--navy);display:block;margin:0 0 7px}textarea{width:100%;min-height:105px;resize:vertical;padding:14px;border:1px solid #b9c7d0;background:white;color:var(--ink);font:inherit;border-radius:2px}textarea:focus,button:focus-visible{outline:3px solid #b9d6e8;outline-offset:2px}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}.primary{background:var(--navy);color:white;border:0;border-bottom:3px solid var(--gold);padding:12px 20px;min-height:47px;font-weight:800;cursor:pointer}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:white;border:1px solid #aabac5;color:var(--navy);padding:10px 14px;font-weight:700;cursor:pointer}.small{font-size:12px;color:var(--muted)}.counter{margin-left:auto}.chat{display:flex;flex-direction:column;gap:13px;margin-top:18px}.bubble{padding:14px 16px;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{align-self:flex-end;background:#e8eef2;border-right:3px solid var(--gold)}.bubble.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy2)}.bubble .who{display:block;color:var(--blue);font-size:10px;letter-spacing:1.4px;font-weight:850;text-transform:uppercase;margin-bottom:6px}.bubble.user .who{color:#86672e}.bubble p{margin:0}.passages{margin-top:14px}.passage{background:#edf2f4;border-left:3px solid var(--gold);padding:12px 14px;margin:9px 0}.passage strong{color:var(--navy)}.passage p{margin:4px 0 7px;font-size:14px}.passage a{color:#205d86;font-weight:750}.notice{background:#f2eee3;border-left:4px solid var(--gold);padding:12px 14px;font-size:12px;color:#514a3d;margin-top:16px}.status{margin-top:12px;font-size:13px;color:var(--muted)}.error{background:#fff0ed;color:var(--red);padding:12px;border-left:4px solid var(--red)}.sidecard{background:var(--navy);color:white;padding:19px;margin-bottom:16px;border-bottom:3px solid var(--gold)}.sidecard h3{font: bold 20px Georgia,serif;margin:0 0 9px;color:#f1dfb5}.sidecard p{font-size:13px;color:#dce5eb;margin:0}.sample{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:11px 12px;margin:8px 0;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.sample:hover{border-color:var(--blue);background:#f2f6f8}.historyitem{border-top:1px solid var(--line);padding:9px 0}.historyitem button{width:100%;text-align:left}.foot{font-size:11px;color:var(--muted);margin-top:20px;line-height:1.5}.hidden{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidecol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidecard{margin:0}.headnote{display:none}}
+@media(max-width:520px){.wrap{padding:15px 12px 40px}.head{padding:14px 13px}.panel{padding:16px}.hero{padding:25px 19px}.sidecol{display:block}.sidecard{margin-bottom:12px}.bubble{max-width:100%}.counter{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
-<header><div class="head"><div class="mark" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5c3-1.5 5.5-.8 8 1.2 2.5-2 5-2.7 8-1.2v13c-3-1.5-5.5-.8-8 1.2-2.5-2-5-2.7-8-1.2z"/><path d="M12 6.7v13"/></svg></div><div><div class="brand">The Latter-day Saint Answer</div><div class="tag">SCRIPTURE · REFLECTION · PRACTICAL WISDOM</div></div></div></header>
+<header><div class="head">
+<div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M4 19V5h16v14H4Z"/><path d="M12 5v14M7 9h2m6 0h2M7 13h2m6 0h2"/></svg></div>
+<div><div class="brand">The Latter-day Saint Answer</div><div class="tag">Faith · Scripture · Thoughtful Counsel</div></div>
+<div class="headnote">AN INDEPENDENT<br>PASTORAL &amp; THEOLOGICAL RESOURCE</div>
+</div></header>
 <main class="wrap">
-<section class="hero"><h1>Finding direction in life's questions.</h1><p>A thoughtful place to examine life’s questions through scripture, careful reasoning, and practical application.</p>
-<svg class="land" viewBox="0 0 760 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="620" cy="31" r="20" fill="#d7b977"/><path d="M0 100 140 22 225 83 340 8 480 91 585 34 760 105v15H0z" fill="#aabdc4"/><path d="m0 110 180-60 130 47 140-66 160 70 150-40v59H0z" fill="#68899a"/><path d="M0 113q140-26 270 0t250-1 240 0v8H0z" fill="#315f68"/><path d="M74 112V66m0 23L57 76m17 7 17-17m-17 31 20-10m540 25V72m0 25-15-14m15 7 15-17" stroke="#244c49" stroke-width="4" fill="none" stroke-linecap="round"/></svg></section>
-<section class="panel"><div class="topline"><h2>Consider your situation</h2><span class="pill">No account required</span></div><label for="problem">What question or problem are you working through?</label><textarea id="problem" maxlength="1500" placeholder="Describe the situation in your own words. You don't need to know the answer before you begin."></textarea><div class="small" id="counter">0 / 1,500 characters</div><div class="voices" role="group" aria-label="Answer perspective"><button class="voice" id="member" aria-pressed="true" type="button">For a member</button><button class="voice" id="anyone" aria-pressed="false" type="button">For anyone</button></div><button class="primary" id="submit">Explore an answer</button><p class="small">Your question is sent to the AI service through the Worker and is not saved in this app’s history. Generated answers are stored in this browser on this device only. The hosting and AI providers may process technical request metadata; do not enter highly sensitive personal information.</p><div id="status" aria-live="polite"></div></section>
-<section class="panel"><h2>Explore common questions</h2><div class="samples"><button class="sample" data-q="I am facing a difficult family decision and feel responsible for everyone's happiness. How can I love people without taking responsibility for every reaction?">Family responsibilities and boundaries</button><button class="sample" data-q="I am struggling to know whether a strong feeling is personal revelation or my own thoughts. How should I discern it?">Recognizing personal revelation</button><button class="sample" data-q="I made a serious mistake and feel stuck in shame. How do I understand repentance and grace?">Mistakes, repentance, and grace</button><button class="sample" data-q="I feel overwhelmed by work, church responsibilities, and family obligations. How do I decide what to prioritize?">Balancing competing responsibilities</button></div></section>
-<section class="panel" id="resultPanel"><div class="topline"><h2 id="resultTitle">A sample reflection</h2><span class="exampletag" id="exampleLabel">EXAMPLE</span></div><div id="result" class="answer">The teachings of Jesus Christ invite us to take responsibility for our choices while recognizing that we cannot control another person's decisions or feelings. Begin by identifying what is genuinely yours to do, then approach the rest with patience, compassion, and appropriate boundaries.
-
-AGENCY
-You can choose honesty, kindness, and the limits of your commitments. You cannot choose another person's response.
-
-CHRIST AND HIS ATONEMENT
-Grace makes room for growth and repair. It does not require you to carry every burden alone or accept mistreatment.
-
-PERSONAL REVELATION
-Study the question, consider likely consequences, seek wise counsel, and pray for understanding. A feeling by itself should not be treated as proof of God's instruction.
-
-COVENANT AND FAMILY
-Love and service matter, but healthy relationships also require mutual respect and responsibility.
-
-SCRIPTURE
-Mosiah 4:27 — A reminder to approach responsibilities with wisdom and order.
-Doctrine and Covenants 121:41–43 — A model of influence grounded in patience, gentleness, and love.
-
-FOUR-STEP PLAN
-Today: Name one responsibility that is truly yours.
-This week: Practice one respectful boundary.
-This month: Review whether your commitments are sustainable.
-In 90 days: Reflect on what has changed and seek appropriate support where needed.
-
-RESOLUTION
-I will act with love and integrity while respecting the limits of my responsibility.
-
-A SECOND LOOK
-What holds up: People can care deeply without controlling one another.
-Where to be careful: Do not confuse religious devotion with perfectionism or tolerating mistreatment.
-What I would honestly do: Start with one specific boundary and observe what changes.</div><div id="passages"></div><div class="row" style="margin-top:16px"><button class="secondary" id="copy">Copy answer</button></div></section>
-<section class="panel"><div class="topline"><h2>Past answers</h2><button class="secondary" id="clear">Clear history</button></div><div id="history" class="small">No saved answers yet.</div></section>
-<div class="footer">Independent, unofficial, AI-written educational resource. Not affiliated with, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints. It does not speak for the Church or determine God's will. For personal, medical, legal, or crisis matters, use appropriate qualified support.</div>
+<section class="hero">
+<div class="eyebrow">A place to think, study, and grow</div>
+<h1>Faith deserves thoughtful answers.</h1>
+<p>Bring the questions that matter. Explore them through Latter-day Saint theology, scripture, careful reasoning, and compassionate pastoral conversation.</p>
+<div class="herofoot"><span>Pastoral conversation</span><span>Scriptural reflection</span><span>Honest examination</span></div>
+</section>
+<div class="layout">
+<div class="maincol">
+<section class="panel">
+<h2>The Bishop's Office</h2>
+<p class="intro">Choose how you'd like to approach the conversation. You can ask follow-up questions and build on what has already been discussed in this session.</p>
+<div class="modebar" role="group" aria-label="Conversation approach">
+<button class="mode" data-mode="listen" aria-pressed="false">Listen</button>
+<button class="mode" data-mode="counsel" aria-pressed="true">Counsel</button>
+<button class="mode" data-mode="challenge" aria-pressed="false">Challenge</button>
+</div>
+<label>Perspective</label>
+<div class="voicebar" role="group" aria-label="Perspective">
+<button class="voice" id="member" aria-pressed="true">For a member</button>
+<button class="voice" id="anyone" aria-pressed="false">For anyone</button>
+</div>
+<div id="chat" class="chat" aria-live="polite">
+<div class="bubble ai"><span class="who">Welcome</span><p>Take a breath. You don't need to have the question perfectly organized. Tell me what's happening, and we'll work through it carefully—without rushing to a conclusion.</p></div>
+</div>
+<div style="margin-top:18px">
+<label for="problem">What's on your mind?</label>
+<textarea id="problem" maxlength="1500" placeholder="Tell me what's happening, what you're wrestling with, or what you want to understand…"></textarea>
+<div class="actions"><button class="primary" id="submit">Begin conversation</button><button class="secondary" id="new">New conversation</button><span class="small counter" id="counter">0 / 1,500</span></div>
+<div class="status" id="status" aria-live="polite"></div>
+</div>
+<div class="notice">Your messages are sent to the AI service for a response. This version keeps conversation context in this browser session; it does not save your conversation to the history list. Avoid entering highly sensitive personal information. This is an independent, unofficial resource—not an actual bishop or Church authority.</div>
+</section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Scripture for the conversation</h2><span class="small">Approved references only</span></div>
+<div id="passages" class="passages"><p class="small">Relevant passages will appear here when the conversation calls for them.</p></div>
+</section>
+</div>
+<aside class="sidecol">
+<section class="sidecard"><h3>How would you like to begin?</h3><p>Choose a starting point. The conversation can go wherever it needs to go.</p>
+<button class="sample" data-q="I need someone to listen. I'm not ready for advice yet.">I need someone to listen</button>
+<button class="sample" data-q="I need help making a difficult decision while staying true to my covenants.">Help me make a difficult decision</button>
+<button class="sample" data-q="I want you to examine my reasoning and tell me where I may be wrong.">Challenge my thinking</button>
+<button class="sample" data-q="I have a theological question about grace, agency, and the Atonement.">Explore a theological question</button>
+</section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="font-size:20px;margin:0">Past conversations</h2><button class="secondary" id="clear" style="padding:6px 9px;font-size:11px">Clear</button></div>
+<div id="history" class="small" style="margin-top:10px">No saved conversations.</div>
+</section>
+<section class="panel"><h2 style="font-size:19px">A note on this resource</h2><p class="small">It can offer reflection and theological discussion, but it cannot receive revelation for you, determine God's will, or replace qualified medical, mental-health, legal, or emergency support.</p></section>
+</aside>
+</div>
+<footer class="foot">The Latter-day Saint Answer is independent and unofficial. It is not affiliated with, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints and does not speak for the Church.</footer>
 </main>
 <script>
 'use strict';
 const WORKER_URL='https://latter-day-saint-answer.doylewyoungiii.workers.dev';
-const problem=document.getElementById('problem'),statusBox=document.getElementById('status'),result=document.getElementById('result'),passagesBox=document.getElementById('passages');let voice='member',lastText=result.textContent;
-const STORAGE_KEY='lds-answer-history-v1';
-document.getElementById('member').onclick=()=>setVoice('member');document.getElementById('anyone').onclick=()=>setVoice('anyone');function setVoice(v){voice=v;document.getElementById('member').setAttribute('aria-pressed',String(v==='member'));document.getElementById('anyone').setAttribute('aria-pressed',String(v==='anyone'));}
-problem.addEventListener('input',()=>document.getElementById('counter').textContent=problem.value.length+' / 1,500 characters');document.querySelectorAll('.sample').forEach(b=>b.addEventListener('click',()=>{problem.value=b.dataset.q;problem.dispatchEvent(new Event('input'));problem.focus();}));
-function safeText(el,s){el.textContent=String(s??'');}
-function renderPassages(items){passagesBox.replaceChildren();if(!Array.isArray(items))return;const heading=document.createElement('h3');heading.textContent='Scripture passages';passagesBox.append(heading);items.forEach(p=>{const div=document.createElement('div');div.className='passage';const strong=document.createElement('strong');strong.textContent=p.reference;const desc=document.createElement('p');desc.textContent=p.summary;const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Read passage on ChurchofJesusChrist.org';div.append(strong,desc,a);passagesBox.append(div);});}
-function loadHistory(){let h=[];try{h=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{}const box=document.getElementById('history');box.replaceChildren();if(!h.length){box.textContent='No saved answers yet.';return}h.slice(0,10).forEach((item,i)=>{const d=document.createElement('div');d.className='history-item';const b=document.createElement('button');b.className='secondary';b.textContent=item.label||'Saved answer';b.onclick=()=>{safeText(result,item.answer);lastText=item.answer;renderPassages(item.passages);document.getElementById('resultTitle').textContent='Past answer';document.getElementById('exampleLabel').textContent='SAVED';};d.append(b);box.append(d);});}
-document.getElementById('clear').onclick=()=>{localStorage.removeItem(STORAGE_KEY);loadHistory();};document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);statusBox.textContent='Answer copied.'}catch{statusBox.textContent='Copy is unavailable in this browser. Select and copy the answer instead.'}};
-document.getElementById('submit').onclick=async()=>{const q=problem.value.trim();if(!q){statusBox.textContent='Please describe the situation first.';return}if(q.length>1500){statusBox.textContent='Please keep the problem to 1,500 characters or fewer.';return}if(WORKER_URL.includes('REPLACE-WITH')){statusBox.textContent='The AI service is not connected yet. Finish the Cloudflare setup, then paste your new Worker URL into the WORKER_URL setting in this file.';return}const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='Considering your question…';statusBox.textContent='';try{const res=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({problem:q,voice})});if(!res.ok)throw new Error(res.status===429?'Too many requests. Please wait a little before trying again.':'The AI service is temporarily unavailable. Please try again later.');const data=await res.json();if(data.crisis){safeText(result,data.answer);passagesBox.replaceChildren();lastText=data.answer;}else{if(typeof data.answer!=='string'||!Array.isArray(data.passages))throw new Error('The service returned an incomplete answer. Please try again.');safeText(result,data.answer);renderPassages(data.passages);lastText=data.answer+'\n\n'+data.passages.map(p=>p.reference+' — '+p.summary+' '+p.url).join('\n');const h=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');h.unshift({label:'Saved reflection · '+new Date().toLocaleString(),answer:data.answer,passages:data.passages});localStorage.setItem(STORAGE_KEY,JSON.stringify(h.slice(0,10)));loadHistory();}document.getElementById('resultTitle').textContent='Your reflection';document.getElementById('exampleLabel').textContent='AI RESPONSE';document.getElementById('resultPanel').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){statusBox.className='error';statusBox.textContent=e.message||'The AI service is unavailable. Please try again later.';}finally{btn.disabled=false;btn.textContent='Explore an answer';}};
-loadHistory();
+const problem=document.getElementById('problem'),chat=document.getElementById('chat'),statusBox=document.getElementById('status'),passagesBox=document.getElementById('passages');
+let voice='member',mode='counsel',turns=[],busy=false;
+const KEY='lds-answer-conversation-titles-v2';
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function addBubble(who,text){const b=el('div','bubble '+(who==='You'?'user':'ai'));b.append(el('span','who',who));b.append(el('p','',text));chat.append(b)}
+function renderPassages(items){passagesBox.replaceChildren();if(!Array.isArray(items)||!items.length){passagesBox.append(el('p','small','No additional scripture references were returned for this turn.'));return}items.forEach(p=>{const d=el('div','passage');d.append(el('strong','',p.reference||'Scripture passage'));d.append(el('p','',p.summary||''));if(p.url){const a=el('a','');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Read passage';d.append(a)}passagesBox.append(d)})}
+function setVoice(v){voice=v;document.getElementById('member').setAttribute('aria-pressed',String(v==='member'));document.getElementById('anyone').setAttribute('aria-pressed',String(v==='anyone'))}
+document.getElementById('member').onclick=()=>setVoice('member');document.getElementById('anyone').onclick=()=>setVoice('anyone');
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+problem.addEventListener('input',()=>document.getElementById('counter').textContent=problem.value.length+' / 1,500');
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{problem.value=b.dataset.q;problem.dispatchEvent(new Event('input'));problem.focus()});
+function renderHistory(){let items=[];try{items=JSON.parse(sessionStorage.getItem(KEY)||'[]')}catch{}const box=document.getElementById('history');box.replaceChildren();if(!items.length){box.textContent='No saved conversations.';return}items.slice(0,8).forEach(x=>{const d=el('div','historyitem',x);box.append(d)})}
+function newConversation(){turns=[];chat.replaceChildren();const b=el('div','bubble ai');b.append(el('span','who','New conversation'));b.append(el('p',null,"I'm here. What would you like to work through?"));chat.append(b);renderPassages([]);statusBox.textContent='';problem.value='';problem.dispatchEvent(new Event('input'))}
+document.getElementById('new').onclick=newConversation;
+document.getElementById('clear').onclick=()=>{sessionStorage.removeItem(KEY);renderHistory()};
+document.getElementById('submit').onclick=async()=>{
+ if(busy)return;const q=problem.value.trim();if(!q){statusBox.textContent='Tell me a little about what is happening first.';return}if(q.length>1500){statusBox.textContent='Please keep this message under 1,500 characters.';return}
+ // The current Worker accepts one problem string. Include a compact transcript so follow-ups retain context.
+ const transcript=turns.slice(-4).map(t=>(t.role==='user'?'Person':'Pastoral guide')+': '+t.content).join('\n\n');
+ const modeText={listen:'LISTENING MODE: prioritize understanding and reflection. Do not rush into advice or a checklist. Ask a gentle clarifying question when genuinely needed.',counsel:'COUNSEL MODE: offer thoughtful pastoral guidance, theological depth, practical wisdom, and compassion.',challenge:'CHALLENGE MODE: respectfully examine assumptions and reasoning. Identify weaknesses and alternative interpretations without being combative.'}[mode];
+ const combined=(modeText+'\n\nConversation so far:\n'+transcript+'\n\nNew message:\n'+q).slice(-1450);
+ busy=true;const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='Thinking with you…';statusBox.textContent='';addBubble('You',q);problem.value='';problem.dispatchEvent(new Event('input'));
+ try{
+  const res=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({problem:combined,voice})});
+  const data=await res.json().catch(()=>({error:'The service returned an unreadable response.'}));
+  if(!res.ok)throw new Error(data.error||'The AI service is temporarily unavailable.');
+  if(typeof data.answer!=='string')throw new Error(data.error||'The service did not return an answer.');
+  addBubble('Pastoral guide',data.answer);turns.push({role:'user',content:q},{role:'assistant',content:data.answer});turns=turns.slice(-8);renderPassages(data.passages||[]);
+  const first=turns.find(t=>t.role==='user')?.content||'Conversation';let items=[];try{items=JSON.parse(sessionStorage.getItem(KEY)||'[]')}catch{}const title=first.length>54?first.slice(0,51)+'…':first;if(!items.includes(title))items.unshift(title);sessionStorage.setItem(KEY,JSON.stringify(items.slice(0,8)));renderHistory();
+ }catch(e){statusBox.className='status error';statusBox.textContent=e.message||'Connection problem. Please try again.';addBubble('Connection notice',e.message||'The service is unavailable.')}
+ finally{busy=false;btn.disabled=false;btn.textContent='Continue conversation';}
+};
+renderHistory();
 </script>
 </body></html>
