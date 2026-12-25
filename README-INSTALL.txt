@@ -1,41 +1,51 @@
-THE LATTER-DAY SAINT ANSWER — VERSION 5 (READING ROOM + OFFICIAL SOURCE FINDER)
+THE LATTER-DAY SAINT ANSWER — VERSION 5.1
+GitHub Pages update + conversation draft-preservation repair
 
-WHAT THIS UPDATE ADDS
-- Scripture references returned by the Bishop now have a “Read together here” action. It opens the official Church scripture page in an in-app reading panel, with a direct official-page fallback. Some browsers or Church-site security headers may prevent embedding; if so, use “Open official scripture site.”
-- Scripture index results also have the in-app reading action.
-- An official Church website search launcher for public scriptures, conference talks, manuals, and other resources. This uses the Church's public search page; it is not an unofficial scrape or a claim of exhaustive access.
-- General Conference source cards include a search link to the official General Conference YouTube channel. This finds candidates by speaker/title; it does not fabricate a video ID or guarantee a matching video exists.
-- The source categories remain separate: scripture, General Conference, Brigham Young / Restoration History, Mitt Romney / Public Example, and Bishop's Analysis.
+IMPORTANT: YOU SAID YOU HAVE UPDATED GITHUB ONLY.
+For now, follow ONLY the GITHUB PAGES section below. Do not change or deploy the Cloudflare Worker yet.
 
-FILES
-Publish these three files at the root of the existing GitHub Pages repository:
-1. index.html (this version)
-2. passages.json (your existing 1,584-entry scripture reference index; unchanged)
-3. sources.json (curated source metadata; included)
+WHAT VERSION 5.1 IS
+Version 5.1 is the Version 5 Reading Room and Official Source Finder package, with one additional repair: if a conversation request fails, the message is restored to the input box so it is not lost. The Worker and website still need to be deployed as a matching pair before the new conversation behavior can be fully tested.
 
-CLOUDFLARE WORKER
-Replace only the code in the existing Latter-day Saint Answer Worker with worker.js. Do not touch SISU or other Workers. Keep the existing AI binding named AI and rate-limit binding named RATE_LIMITER. Keep these variables:
+FILES IN THIS PACKAGE
+- index.html — Version 5.1 website
+- passages.json — existing scripture reference index (1,584 entries; references/metadata, not full scripture text)
+- sources.json — curated source metadata
+- worker.js — matching Worker code; DO NOT deploy this yet
+- README-INSTALL.txt — these instructions
+
+PART A — GITHUB PAGES ONLY (DO THIS NOW)
+1. Download and unzip the Version 5.1 package.
+2. Open the existing repository:
+   https://github.com/doylewyoungiii-cyber/the-latter-day-saint-answer
+3. In the repository root (the main file list), replace the existing index.html with the index.html from this package.
+4. Add sources.json from this package to the repository root. If a sources.json already exists, replace it with this package's copy.
+5. Leave passages.json in place. If GitHub asks whether to replace it, the package copy is the same scripture-reference index and may be used.
+6. Commit the changes to the main branch.
+7. Wait for GitHub Pages to publish, then open these two addresses:
+   https://doylewyoungiii-cyber.github.io/the-latter-day-saint-answer/
+   https://doylewyoungiii-cyber.github.io/the-latter-day-saint-answer/sources.json
+   The first should show the website. The second should show JSON data, not a 404 page.
+
+STOP AFTER PART A.
+Do not upload worker.js to GitHub as a substitute for deploying it to Cloudflare. Do not change Cloudflare settings or any other Worker. Tell ChatGPT once the GitHub update is committed and the site has loaded.
+
+PART B — CLOUDFLARE (WAIT FOR SEPARATE GUIDANCE)
+The website and Worker must be a matching pair. After the GitHub files are confirmed, the Worker will be updated separately in the existing Latter-day Saint Answer Cloudflare Worker. Do not touch SISU or any other Worker.
+When instructed, retain the existing AI binding named AI and rate-limit binding named RATE_LIMITER. The intended variables are:
 ALLOWED_ORIGIN = https://doylewyoungiii-cyber.github.io
 CATALOG_URL = https://doylewyoungiii-cyber.github.io/the-latter-day-saint-answer/passages.json
 SOURCES_URL = https://doylewyoungiii-cyber.github.io/the-latter-day-saint-answer/sources.json
-If SOURCES_URL is already present from v4, leave it as is. If not, add it as a plain-text variable. No API key is needed. Model remains @cf/meta/llama-3.1-8b-instruct-fast.
+The model remains @cf/meta/llama-3.1-8b-instruct-fast. No API key should be placed in GitHub files.
 
-SAFE DEPLOYMENT ORDER
-1. Download and unzip this package.
-2. In GitHub, replace index.html and add/replace sources.json. Do not delete passages.json. Commit to main.
-3. Wait for Pages to publish. Open the site's /passages.json and /sources.json URLs to confirm each returns JSON, not a 404.
-4. Test the public site: ask the Bishop for a scripture; press “Read together here”; check the official page appears or use the fallback link. Search a topic in “Find more from the Church.” Test a conference source's YouTube link.
-5. Only after the GitHub files work, update the Worker code. Confirm AI and RATE_LIMITER bindings remain attached and the three variables above are correct, then deploy.
-6. Test Bishop's Office and Classroom end-to-end: normal counsel, lesson, assessment, crisis route, and invalid-origin rejection.
-
-IMPORTANT LIMITATIONS
-- The scripture index is references and metadata, not a full-text corpus. Scripture text is loaded from the official Church site in the reading panel; embedding may be blocked by the site/browser. The external official-page link is the fallback.
-- The Church source finder opens the official public search page; it does not scrape or ingest the full Church website into the AI.
-- Conference YouTube links search the official channel for a talk; the user should confirm the result. We do not invent video IDs.
+FEATURES AND LIMITATIONS
+- Scripture references returned by the Bishop have a “Read together here” action that attempts to open the official Church scripture page in an in-app reading panel, with an official-page fallback if embedding is blocked.
+- The scripture index is references and metadata, not a full-text scripture corpus.
+- The Church source finder opens the Church's public search page; it does not scrape or ingest the full Church website into the AI.
+- Conference YouTube links search the official General Conference channel for a talk. The user must confirm the matching result; the app does not invent video IDs.
 - The curated non-scriptural source catalog contains 14 entries and is not exhaustive.
 - Course progress and responses remain in local browser storage on that device.
-- This is independent and unofficial, not affiliated with or endorsed by the Church, and not an actual bishop or ecclesiastical evaluation.
-- Do not share publicly until the smoke tests pass and Cloudflare usage limits are set. Origin checks and rate limiting are abuse controls, not user authentication.
+- Scripture, General Conference, Brigham Young / Restoration History, Mitt Romney / Public Example, and Bishop's Analysis are separate source categories.
+- This is an independent, unofficial educational tool, not affiliated with or endorsed by the Church, and not an actual bishop or ecclesiastical evaluation.
 
-
-Version 5.1 repair: failed conversation requests now restore the user's message in the input box so it is not lost. The Worker and website must be deployed as a matching pair.
+Do not share publicly until the GitHub and Worker smoke tests pass and Cloudflare usage limits are configured. Origin checks and rate limiting are abuse controls, not user authentication.
