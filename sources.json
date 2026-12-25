@@ -1,7 +1,7 @@
 {
   "title": "The Latter-day Saint Answer — Separated Source Library",
-  "version": 1,
-  "note": "This is a curated discovery index, not a full-text corpus. Each source must be opened and read in context. Categories must remain separate in every answer.",
+  "version": "2.0",
+  "note": "Reference metadata with official URLs. The Worker retrieves page excerpts at request time when available; metadata alone is not evidence of full-text review.",
   "entries": [
     {
       "id": "BY-CH06",
@@ -198,6 +198,116 @@
         "public_service",
         "character",
         "leadership"
+      ]
+    },
+    {
+      "id": "CH-ANXIETY-001",
+      "category": "church_resource",
+      "author": "The Church of Jesus Christ of Latter-day Saints",
+      "title": "When to Consider Professional Help",
+      "date": "Counseling Resources",
+      "url": "https://www.churchofjesuschrist.org/study/manual/counseling-resources/mental-health/when-to-consider-professional-help?lang=eng",
+      "description": "Official guidance on when persistent anxiety, panic, intrusive thoughts, or other mental-health concerns warrant professional evaluation and how Church leaders can support without acting as clinicians.",
+      "topics": [
+        "anxiety",
+        "panic",
+        "intrusive thoughts",
+        "mental health",
+        "professional help"
+      ]
+    },
+    {
+      "id": "CH-ANXIETY-002",
+      "category": "church_resource",
+      "author": "The Church of Jesus Christ of Latter-day Saints",
+      "title": "Managing Stress and Anxiety: Jesus Christ Can Help Us Manage Our Stress and Anxiety",
+      "date": "Old Testament Seminary Teacher Manual (2026)",
+      "url": "https://www.churchofjesuschrist.org/study/manual/old-testament-seminary-manual-2026/65-physical-and-emotional-health/654-managing-stress-and-anxiety?lang=eng",
+      "description": "Official lesson material on stress and anxiety, the Savior's promised peace, and practical skills for managing distress.",
+      "topics": [
+        "anxiety",
+        "stress",
+        "peace",
+        "Jesus Christ",
+        "emotional health"
+      ]
+    },
+    {
+      "id": "CH-ANXIETY-003",
+      "category": "church_resource",
+      "author": "The Church of Jesus Christ of Latter-day Saints",
+      "title": "Finding the Right Mental Health Resource",
+      "date": "16 June 2026",
+      "url": "https://www.churchofjesuschrist.org/life/family-services/finding-the-right-mental-health-resource?lang=eng",
+      "description": "Official overview of Church mental-health resources, including Life Help, emotional resilience courses, Family Services, and professional counseling pathways.",
+      "topics": [
+        "mental health",
+        "anxiety",
+        "Family Services",
+        "emotional resilience"
+      ]
+    },
+    {
+      "id": "GC-EYRING-PEACE-2023",
+      "category": "general_conference",
+      "author": "Henry B. Eyring",
+      "title": "Finding Personal Peace",
+      "date": "April 2023 General Conference",
+      "url": "https://www.churchofjesuschrist.org/study/general-conference/2023/04/17eyring?lang=eng",
+      "description": "General Conference address about the Savior's gift of peace and the Holy Ghost; useful for examining Christian peace without implying anxiety disappears on command.",
+      "topics": [
+        "peace",
+        "fear",
+        "Holy Ghost",
+        "Jesus Christ",
+        "anxiety"
+      ]
+    },
+    {
+      "id": "GC-BEDNAR-FEAR-2015",
+      "category": "general_conference",
+      "author": "David A. Bednar",
+      "title": "Therefore They Hushed Their Fears",
+      "date": "April 2015 General Conference",
+      "url": "https://www.churchofjesuschrist.org/study/general-conference/2015/04/therefore-they-hushed-their-fears?lang=eng",
+      "description": "General Conference address exploring fear, remembering the Lord, and the relationship between faith and emotional response.",
+      "topics": [
+        "fear",
+        "anxiety",
+        "faith",
+        "peace",
+        "Mosiah 23"
+      ]
+    },
+    {
+      "id": "GC-UCHTDORF-LOVE-2017",
+      "category": "general_conference",
+      "author": "Dieter F. Uchtdorf",
+      "title": "Perfect Love Casteth Out Fear",
+      "date": "April 2017 General Conference",
+      "url": "https://www.churchofjesuschrist.org/study/general-conference/2017/04/perfect-love-casteth-out-fear?lang=eng",
+      "description": "General Conference address on Christlike love as an antidote to fear, coercion, and oppression.",
+      "topics": [
+        "fear",
+        "anxiety",
+        "love",
+        "Jesus Christ"
+      ]
+    },
+    {
+      "id": "CH-RESILIENCE-001",
+      "category": "church_resource",
+      "author": "The Church of Jesus Christ of Latter-day Saints",
+      "title": "Developing Emotional Resilience",
+      "date": "Adjusting to Service Missionary Life Resource Booklet",
+      "url": "https://www.churchofjesuschrist.org/study/manual/adjusting-to-service-missionary-life-resource-booklet/3-developing-emotional-resilience?lang=eng",
+      "description": "Practical Church resource on accepting worry, focusing on controllable actions, slowing down, and living values even when fear remains.",
+      "topics": [
+        "anxiety",
+        "fear",
+        "worry",
+        "emotional resilience",
+        "coping"
       ]
     }
   ]
