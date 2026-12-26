@@ -381,7 +381,8 @@ function friendly(error){
   "auth/network-request-failed":"Connection failed. Check your internet connection.",
   "auth/operation-not-allowed":"Email/password sign-in is not enabled in Firebase."
  };
- return map[error?.code]||"We couldn't complete that request. Please try again.";
+ const code=error?.code||"unknown";
+ return map[code]||`Sign-in error (${code}). Please send this exact message to support.`;
 }
 function setBusy(value){[signInBtn,createBtn,resetBtn,signOutBtn].forEach(x=>{if(x)x.disabled=value;});}
 function getEmail(){const email=emailField.value.trim();if(!email){status("Enter your email address.",true);emailField.focus();return null;}return email;}
@@ -391,7 +392,7 @@ try{
  auth=getAuth(app);
  [signInBtn,createBtn,resetBtn].forEach(x=>x.disabled=false);
  status("Sign in to continue, or create your account.");
-}catch(error){console.error(error);status("Firebase sign-in could not start. Please reload or contact the site administrator.",true);}
+}catch(error){console.error("Firebase initialization failed:",error);status("Firebase could not start: "+(error?.code||error?.message||"unknown error"),true);}
 
 signInBtn.addEventListener("click",async()=>{
  if(!auth)return;const email=getEmail();if(!email)return;
@@ -423,6 +424,11 @@ if(auth){
   loginScreen.classList.toggle("hidden",signedIn);
   appShell.classList.toggle("hidden",!signedIn);
   if(!signedIn)status("Sign in to continue, or create your account.");
+ },error=>{
+  console.error("Firebase authentication-state error:",error);
+  loginScreen.classList.remove("hidden");
+  appShell.classList.add("hidden");
+  status("Authentication check failed: "+(error?.code||error?.message||"unknown error"),true);
  });
 }
 </script>
