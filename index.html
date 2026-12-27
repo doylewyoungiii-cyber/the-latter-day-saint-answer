@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<title>The Latter-day Saint Answer · 5.14</title>
+<title>The Latter-day Saint Answer · 7.0</title>
 <style>
 :root{--navy:#102b46;--navy2:#173c5d;--blue:#28618a;--gold:#c5a15b;--cream:#f7f5ef;--paper:#fffefa;--ink:#1c2d3a;--muted:#687783;--line:#d9e0e4;--pale:#eaf0f3;--red:#8c302b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -67,6 +67,10 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 .bible-chapter:hover{background:var(--navy);border-color:var(--navy);color:white}
 @media(max-width:520px){.login-card{padding:30px 23px 24px}.login-actions{grid-template-columns:1fr}.headnote{display:none}.bible-book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+.pageview{display:none!important}.pageview.active-page{display:block!important}.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.dash-card{display:block;text-align:left;padding:20px;background:#fffefa;border:1px solid #d9e0e4;border-top:4px solid #c5a15b;color:#102b46;cursor:pointer;font:inherit}.dash-card strong{display:block;font:700 21px Georgia,serif}.dash-card span{font-size:13px;color:#687783}.page-back{margin:0 0 14px}.role-note{background:#f2eee3;border-left:4px solid #c5a15b;padding:12px;margin:12px 0;font-size:13px}
+.scripture-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.scripture-tabs button{background:#edf2f4;border:1px solid #bdcbd4;color:#102b46;padding:9px 13px;font-weight:750;cursor:pointer}.scripture-tabs button[aria-pressed=true]{background:#102b46;color:white}.scripture-card{background:#f2eee3;border-left:4px solid #c5a15b;padding:14px;margin:12px 0}.scripture-card h3{margin:0 0 5px;color:#102b46;font:700 19px Georgia,serif}.scripture-card a{color:#205d86;font-weight:750}
+@media(max-width:600px){.dashboard-grid{grid-template-columns:1fr}.topnavin{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -99,8 +103,9 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 <div><div class="brand">The Latter-day Saint Answer</div><div class="tag">Faith · Scripture · Evidence · Thoughtful Counsel</div></div>
 <div class="headnote">AN INDEPENDENT<br>PASTORAL &amp; THEOLOGICAL RESOURCE</div><button id="signOutBtn" class="header-signout" type="button">Sign out</button>
 </div></header>
-<nav class="topnav"><div class="topnavin"><a href="#bishops-office">Bishop's Office</a><a href="#classroom">Bishop's Classroom</a><a href="#notes">Notes</a><a href="#study-room">Theological Study Room</a><a href="#scripture-library">Source Method</a></div></nav>
+<nav class="topnav"><div class="topnavin"><a href="#dashboard" data-page-link="dashboard">Home</a><a href="#bishops-office" data-page-link="bishop">Bishop</a><a href="#classroom" data-page-link="director">Director of Studies</a><a href="#classroom-chat-page" data-page-link="classroom-chat-page">Classroom</a><a href="#bishop-young-page" data-page-link="bishop-young-page">Bishop Young</a><a href="#study-room" data-page-link="library">Scripture Library</a><a href="#notes" data-page-link="notes">Notes</a></div></nav>
 <main class="wrap">
+<section id="dashboard" class="hero pageview active-page"><div class="eyebrow">Your theological study environment</div><h1>Faith deserves thoughtful answers.</h1><p>Choose where you want to begin. Each office has its own purpose, voice, and conversation.</p><div class="dashboard-grid"><button class="dash-card" data-go="bishop"><strong>The Bishop</strong><span>Personal counsel · listening · challenge · scripture reflection</span></button><button class="dash-card" data-go="director"><strong>Director of Studies</strong><span>Progressive lessons · Level 1 and Level 2</span></button><button class="dash-card" data-go="classroom-chat-page"><strong>The Classroom</strong><span>Interactive theological discussion and examination</span></button><button class="dash-card" data-go="bishop-young-page"><strong>Bishop Young</strong><span>Historically grounded Brigham Young-inspired perspective</span></button><button class="dash-card" data-go="library" style="grid-column:1/-1"><strong>Scripture Library</strong><span>Bible · Book of Mormon · Doctrine and Covenants · Pearl of Great Price</span></button></div></section>
 
 
 <section class="hero">
@@ -109,9 +114,9 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 <p>Bring the questions that matter. Explore them through Latter-day Saint theology, scripture, careful reasoning, and compassionate pastoral conversation.</p>
 <div class="herofoot"><span>Pastoral conversation</span><span>Scriptural reflection</span><span>Honest examination</span></div>
 </section>
-<div class="layout">
+<div class="layout pageview" data-page="bishop">
 <div class="maincol">
-<section class="panel" id="bishops-office">
+<section class="panel pageview" data-page="bishop" id="bishops-office">
 <h2>The Bishop's Office</h2>
 <p class="intro">Choose how you'd like to approach the conversation. You can ask follow-up questions and build on what has already been discussed in this session.</p>
 <div class="modebar" role="group" aria-label="Conversation approach">
@@ -133,7 +138,7 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 <div class="notice">Your messages and conversation context are retained in this browser session so the Bishop can refer back to earlier points. Starting a new conversation clears the active discussion. Avoid entering highly sensitive personal information. This is an independent, unofficial resource—not an actual bishop or Church authority. The Bishop uses a measured, pragmatic, polished, evidence-minded voice; it does not imitate a real public figure.</div>
 </section>
 
-<section class="panel" id="reading-room"><h2>Read Scripture Together</h2><p class="intro">The Church website does not permit its scripture pages to be embedded here. Open the assigned passage in a separate tab, read it in context, then return here and tell the Bishop what you noticed.</p><div class="readerhead"><strong id="readerTitle">No passage selected yet</strong><a id="readerExternal" class="secondary" href="https://www.churchofjesuschrist.org/study/scriptures?lang=eng" target="_blank" rel="noopener noreferrer">Open official scripture passage ↗</a></div><p class="small">The passage opens directly on ChurchofJesusChrist.org. Your conversation remains available in this browser session while you read.</p></section>
+<section class="panel pageview" data-page="bishop" id="reading-room"><h2>Read Scripture Together</h2><p class="intro">The Church website does not permit its scripture pages to be embedded here. Open the assigned passage in a separate tab, read it in context, then return here and tell the Bishop what you noticed.</p><div class="readerhead"><strong id="readerTitle">No passage selected yet</strong><a id="readerExternal" class="secondary" href="https://www.churchofjesuschrist.org/study/scriptures?lang=eng" target="_blank" rel="noopener noreferrer">Open official scripture passage ↗</a></div><p class="small">The passage opens directly on ChurchofJesusChrist.org. Your conversation remains available in this browser session while you read.</p></section>
 </div>
 <aside class="sidecol">
 <section class="sidecard"><h3>How would you like to begin?</h3><p>Choose a starting point. The conversation can go wherever it needs to go.</p>
@@ -150,20 +155,22 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 </aside>
 </div>
 
-<section class="panel" id="classroom"><div class="eyebrow" style="color:#98783d">Your daily course of study · instruction · reflection · assignments</div><h2>The Bishop’s Classroom</h2><p class="intro">Your daily LDS study classroom: each lesson teaches the ideas in depth, develops them through scripture and historical context, works through examples, and ends with a written assignment. Then the Bishop tutors you through your answer in a continuing conversation. Your course progress and submitted work are saved in this browser.</p><div class="studygrid"><div class="studyfield"><label for="degreeLevel">Academic level</label><select id="degreeLevel"><option value="bachelors">Bachelor’s level</option><option value="masters">Master’s level</option></select></div><div class="studyfield"><label for="courseSelect">Course</label><select id="courseSelect"></select></div><div class="studyfield"><label for="lessonSelect">Assigned lesson</label><select id="lessonSelect"></select></div></div><div class="actions"><button class="primary" id="autoAssign" type="button">Begin my next daily lesson</button><button class="secondary" id="assignLesson" type="button">Start this lesson</button><span class="small" id="classProgress">No lessons completed yet.</span></div><div class="status" id="lessonStatus" aria-live="polite"></div><div id="lessonOutput" class="bubble ai" style="display:none;max-width:100%;margin-top:14px"><span class="who">Bishop · Lesson</span><p id="lessonText"></p></div><section id="assignmentArea" class="hidden" style="margin-top:16px"><h3 style="font:700 20px Georgia,serif;color:var(--navy)">Your written assignment · guided discussion</h3><p class="small">The Bishop has already taught the lesson and assigned the writing task above. Submit your own work here. The Bishop will engage with your actual reasoning, help you deepen it, and ask focused follow-ups only when useful.</p><div id="assignmentChat" class="assignment-chat" aria-live="polite"></div><label for="assignmentReply">Your response</label><textarea id="assignmentReply" maxlength="5000" placeholder="Write your answer or respond to the Bishop’s follow-up…"></textarea><div class="actions"><button class="primary" id="sendAssignmentReply" type="button">Send response</button><button class="secondary" id="finishAssignment" type="button">Ask for final assessment</button></div></section><div id="assessmentOutput" class="bubble ai hidden" style="max-width:100%;margin-top:14px"><span class="who">Instructor · Assessment</span><p id="assessmentText"></p></div><div class="actions"><button class="secondary hidden" id="completeLesson" type="button">Mark lesson complete and unlock next</button></div><div class="notice">Course progress, notes, and assignment conversations are saved in this browser on this device; they are not synced between devices. Submitted work is sent to the AI service for feedback. This is an educational simulation, not an actual Church calling or ecclesiastical evaluation.</div></section>
+<section class="panel pageview" data-page="director" id="classroom"><div class="eyebrow" style="color:#98783d">Your daily course of study · instruction · reflection · assignments</div><h2>The Director of Studies</h2><p class="intro">Your daily LDS study classroom: each lesson teaches the ideas in depth, develops them through scripture and historical context, works through examples, and ends with a written assignment. Then the Classroom Instructor engages with your answer in a continuing conversation. Your course progress and submitted work are saved in this browser.</p><div class="studygrid"><div class="studyfield"><label for="degreeLevel">Academic level</label><select id="degreeLevel"><option value="level1">Level 1</option><option value="level2">Level 2</option></select></div><div class="studyfield"><label for="courseSelect">Course</label><select id="courseSelect"></select></div><div class="studyfield"><label for="lessonSelect">Assigned lesson</label><select id="lessonSelect"></select></div></div><div class="actions"><button class="primary" id="autoAssign" type="button">Begin my next daily lesson</button><button class="secondary" id="assignLesson" type="button">Start this lesson</button><span class="small" id="classProgress">No lessons completed yet.</span></div><div class="status" id="lessonStatus" aria-live="polite"></div><div id="lessonOutput" class="bubble ai" style="display:none;max-width:100%;margin-top:14px"><span class="who">Director of Studies · Lesson</span><p id="lessonText"></p></div><section id="assignmentArea" class="hidden" style="margin-top:16px"><h3 style="font:700 20px Georgia,serif;color:var(--navy)">Your written assignment · guided discussion</h3><p class="small">The Director has already taught the lesson and assigned the writing task above. Submit your own work here. The Classroom Instructor will engage with your actual reasoning, help you deepen it, and ask focused follow-ups only when useful.</p><div id="assignmentChat" class="assignment-chat" aria-live="polite"></div><label for="assignmentReply">Your response</label><textarea id="assignmentReply" maxlength="5000" placeholder="Write your answer or respond to the Bishop’s follow-up…"></textarea><div class="actions"><button class="primary" id="sendAssignmentReply" type="button">Send response</button><button class="secondary" id="finishAssignment" type="button">Ask for final assessment</button></div></section><div id="assessmentOutput" class="bubble ai hidden" style="max-width:100%;margin-top:14px"><span class="who">Instructor · Assessment</span><p id="assessmentText"></p></div><div class="actions"><button class="secondary hidden" id="completeLesson" type="button">Mark lesson complete and unlock next</button></div><div class="notice">Course progress, notes, and assignment conversations are saved in this browser on this device; they are not synced between devices. Submitted work is sent to the AI service for feedback. This is an educational simulation, not an actual Church calling or ecclesiastical evaluation.</div></section>
 
-<section class="panel" id="notes"><div class="eyebrow" style="color:#98783d">Personal study journal</div><h2>My Notes</h2><p class="intro">Keep scripture observations, questions, insights from the Bishop’s Office, and thoughts from your classroom assignments. Notes save automatically on this device.</p><label for="personalNotes">Study notes</label><textarea id="personalNotes" class="notes-area" placeholder="Write your notes here…"></textarea><div class="actions"><span class="small" id="notesStatus" aria-live="polite">Notes are saved automatically in this browser.</span><button class="secondary" id="clearNotes" type="button">Clear notes</button></div></section>
+<section class="panel pageview" data-page="classroom-chat-page" id="classroom-chat-page"><div class="eyebrow">Interactive theological discussion</div><h2>The Classroom Instructor</h2><p class="intro">A Socratic discussion space. Bring an argument, interpretation, or question. The Instructor will examine your reasoning, introduce distinctions, and challenge you to defend your conclusions.</p><div class="role-note">This is separate from the Director's structured lessons. The Instructor is here to discuss and test ideas, not deliver the curriculum.</div><div id="discussionChat" class="chat"><div class="bubble ai"><span class="who">Classroom Instructor</span><p>Bring me a claim or question you want to examine. We will work through the reasoning carefully.</p></div></div><label for="discussionInput">Your argument or question</label><textarea id="discussionInput" maxlength="4000" placeholder="What idea would you like to examine?"></textarea><div class="actions"><button class="primary" id="discussionSend">Begin discussion</button><button class="secondary" id="discussionClear">New discussion</button></div><div class="status" id="discussionStatus" aria-live="polite"></div></section>
+<section class="panel pageview" data-page="bishop-young-page" id="bishop-young-page"><div class="eyebrow">Historical perspective · Brigham Young</div><h2>Bishop Young</h2><p class="intro">A historically grounded chatbot inspired by Brigham Young's documented public teachings and nineteenth-century leadership.</p><div class="role-note"><strong>Historical integrity:</strong> This is an AI interpretation, not Brigham Young himself. Generated dialogue is never a historical quotation. Controversial and time-bound teachings will be identified and contextualized rather than presented as current Church doctrine.</div><div id="youngChat" class="chat"><div class="bubble ai"><span class="who">Bishop Young · Historical perspective</span><p>Bring forward the question. We will consider it through the practical and theological concerns found in Brigham Young's documented public teachings, with attention to the time in which he lived.</p></div></div><label for="youngInput">What would you ask?</label><textarea id="youngInput" maxlength="4000" placeholder="Ask a question about faith, work, family, leadership, Zion, responsibility, or a historical teaching…"></textarea><div class="actions"><button class="primary" id="youngSend">Ask Bishop Young</button><button class="secondary" id="youngClear">New conversation</button></div><div class="status" id="youngStatus" aria-live="polite"></div></section>
+<section class="panel pageview" data-page="notes" id="notes"><div class="eyebrow" style="color:#98783d">Personal study journal</div><h2>My Notes</h2><p class="intro">Keep scripture observations, questions, insights from the Bishop’s Office, and thoughts from your classroom assignments. Notes save automatically on this device.</p><label for="personalNotes">Study notes</label><textarea id="personalNotes" class="notes-area" placeholder="Write your notes here…"></textarea><div class="actions"><span class="small" id="notesStatus" aria-live="polite">Notes are saved automatically in this browser.</span><button class="secondary" id="clearNotes" type="button">Clear notes</button></div></section>
 
-<section class="panel" id="church-search"><h2>Find more from the Church</h2><p class="intro">The Bishop prioritizes relevant official Church resources and General Conference talks. When the Worker can retrieve the actual page text, it uses that material in its answer; otherwise it must say the source text was not available rather than pretending to have researched it.</p><label for="churchQuery">Search official Church resources</label><input id="churchQuery" type="search" placeholder="e.g. grace, revelation, agency, forgiveness" style="width:100%;padding:12px;border:1px solid #bdcbd4;font:inherit"><div class="actions"><button class="primary" id="churchSearchBtn" type="button">Search Church website</button><button class="secondary" id="conferenceSearchBtn" type="button">Find conference talks on YouTube</button></div><p class="small">YouTube results are searched through the official General Conference channel. Check the channel and talk title before relying on a result.</p></section>
+<section class="panel pageview" data-page="research" id="church-search"><h2>Find more from the Church</h2><p class="intro">The Bishop prioritizes relevant official Church resources and General Conference talks. When the Worker can retrieve the actual page text, it uses that material in its answer; otherwise it must say the source text was not available rather than pretending to have researched it.</p><label for="churchQuery">Search official Church resources</label><input id="churchQuery" type="search" placeholder="e.g. grace, revelation, agency, forgiveness" style="width:100%;padding:12px;border:1px solid #bdcbd4;font:inherit"><div class="actions"><button class="primary" id="churchSearchBtn" type="button">Search Church website</button><button class="secondary" id="conferenceSearchBtn" type="button">Find conference talks on YouTube</button></div><p class="small">YouTube results are searched through the official General Conference channel. Check the channel and talk title before relying on a result.</p></section>
 
 
-<section class="panel" id="study-room">
-  <div class="eyebrow" style="color:#98783d">The Bible · Study library</div>
-  <h2>Explore the Bible</h2>
+<section class="panel pageview" data-page="library" id="study-room">
+  <div class="eyebrow" style="color:#98783d">Four Standard Works · Study Library</div>
+  <h2>Explore the Standard Works</h2>
   <p class="intro">Choose a book to see its chapters. Select a chapter to open the official scripture text.</p>
   <div class="bible-toolbar">
-    <label for="bibleSearch">Find a book</label>
-    <input id="bibleSearch" type="search" placeholder="Search Bible books…" autocomplete="off">
+    <label for="bibleSearch">Find a book or section</label>
+    <input id="bibleSearch" type="search" placeholder="Search all standard works…" autocomplete="off">
   </div>
   <div id="bibleBooks" class="bible-books">
     <p class="small">Loading the Bible library…</p>
@@ -179,9 +186,9 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
     <p class="small">Choose a chapter to open it at ChurchofJesusChrist.org.</p>
     <div id="bibleChapters" class="bible-chapters"></div>
   </div>
-  <div class="notice">Scripture text opens on the official Church website. This library organizes Bible chapter references; it does not reproduce the full Bible text.</div>
+  <div class="notice">Scripture text opens on the official Church website. This library organizes chapter and section references. Scripture text opens on the official Church website.</div>
 </section>
-<section class="panel" id="scripture-library">
+<section class="panel pageview" data-page="research" id="scripture-library">
 <h2>Ways to examine a theological question</h2>
 <p class="intro">A serious study benefits from distinguishing the kind of claim being made. These are lenses for inquiry, not competing authorities.</p>
 <div class="perspectives">
@@ -247,7 +254,7 @@ const bibleSearch=document.getElementById('bibleSearch');
 const chapterPanel=document.getElementById('bibleChapterPanel');
 const chapterGrid=document.getElementById('bibleChapters');
 const bibleBookTitle=document.getElementById('selectedBookTitle');
-const collectionOrder=['Old Testament','New Testament'];
+const collectionOrder=['Old Testament','New Testament','Book of Mormon','Doctrine and Covenants','Pearl of Great Price'];
 function renderBibleBooks(){
   const q=(bibleSearch.value||'').trim().toLowerCase();
   bibleBooksBox.replaceChildren();
@@ -302,7 +309,7 @@ async function loadCatalog(){
     if(!response.ok)throw new Error('HTTP '+response.status);
     const data=await response.json();
     if(!Array.isArray(data.entries))throw new Error('Unexpected scripture index format');
-    catalogEntries=data.entries.filter(x=>x.collection==='Old Testament'||x.collection==='New Testament');
+    catalogEntries=data.entries.filter(x=>['Old Testament','New Testament','Book of Mormon','Doctrine and Covenants','Pearl of Great Price'].includes(x.collection));
     renderBibleBooks();
   }catch(error){
     bibleBooksBox.replaceChildren(el('p','error','Could not load the Bible index. Confirm passages.json is in the GitHub Pages repository root.'));
@@ -348,6 +355,21 @@ renderHistory();
 </script>
 
 
+
+// Multi-page navigation: each destination is a dedicated view, not a long scrolling page.
+const pageNames=['dashboard','bishop','director','classroom-chat-page','bishop-young-page','library','notes','research'];
+function showPage(name){const target=pageNames.includes(name)?name:'dashboard';document.querySelectorAll('.pageview').forEach(n=>n.classList.toggle('active-page',n.id==='dashboard'?target==='dashboard':n.dataset.page===target));document.querySelectorAll('[data-page-link]').forEach(a=>a.classList.toggle('active',a.dataset.pageLink===target));if(target==='bishop')document.getElementById('bishops-office')?.scrollIntoView({block:'start'});window.scrollTo({top:0,behavior:'instant'});}
+document.querySelectorAll('[data-page-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.pageLink);history.replaceState(null,'','#'+a.dataset.pageLink);}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showPage(b.dataset.go);history.replaceState(null,'','#'+b.dataset.go);}));
+const roleTurns={young:[],discussion:[]};
+function addRoleBubble(container,who,content,kind='ai'){const n=document.createElement('div');n.className='bubble '+kind;const w=document.createElement('span');w.className='who';w.textContent=who;const p=document.createElement('p');p.textContent=content;n.append(w,p);container.append(n);n.scrollIntoView({behavior:'smooth',block:'end'});}
+async function roleChat(kind){const young=kind==='young',input=document.getElementById(young?'youngInput':'discussionInput'),box=document.getElementById(young?'youngChat':'discussionChat'),status=document.getElementById(young?'youngStatus':'discussionStatus'),button=document.getElementById(young?'youngSend':'discussionSend'),q=input.value.trim();if(!q)return;button.disabled=true;status.textContent='Preparing a response…';addRoleBubble(box,'You',q,'user');roleTurns[kind].push({role:'user',content:q});input.value='';try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:young?'bishop_young':'classroom_chat',problem:q,studentResponse:q,history:roleTurns[kind],assignmentHistory:roleTurns[kind],voice:'member'})});const d=await r.json();if(!r.ok)throw Error(d.error||'The service is unavailable.');addRoleBubble(box,young?'Bishop Young · Historical perspective':'Classroom Instructor',d.answer);roleTurns[kind].push({role:'assistant',content:d.answer});status.textContent='';}catch(e){status.textContent=e.message;input.value=q;roleTurns[kind].pop();}finally{button.disabled=false;}}
+document.getElementById('youngSend').addEventListener('click',()=>roleChat('young'));document.getElementById('discussionSend').addEventListener('click',()=>roleChat('discussion'));
+function clearRole(kind){roleTurns[kind]=[];const young=kind==='young',box=document.getElementById(young?'youngChat':'discussionChat');box.replaceChildren();addRoleBubble(box,young?'Bishop Young · Historical perspective':'Classroom Instructor',young?'Bring forward the question. We will consider it through documented historical teachings, with attention to their context.':'Bring me a claim or question you want to examine.');document.getElementById(young?'youngStatus':'discussionStatus').textContent='';}
+document.getElementById('youngClear').addEventListener('click',()=>clearRole('young'));document.getElementById('discussionClear').addEventListener('click',()=>clearRole('discussion'));
+// Initial route supports direct links and browser navigation.
+showPage(location.hash==='#bishop'?'bishop':location.hash==='#director'?'director':location.hash==='#library'?'library':location.hash==='#bishop-young-page'?'bishop-young-page':location.hash==='#classroom-chat-page'?'classroom-chat-page':'dashboard');
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -381,8 +403,7 @@ function friendly(error){
   "auth/network-request-failed":"Connection failed. Check your internet connection.",
   "auth/operation-not-allowed":"Email/password sign-in is not enabled in Firebase."
  };
- const code=error?.code||"unknown";
- return map[code]||`Sign-in error (${code}). Please send this exact message to support.`;
+ return map[error?.code]||"We couldn't complete that request. Please try again.";
 }
 function setBusy(value){[signInBtn,createBtn,resetBtn,signOutBtn].forEach(x=>{if(x)x.disabled=value;});}
 function getEmail(){const email=emailField.value.trim();if(!email){status("Enter your email address.",true);emailField.focus();return null;}return email;}
@@ -392,7 +413,7 @@ try{
  auth=getAuth(app);
  [signInBtn,createBtn,resetBtn].forEach(x=>x.disabled=false);
  status("Sign in to continue, or create your account.");
-}catch(error){console.error("Firebase initialization failed:",error);status("Firebase could not start: "+(error?.code||error?.message||"unknown error"),true);}
+}catch(error){console.error(error);status("Firebase sign-in could not start. Please reload or contact the site administrator.",true);}
 
 signInBtn.addEventListener("click",async()=>{
  if(!auth)return;const email=getEmail();if(!email)return;
@@ -424,11 +445,6 @@ if(auth){
   loginScreen.classList.toggle("hidden",signedIn);
   appShell.classList.toggle("hidden",!signedIn);
   if(!signedIn)status("Sign in to continue, or create your account.");
- },error=>{
-  console.error("Firebase authentication-state error:",error);
-  loginScreen.classList.remove("hidden");
-  appShell.classList.add("hidden");
-  status("Authentication check failed: "+(error?.code||error?.message||"unknown error"),true);
  });
 }
 </script>

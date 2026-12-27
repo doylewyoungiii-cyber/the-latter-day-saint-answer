@@ -1,13 +1,14 @@
-THE LATTER-DAY SAINT ANSWER — VERSION 5.6
+# The Latter-day Saint Answer — v7.0
 
-Fixes:
-- Removes the embedded Church scripture iframe. The Church site blocks embedding; readings now open in a separate tab.
-- Sends structured conversation history instead of flattening it into the latest question.
-- Retains up to 40 messages in the current browser session and sends up to 20 prior messages with each follow-up.
-- Makes Bishop replies shorter and more conversational, especially on follow-up turns.
+## GitHub Pages files
+Upload/replace these files in the repository root:
+- index.html (use index-v7.0.html renamed to index.html)
+- passages.json
+- keep sources.json unchanged
 
-Install:
-1. Replace GitHub Pages index.html with this package's index.html. Leave passages.json and sources.json unchanged.
-2. Replace the Cloudflare Worker code with worker.js and deploy.
-3. Keep existing bindings and variables unchanged.
-4. Check /health for version 5.6.
+## Cloudflare Worker
+Paste worker-v7.0.js into the existing Worker and Deploy. Keep existing bindings: AI, RATE_LIMITER, ALLOWED_ORIGIN, CATALOG_URL, SOURCES_URL. CATALOG_URL should point to the GitHub Pages passages.json URL. SOURCES_URL should continue to point to your existing sources.json.
+
+The frontend preserves the Firebase project configuration and sign-in flow from v5.14. The new historical chatbot is clearly labeled as an AI historical interpretation, not Brigham Young himself.
+
+Note: Scripture links open official Church pages. The index covers the four standard works and chapter/section navigation; it does not reproduce copyrighted scripture text.
