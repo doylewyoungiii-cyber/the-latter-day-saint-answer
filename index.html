@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<title>The Latter-day Saint Answer · 7.1</title>
+<title>The Latter-day Saint Answer · 7.1.1</title>
 <style>
 :root{--navy:#102b46;--navy2:#173c5d;--blue:#28618a;--gold:#c5a15b;--cream:#f7f5ef;--paper:#fffefa;--ink:#1c2d3a;--muted:#687783;--line:#d9e0e4;--pale:#eaf0f3;--red:#8c302b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -357,6 +357,7 @@ renderHistory();
 
 
 
+<script>
 // Version 7.1: functional page navigation and independent persistent conversations.
 const pageNames=['dashboard','bishop','director','classroom-chat-page','bishop-young-page','library','notes','research'];
 function routeFromHash(){const h=location.hash.replace(/^#/, '');return pageNames.includes(h)?h:(h==='classroom'?'director':h==='bishops-office'?'bishop':h==='study-room'?'library':'dashboard');}
@@ -380,6 +381,8 @@ for(const [id,kind] of [['youngInput','young'],['discussionInput','discussion']]
 document.getElementById('youngClear').addEventListener('click',()=>clearRole('young'));document.getElementById('discussionClear').addEventListener('click',()=>clearRole('discussion'));
 loadRole('young');loadRole('discussion');
 showPage(routeFromHash());
+
+</script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
