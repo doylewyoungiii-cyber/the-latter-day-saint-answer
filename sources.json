@@ -1,7 +1,7 @@
 {
   "title": "The Latter-day Saint Answer — Separated Source Library",
-  "version": "2.0",
-  "note": "Reference metadata with official URLs. The Worker retrieves page excerpts at request time when available; metadata alone is not evidence of full-text review.",
+  "version": "8.1",
+  "note": "Curated source metadata. Entries link to source pages; the Worker does not possess or reproduce every full text. Historical specialists must distinguish primary records from secondary scholarship and identify catalog limitations.",
   "entries": [
     {
       "id": "BY-CH06",
@@ -308,6 +308,150 @@
         "worry",
         "emotional resilience",
         "coping"
+      ]
+    },
+    {
+      "id": "HIST-JSP-LETTER-BY-1844",
+      "category": "historical_source",
+      "author": "Hyrum Smith and Joseph Smith",
+      "title": "Letter to Brigham Young, 17 and 20 June 1844",
+      "date": "17 and 20 June 1844",
+      "url": "https://www.josephsmithpapers.org/paper-summary/letter-to-brigham-young-17-and-20-june-1844/1",
+      "description": "Digitized contemporary letter draft addressed to Brigham Young, with a detailed source note and provenance discussion. Useful for studying the crisis in Nauvoo and documentary transmission; not a statement authored by Brigham Young.",
+      "topics": [
+        "Nauvoo",
+        "1844 succession",
+        "correspondence",
+        "primary source",
+        "provenance"
+      ]
+    },
+    {
+      "id": "HIST-JSP-JOURNAL-JUNE-1844",
+      "category": "historical_source",
+      "author": "Willard Richards and editorial team",
+      "title": "Journal, December 1842–June 1844; Book 4, 1 March–22 June 1844",
+      "date": "Contemporary journal entries; edited documentary edition",
+      "url": "https://www.josephsmithpapers.org/paper-summary/journal-december-1842-june-1844-book-4-1-march-22-june-1844/162",
+      "description": "Documentary edition of a contemporary journal entry with editorial annotation. Useful for evaluating chronology and comparing records; note the distinction between the original entry and later editorial explanation.",
+      "topics": [
+        "Nauvoo",
+        "1844",
+        "journal",
+        "chronology",
+        "primary source"
+      ]
+    },
+    {
+      "id": "HIST-JSP-COUNCIL-FIFTY",
+      "category": "historical_source",
+      "author": "Council of Fifty; edited documentary edition",
+      "title": "Council of Fifty Minutes, March 1844–January 1846",
+      "date": "1844–1846 minutes; published documentary edition",
+      "url": "https://www.josephsmithpapers.org/paper-summary/council-of-fifty-minutes-march-1844-january-1846-volume-1-10-march-1844-1-march-1845/3",
+      "description": "Digitized and transcribed minutes with editorial context. Useful for institutional history and early leadership decisions; assess the record's authorship, audience, and meeting context.",
+      "topics": [
+        "Council of Fifty",
+        "Nauvoo",
+        "leadership",
+        "institutional history",
+        "primary source"
+      ]
+    },
+    {
+      "id": "HIST-JSP-WIGHT-KIMBALL-1844",
+      "category": "historical_source",
+      "author": "Lyman Wight and Heber C. Kimball",
+      "title": "Letter from Lyman Wight and Heber C. Kimball, June 1844",
+      "date": "19, 21, and 24 June 1844",
+      "url": "https://www.josephsmithpapers.org/paper-summary/letter-from-lyman-wight-and-heber-c-kimball-19-21-and-24-june-1844/2",
+      "description": "Contemporary multi-part correspondence with a source note describing handwriting, signatures, physical form, and archival context. Useful for documentary method and the 1844 crisis.",
+      "topics": [
+        "correspondence",
+        "1844",
+        "Nauvoo",
+        "primary source",
+        "archival provenance"
+      ]
+    },
+    {
+      "id": "HIST-BYU-BRIGHAM-YOUNG-DOCS",
+      "category": "historical_source",
+      "author": "Ronald W. Walker and David J. Whittaker",
+      "title": "The Historians’ Corner: Brigham Young",
+      "date": "BYU Studies 32:3",
+      "url": "https://byustudies.byu.edu/article/introduction-32-3",
+      "description": "Scholarly historical discussion of Brigham Young that introduces newly published documents and emphasizes the complexity of historical biography. Secondary scholarship; use alongside the documents themselves.",
+      "topics": [
+        "Brigham Young",
+        "historical biography",
+        "documents",
+        "secondary scholarship"
+      ]
+    },
+    {
+      "id": "HIST-JSP-INTRO-PAPERS",
+      "category": "historical_source",
+      "author": "The Joseph Smith Papers editorial project",
+      "title": "Joseph Smith and His Papers: An Introduction",
+      "date": "Project introduction",
+      "url": "https://www.josephsmithpapers.org/articles/joseph-smith-and-his-papers-an-introduction",
+      "description": "Explains the documentary project, its record groups, and editorial approach. Useful for understanding what a documentary edition includes and what its scope does not establish.",
+      "topics": [
+        "documentary editing",
+        "archives",
+        "provenance",
+        "methodology"
+      ]
+    },
+    {
+      "id": "BY-DISC-1853-08-14",
+      "category": "brigham_young",
+      "author": "Brigham Young (discourse reported by George D. Watt)",
+      "title": "True and False Riches",
+      "date": "14 August 1853; Journal of Discourses 1:264–276",
+      "url": "https://brighamyoungcenter.org/s/byp/item/1115",
+      "source_type": "reported discourse transcript; not an autograph manuscript",
+      "description": "A discourse attributed to Brigham Young and reported by George D. Watt at a special conference in Salt Lake City. Treat as a reported sermon, not as a text Young personally wrote or as a verbatim autograph transcript.",
+      "topics": [
+        "wealth",
+        "riches",
+        "stewardship",
+        "discourse",
+        "1853"
+      ]
+    },
+    {
+      "id": "BY-DISC-1857-08-16",
+      "category": "brigham_young",
+      "author": "Brigham Young (discourse reported by George D. Watt; edited by Albert Carrington)",
+      "title": "Sunday Morning Discourse, 16 August 1857",
+      "date": "16 August 1857",
+      "url": "https://brighamyoungcenter.org/s/byp/item/510",
+      "source_type": "reported discourse transcript; editorial mediation identified",
+      "description": "A reported Tabernacle discourse concerning the federal army and Utah. The Brigham Young Center record identifies George D. Watt as reporter and Albert Carrington as editor. It is not an autograph text by Young.",
+      "topics": [
+        "Utah War",
+        "federal army",
+        "leadership",
+        "discourse",
+        "1857"
+      ]
+    },
+    {
+      "id": "BY-DISC-1857-06-21",
+      "category": "brigham_young",
+      "author": "Brigham Young (discourse reported by George D. Watt)",
+      "title": "Remarks in the Salt Lake Bowery, 21 June 1857",
+      "date": "21 June 1857",
+      "url": "https://brighamyoungcenter.org/s/byp/item/508",
+      "source_type": "reported discourse transcript",
+      "description": "A discourse record attributed to Brigham Young and reported by George D. Watt. Treat as a reported public address with a named reporter, not a text personally written by Young.",
+      "topics": [
+        "sermon",
+        "public address",
+        "1857",
+        "leadership"
       ]
     }
   ]
