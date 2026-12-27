@@ -360,6 +360,7 @@ const pageNames=['dashboard','bishop','director','classroom-chat-page','bishop-y
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAC_VYt9OvB98jRgtThCx3UU8gtSFJsSgE",
@@ -397,6 +398,17 @@ function getEmail(){const email=emailField.value.trim();if(!email){status("Enter
 let auth;
 try{
  const app=initializeApp(firebaseConfig);
+ // App Check adds an attestation token to supported Firebase requests.
+ // Keep enforcement disabled until token generation has been verified in production.
+ try {
+  initializeAppCheck(app, {
+   provider: new ReCaptchaEnterpriseProvider("6LffA1IuAAAAALOYvSmxexoEjQFUVh97YNaPAbto"),
+   isTokenAutoRefreshEnabled: true
+  });
+  console.info("Firebase App Check initialized.");
+ } catch(appCheckError) {
+  console.error("Firebase App Check initialization failed:", appCheckError);
+ }
  auth=getAuth(app);
  [signInBtn,createBtn,resetBtn].forEach(x=>x.disabled=false);
  status("Sign in to continue, or create your account.");
