@@ -510,13 +510,13 @@ for(const [k,c] of Object.entries(SPECIALISTS)){
 
 // Bishop Young — separate conversation and strict historical profile.
 let youngTurns=[],youngSources=[],youngBusy=false;const youngChat=document.getElementById('youngChat');
-function drawYoung(){youngChat.replaceChildren();if(!youngTurns.length){addBubble(youngChat,'Bishop Young','Ask thy question plainly. Where the library holds a record of my teaching, I shall point thee to it; where it does not, the answer will say so.');addResume(youngChat,'young');}else youngTurns.forEach(t=>addBubble(youngChat,t.role==='user'?'You':'Bishop Young',t.content,t.role==='user'?'user':'ai',t.grounding));}
+function drawYoung(){youngChat.replaceChildren();if(!youngTurns.length){addBubble(youngChat,'Bishop Young','Ask thy question plainly. Where the library holds a record of my teaching, I shall point thee to it; where it does not, the answer will say so.');addResume(youngChat,'young');}else youngTurns.forEach(t=>addBubble(youngChat,t.role==='user'?'You':t.speaker||'Bishop Young',t.content,t.role==='user'?'user':'ai',t.grounding));}
 async function sendYoung(){
   const input=document.getElementById('youngInput'),q=input.value.trim(),button=document.getElementById('youngSend'),status=document.getElementById('youngStatus');
   if(!q||youngBusy)return;youngBusy=true;button.disabled=true;status.className='status';status.textContent='';
   const save=()=>saveChat('young',youngTurns,{sources:youngSources});
   youngTurns.push({role:'user',content:q});save();drawYoung();input.value='';const done=showThinking(youngChat,'Bishop Young','young');
-  try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'bishop_young',problem:q,history:sendableHistory(youngTurns.slice(0,-1))})});const d=await r.json();if(!r.ok)throw Error(d.error||'The AI service is unavailable.');done();youngTurns.push({role:'assistant',content:d.answer,grounding:d.grounding});youngSources=d.sources||[];const saved=save();drawYoung();renderSpecialistSources(d.sources,'youngSources');if(!saved){status.className='status error';status.textContent=SAVE_FAILED;}}
+  try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'bishop_young',problem:q,history:sendableHistory(youngTurns.slice(0,-1))})});const d=await r.json();if(!r.ok)throw Error(d.error||'The AI service is unavailable.');done();youngTurns.push({role:'assistant',content:d.answer,grounding:d.grounding,speaker:d.speaker});youngSources=d.sources||[];const saved=save();drawYoung();renderSpecialistSources(d.sources,'youngSources');if(!saved){status.className='status error';status.textContent=SAVE_FAILED;}}
   catch(e){done();if(youngTurns[youngTurns.length-1]?.role==='user'){youngTurns.pop();input.value=q;}save();drawYoung();status.textContent=(e.message||'Connection failed')+' Your message is ready to retry.';status.className='status error';}
   finally{youngBusy=false;button.disabled=false;}
 }
