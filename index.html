@@ -192,6 +192,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
 .specialist-grid .specialist{display:none}
 .specialist-grid[data-show=history] [data-specialist=history],.specialist-grid[data-show=theology] [data-specialist=theology],.specialist-grid[data-show=apologist] [data-specialist=apologist],.specialist-grid[data-show=missionary] [data-specialist=missionary]{display:block}
 }
+.vaultcode{font:700 19px/1.6 ui-monospace,Menlo,monospace;background:#f2eee3;border:1px solid var(--gold);padding:12px;text-align:center;letter-spacing:.5px;user-select:all}.vaultcheck{display:flex;gap:10px;align-items:center;margin:14px 0 0}.privacy .vaultcheck input{width:22px;height:22px;min-height:0;margin:0;flex:none}
 .install{margin-top:14px;background:#fffefa;color:var(--ink);border-top:4px solid var(--gold);padding:4px 18px 12px}.install[hidden]{display:none}.install summary{padding:10px 0;font-weight:700;color:var(--navy);cursor:pointer}.install ol{margin:0;padding-left:20px;font-size:15px}.install p{font-size:14px;margin:8px 0 0;color:var(--muted)}
 .privacy input{width:100%;margin-bottom:8px;min-height:46px;padding:10px 12px;border:1px solid #bdcbd4;font:inherit;font-size:16px}#deleteAccountBox{margin-top:14px}.syncnote{color:var(--muted)}
 .linkish{background:none;border:0;padding:8px 0;color:var(--navy);text-decoration:underline;font:inherit;cursor:pointer}
@@ -263,7 +264,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
 <div class="status" id="status" aria-live="polite"></div>
 </div>
 <section class="panel" style="margin-top:18px;background:#fbfaf5"><h2 style="font-size:21px">Scripture to Read &amp; Reflect On</h2><p class="small">Every scripture the Bishop mentions in this conversation is collected here.</p><div id="passages" class="reading-list" aria-live="polite"><div class="reading-empty">Scriptures the Bishop mentions will collect here.</div></div></section><section class="sources-panel" id="sources" aria-live="polite"><h3>Sources for this response</h3></section>
-<div class="notice">Each visit starts a fresh conversation. Earlier ones are saved under Past conversations until you delete them. They are saved to your account, so you can pick them up on another device. Avoid entering highly sensitive information. This is an independent, unofficial resource—not an actual bishop or Church authority. The Bishop uses a measured, pragmatic, polished, evidence-minded voice; it does not imitate a real public figure.</div>
+<div class="notice">Each visit starts a fresh conversation. Earlier ones are saved under Past conversations until you delete them. They are locked and saved to your account, so you can pick them up on another device and only you can open them. This is an independent, unofficial resource—not an actual bishop or Church authority. The Bishop uses a measured, pragmatic, polished, evidence-minded voice; it does not imitate a real public figure.</div>
 </section>
 
 </div>
@@ -323,7 +324,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
 <div><div class="journal-meta"><div><label for="journalTitle">Title</label><input id="journalTitle" type="text" maxlength="160" placeholder="Give this entry a title (optional)"></div><div><label for="journalDate">Date</label><input id="journalDate" type="date"></div></div>
 <label for="journalBody">Entry</label><textarea id="journalBody" placeholder="What did you learn, question, or feel today?"></textarea>
 <div class="actions"><span class="small" id="journalStatus" aria-live="polite">Entries save as you type.</span><button class="secondary" id="journalDelete" type="button" style="margin-left:auto">Delete entry</button></div></div>
-</div><div class="notice">Your journal is saved to your account and is not sent to the AI. <button class="linkish" data-privacy type="button">How your information is handled</button><br><span class="syncnote" role="status"></span></div></section>
+</div><div class="notice">Your journal is locked so that only you can read it, and it is not sent to the AI. <button class="linkish" data-privacy type="button">How your information is handled</button><br><span class="syncnote" role="status"></span></div></section>
 
 <section class="panel pageview" data-page="research" id="church-search"><div class="hero page-hero hero-research"><div class="eyebrow">Primary resources · official publications · conference archive</div><h1>Go to the sources. Read beyond the summary.</h1><p>Find official Latter-day Saint resources and General Conference talks to support careful study. Follow the material to its original context and evaluate what it actually says.</p><div class="herofoot"><span>Official resources</span><span>Conference talks</span><span>Source-first study</span></div></div><p class="intro">The Bishop, the Theologian, and the Missionary draw on a library of 82 talks and teachings, from Joseph Smith to 2026, summarized from the originals. Use this page to search for more.</p><label for="churchQuery">Search official Church resources</label><input id="churchQuery" type="search" placeholder="e.g. grace, revelation, agency, forgiveness" style="width:100%;padding:12px;border:1px solid #bdcbd4;font:inherit"><div class="actions"><button class="primary" id="churchSearchBtn" type="button">Search Church website</button><button class="secondary" id="conferenceSearchBtn" type="button">Find conference talks on YouTube</button></div><p class="small">YouTube results are searched through the official General Conference channel. Check the channel and talk title before relying on a result.</p></section>
 
@@ -388,6 +389,8 @@ function whoLabel(who){const n=el('span','who');const kind=FACE_OF[who];if(kind)
 document.querySelectorAll('[data-face]').forEach(n=>{n.innerHTML=n.dataset.face.split(' ').map(k=>AVATARS[k]).join('');});
 
 // Sends a request, and quietly tries once more if the connection drops.
+// Phones share files more reliably than they download them.
+function giveFile(text,name){const file=new File([text],name,{type:'text/plain'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){navigator.share({files:[file]}).catch(()=>{});return'shared';}const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return'saved';}
 async function callWorker(payload){
   const post=async force=>fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,idToken:await accountSync.token(force)})});
   // An expired sign-in is renewed once.
@@ -1147,21 +1150,23 @@ const pageNames=['dashboard','bishop','director','classroom-chat-page','bishop-y
 <h3>What protects you</h3>
 <ul>
 <li><strong>Your password</strong> is handled by Google Firebase, a sign-in service. This app does not save it, and the person who runs the app cannot see it.</li>
-<li><strong>Your chats, journal, and lessons</strong> are saved to your account, so you see them on any device where you sign in. The app shows them only to someone signed in as you.</li>
-<li><strong>Everything travels</strong> over an encrypted connection.</li>
-<li><strong>Messages you send</strong> go to Cloudflare, whose AI writes the replies. Cloudflare says it <a href="https://developers.cloudflare.com/workers-ai/privacy/" target="_blank" rel="noopener noreferrer">does not use them to train AI and does not keep them</a> longer than it needs to answer, with limited exceptions.</li>
-<li><strong>Your journal</strong> is not sent to the AI. It is only stored.</li>
+<li><strong>Your chats, journal, and lessons are locked.</strong> They are scrambled on your device before they are saved, with a key that only your password or your recovery code can open. The person who runs this app cannot read them in the database, and neither can Cloudflare, which stores them.</li>
+<li><strong>They follow you.</strong> Sign in on another device and they unlock there. Everything also travels over an encrypted connection.</li>
+<li><strong>Messages you send in a chat</strong> have to be readable for a moment so that Cloudflare’s AI can answer them. The app does not record them. Cloudflare says it <a href="https://developers.cloudflare.com/workers-ai/privacy/" target="_blank" rel="noopener noreferrer">does not use them to train AI and does not keep them</a> longer than it needs to answer, with limited exceptions.</li>
+<li><strong>Your journal</strong> is not sent to the AI. It is only stored, locked.</li>
 </ul>
 <h3>What to know</h3>
 <ul>
-<li><strong>The person who runs this app</strong> can see your email address. Your saved writing is kept in the app’s online database, which that person manages and could open. Do not write anything here that you could not accept that person seeing.</li>
+<li><strong>Keep your recovery code.</strong> If you reset your password and do not have the code, no one can open your old writing, not even the person who runs this app.</li>
+<li><strong>What the person who runs this app can see:</strong> your email address, how many things you have saved and when, and which lessons you have opened. Not what you wrote.</li>
+<li>That person also controls the app’s code, so this protection depends on their not changing it.</li>
 <li>While you are signed in, a working copy is on this device, and someone using the device could read it. Signing out removes the copy once everything is saved to your account. On a shared computer, always sign out.</li>
 <li>No online service can promise perfect security. Use a password you do not use anywhere else.</li>
 <li>These chats are not confidential the way a talk with a real bishop, counselor, or lawyer may be. Leave out other people’s names, and do not enter account numbers or passwords.</li>
 <li><strong>No one is watching these chats.</strong> In an emergency in the United States, call 911. For a crisis, call or text 988.</li>
 </ul>
 <div id="privacyTools"><h3>Your choices</h3><p class="small syncnote"></p>
-<div class="actions"><button class="secondary" id="saveCopy" type="button">Save a copy</button><button class="secondary" id="eraseAll" type="button">Erase my chats, journal, and lessons</button><button class="secondary" id="deleteAccountOpen" type="button">Delete my account</button></div>
+<div class="actions"><button class="secondary" id="saveCopy" type="button">Save a copy</button><button class="secondary" id="eraseAll" type="button">Erase my chats, journal, and lessons</button><button class="secondary" id="newCode" type="button">Get a new recovery code</button><button class="secondary" id="deleteAccountOpen" type="button">Delete my account</button></div>
 <div id="deleteAccountBox" hidden><p>This permanently deletes your sign-in and everything saved to your account. It cannot be undone. Enter your password to confirm.</p><label for="deletePassword">Password</label><input id="deletePassword" type="password" autocomplete="current-password"><div class="actions"><button class="primary" id="deleteAccountGo" type="button">Delete my account for good</button><button class="secondary" id="deleteAccountStop" type="button">Keep my account</button></div></div>
 <p class="small" id="privacyStatus" role="status"></p></div>
 <div class="actions"><button class="primary" id="privacyClose" type="button">Close</button></div>
@@ -1179,12 +1184,11 @@ document.getElementById('saveCopy').onclick=()=>{
   entries.forEach(e=>out.push((e.date||'')+'  '+(e.title||'Untitled'),e.body||'',''));
   out.push('CONVERSATIONS','');if(!chats.length)out.push('No conversations.','');
   chats.forEach(c=>{out.push('--- '+(names[c.kind]||c.kind)+' ---');(c.turns||[]).forEach(t=>out.push((t.role==='user'?'You: ':(names[c.kind]||'Reply')+': ')+t.content,''));});
-  const file=new File([out.join('\n')],'lamp-and-record-copy.txt',{type:'text/plain'});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){navigator.share({files:[file]}).catch(()=>{});return;}
-  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='lamp-and-record-copy.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  if(giveFile(out.join('\n'),'lamp-and-record-copy.txt')==='shared')return;
   note.textContent='Your copy was sent to this device’s downloads. Lesson discussions are not included.';
 };
-const tools=['saveCopy','eraseAll','deleteAccountOpen','deleteAccountGo','deleteAccountStop'].map(id=>document.getElementById(id)),lock=v=>tools.forEach(b=>b.disabled=v);
+document.getElementById('newCode').onclick=async()=>{box.close();try{await accountSync.newCode();note.textContent='Your new recovery code is ready.';}catch(e){const b=document.getElementById('vaultBox');if(b.open)b.close();note.textContent='A new code could not be made just now. Your old code still works. Please try again.';}box.showModal();};
+const tools=['newCode','saveCopy','eraseAll','deleteAccountOpen','deleteAccountGo','deleteAccountStop'].map(id=>document.getElementById(id)),lock=v=>tools.forEach(b=>b.disabled=v);
 document.getElementById('eraseAll').onclick=async()=>{
   if(!confirm('Erase all your saved chats, journal entries, and lesson progress from your account and every device? This cannot be undone.'))return;
   lock(true);note.textContent='Erasing…';
@@ -1200,10 +1204,108 @@ document.getElementById('deleteAccountGo').onclick=async()=>{
 };
 })();
 </script>
+<dialog class="privacy" id="vaultBox" aria-labelledby="vaultTitle">
+<h2 id="vaultTitle"></h2><div id="vaultText"></div>
+<div id="vaultCodeShown" hidden><p class="vaultcode" id="vaultCode"></p><div class="actions"><button class="secondary" id="vaultCopy" type="button">Copy code</button><button class="secondary" id="vaultSave" type="button">Save as a file</button></div>
+<label class="vaultcheck"><input type="checkbox" id="vaultKept"> I have saved my recovery code somewhere safe.</label></div>
+<div id="vaultAsk" hidden><label for="vaultInput" id="vaultLabel"></label><input id="vaultInput" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<p class="small" id="vaultNote" role="status"></p>
+<div class="actions"><button class="primary" id="vaultGo" type="button">Continue</button><button class="secondary" id="vaultOther" type="button"></button></div>
+</dialog>
+<script>
+// ---- The lock. Writing is locked here, on the device, before it is saved to the account.
+// The account holds only locked text and a locked copy of the key. The password and the recovery code never leave this page's sign-in.
+const vault=(function(){
+const enc=new TextEncoder(),dec=new TextDecoder(),ROUNDS=600000;
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s);},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const LETTERS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+let key=null,uid=null;
+// The key is remembered on this device until sign-out.
+function shelf(mode,run){return new Promise((ok,no)=>{const o=indexedDB.open('lamp-record-lock',1);o.onupgradeneeded=()=>o.result.createObjectStore('keys');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('keys',mode),q=run(t.objectStore('keys'));t.oncomplete=()=>{o.result.close();ok(q.result);};t.onabort=t.onerror=()=>{o.result.close();no(t.error);};};});}
+const remember=()=>shelf('readwrite',s=>s.put(key,uid)).catch(()=>{}),recall=id=>shelf('readonly',s=>s.get(id)).catch(()=>null);
+const forget=()=>{key=null;return shelf('readwrite',s=>s.clear()).catch(()=>{});};
+const importKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',true,['encrypt','decrypt']);
+async function fromPassword(password,salt,rounds){const base=await crypto.subtle.importKey('raw',enc.encode(password.normalize('NFKC')),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:rounds},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+const cleanCode=c=>c.toUpperCase().replace(/O/g,'0').replace(/[^A-Z0-9]/g,'').replace(/0/g,'').replace(/1/g,'');
+async function fromCode(code,salt){const base=await crypto.subtle.importKey('raw',enc.encode(cleanCode(code)),'HKDF',false,['deriveKey']);return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:enc.encode('lamp-record recovery')},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+function newCode(){const u=crypto.getRandomValues(new Uint8Array(28));return[...u].map(x=>LETTERS[x%32]).join('').replace(/(.{4})(?=.)/g,'$1-');}
+async function seal(k,bytes,label){const iv=crypto.getRandomValues(new Uint8Array(12));const body=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(label)},k,bytes));const all=new Uint8Array(12+body.length);all.set(iv);all.set(body,12);return b64(all);}
+async function unseal(k,text,label){const all=un64(text);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:all.subarray(0,12),additionalData:enc.encode(label)},k,all.subarray(12)));}
+const salt=()=>crypto.getRandomValues(new Uint8Array(16));
+async function passwordPart(raw,password){const s=salt();return{salt:b64(s),rounds:ROUNDS,box:await seal(await fromPassword(password,s,ROUNDS),raw,'password:'+uid)};}
+async function codePart(raw,code){const s=salt();return{salt:b64(s),box:await seal(await fromCode(code,s),raw,'recovery:'+uid)};}
+const openWithPassword=async(rec,password)=>{try{return await unseal(await fromPassword(password,un64(rec.password.salt),rec.password.rounds),rec.password.box,'password:'+uid);}catch{return null;}};
+const openWithCode=async(rec,code)=>{try{return await unseal(await fromCode(code,un64(rec.code.salt)),rec.code.box,'recovery:'+uid);}catch{return null;}};
+const rawKey=async()=>new Uint8Array(await crypto.subtle.exportKey('raw',key));
+// ---- The window that asks for things
+const ui=id=>document.getElementById(id),box=ui('vaultBox');
+box.addEventListener('cancel',e=>e.preventDefault());
+let answer=null;
+function ask({title,text,code,label,type,go='Continue',other}){
+  ui('vaultTitle').textContent=title;ui('vaultText').replaceChildren(...text.map(t=>el('p','',t)));ui('vaultNote').textContent='';
+  ui('vaultCodeShown').hidden=!code;ui('vaultCode').textContent=code||'';ui('vaultKept').checked=false;
+  ui('vaultAsk').hidden=!label;ui('vaultLabel').textContent=label||'';ui('vaultInput').value='';ui('vaultInput').type=type||'text';ui('vaultInput').autocomplete=type==='password'?'current-password':'off';
+  ui('vaultGo').textContent=go;ui('vaultGo').disabled=Boolean(code);ui('vaultOther').hidden=!other;ui('vaultOther').textContent=other||'';
+  if(!box.open)box.showModal();box.scrollTop=0;if(label)ui('vaultInput').focus();
+  return new Promise(ok=>{answer=ok;});
+}
+const reply=v=>{const f=answer;answer=null;if(f){ui('vaultGo').disabled=true;f(v);}};
+ui('vaultGo').onclick=()=>{if(!ui('vaultAsk').hidden&&!ui('vaultInput').value.trim()){ui('vaultNote').textContent='Please fill this in first.';return;}reply({go:true,value:ui('vaultInput').value});};
+ui('vaultOther').onclick=()=>reply({go:false});ui('vaultInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ui('vaultGo').click();}};
+ui('vaultKept').onchange=()=>{ui('vaultGo').disabled=!ui('vaultKept').checked;};
+ui('vaultCopy').onclick=async()=>{try{await navigator.clipboard.writeText(ui('vaultCode').textContent);ui('vaultNote').textContent='Copied. Paste it somewhere safe, such as a password manager.';}catch{ui('vaultNote').textContent='Copying did not work. Please write the code down.';}};
+ui('vaultSave').onclick=()=>{giveFile(['The Lamp and the Record: recovery code','',ui('vaultCode').textContent,'','You need this only if you reset your password. Keep it private. Anyone with this code and your sign-in could read your writing.'].join('\n'),'lamp-and-record-recovery-code.txt');};
+const showCode=(code,first)=>ask({title:'Save your recovery code',text:[first?'Your chats, journal, and lessons are now locked so that only you can open them. Not even the person who runs this app can read what you save.':'This new code replaces your old one.','If you ever reset your password, this code is the only way to open your writing again. No one can look it up for you.'],code});
+const stay=t=>{ui('vaultNote').textContent=t;};
+// Makes the lock ready. Returns false when the person signs out instead.
+async function open(id,held,tools){
+  uid=id;
+  key=await recall(id);
+  if(key&&!held)return true;
+  let found=await tools.keyRecord({}),rec=found.data?JSON.parse(found.data):null,password=held;
+  if(rec&&password){const raw=await openWithPassword(rec,password);if(raw){key=await importKey(raw);await remember();return true;}
+    // The password was reset, but this device still has the key, so the new password takes over.
+    if(key){rec.password=await passwordPart(await rawKey(),password);await tools.keyRecord({data:JSON.stringify(rec),base:found.seq});return true;}}
+  key=null;
+  while(!password){
+    const a=await ask({title:rec?'Unlock your writing':'Lock your writing',text:[rec?'Enter your password to open your saved writing on this device.':'Your saved writing will now be locked so that only you can read it. Enter your password to set this up.'],label:'Password',type:'password',other:'Sign out'});
+    if(!a.go){box.close();return false;}
+    stay('Checking…');const wrong=await tools.checkPassword(a.value);
+    if(!wrong)password=a.value;else{await new Promise(r=>setTimeout(r,0));ui('vaultGo').disabled=false;const b=await ask({title:'That did not work',text:[wrong],go:'Try again',other:'Sign out'});if(!b.go){box.close();return false;}}
+  }
+  if(rec){
+    const raw=await openWithPassword(rec,password);
+    if(raw){key=await importKey(raw);await remember();if(box.open)box.close();return true;}
+    for(let missed=false;;missed=true){
+      const a=await ask({title:'Enter your recovery code',text:[missed?'That code did not open your writing. Check it and try again.':'Your password has changed since you last locked your writing. Your recovery code will open it again.','It is 28 letters and numbers in groups of four.'],label:'Recovery code',other:'I do not have my code'});
+      if(a.go){stay('Checking…');const got=await openWithCode(rec,a.value);if(!got)continue;
+        key=await importKey(got);rec.password=await passwordPart(got,password);await tools.keyRecord({data:JSON.stringify(rec),base:found.seq});await remember();box.close();return true;}
+      const b=await ask({title:'Without your code',text:['Your old writing cannot be opened by anyone without the code. You can look for it and come back later, and nothing will be lost.','Or you can start over. That permanently deletes everything saved in this account.'],go:'I will look for it. Sign me out',other:'Delete my old writing and start over'});
+      if(b.go){box.close();return false;}
+      if(confirm('Permanently delete everything saved in this account and start over? This cannot be undone.')){await tools.keyRecord({startOver:true});found={seq:0};break;}
+    }
+  }
+  const raw=crypto.getRandomValues(new Uint8Array(32)),code=newCode();
+  const made=JSON.stringify({v:1,password:await passwordPart(raw,password),code:await codePart(raw,code)});
+  await showCode(code,true);stay('Setting up…');
+  const saved=await tools.keyRecord({data:made,base:0});
+  if(saved.data!==made){box.close();return open(id,password,tools);} // Another device set it up first.
+  key=await importKey(raw);await remember();box.close();return true;
+}
+async function newRecoveryCode(tools){
+  const found=await tools.keyRecord({});if(!key||!found.data)throw Error('locked');
+  const rec=JSON.parse(found.data),code=newCode();rec.code=await codePart(await rawKey(),code);
+  await showCode(code,false);stay('Saving…');const made=JSON.stringify(rec),saved=await tools.keyRecord({data:made,base:found.seq});box.close();if(saved.data!==made)throw Error('newer');
+}
+return{open,forget,newRecoveryCode,ready:()=>Boolean(key),
+  lock:async(id,text)=>'e1:'+await seal(key,enc.encode(text),uid+':'+id),
+  unlock:async(id,text)=>dec.decode(await unseal(key,text.slice(3),uid+':'+id))};
+})();
+</script>
 <script>
 // ---- Saving to the account. This device keeps a working copy; the account keeps the lasting one.
 const accountSync=(function(){
-const KEY='lamp-record-sync-v1',LESSON_IDS=new Set(LESSONS.map(l=>l.id));
+const KEY='lamp-record-sync-v2',LESSON_IDS=new Set(LESSONS.map(l=>l.id));
 let tokenFor=null,running=null,stopped=true,failures=0,nextTry=0,lastSeen='',lastChange=0,waitingSince=0,lastPull=0,allSaved=false;
 const say=text=>document.querySelectorAll('.syncnote').forEach(n=>{if(n.textContent!==text)n.textContent=text;});
 const read=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.known)return{cursor:s.cursor||0,known:s.known,drop:s.drop||[]};}catch{}return{cursor:0,known:{},drop:[]};};
@@ -1296,19 +1398,23 @@ async function work(){
     const d=await post('/sync',{since:state.cursor});
     if(stopped)return;
     if(busyNow())throw Error('busy');
-    for(const c of d.changes){take(c,state);state.cursor=Math.max(state.cursor,c.seq);}
+    // Unlock first. Older entries that were saved before locking are read as they are, then sent back locked.
+    for(const c of d.changes)if(!c.deleted){if(c.data.startsWith('e1:')){try{c.data=await vault.unlock(c.id,c.data);}catch{c.bad=true;}}else c.plain=true;}
+    if(stopped)return;if(busyNow())throw Error('busy');
+    for(const c of d.changes){if(!c.bad)take(c,state);if(c.plain&&state.known[c.id])state.known[c.id].h='';state.cursor=Math.max(state.cursor,c.seq);}
     write(state);show();
     if(!d.more)break;
   }
   lastPull=Date.now();
   // Send what is new or different here, in small groups.
   const{out}=here(),send=[],tooBig=[];
-  for(const[id,text]of out){const k=state.known[id],h=mark(text);if(k&&k.h===h)continue;if(text.length>850000){tooBig.push(id);continue;}send.push({id,data:text,deleted:false,base:k?.seq||0,h});}
+  for(const[id,text]of out){const k=state.known[id],h=mark(text);if(k&&k.h===h)continue;if(text.length>400000){tooBig.push(id);continue;}send.push({id,data:text,deleted:false,base:k?.seq||0,h});}
   for(const[id,k]of Object.entries(state.known))if(!out.has(id)&&(!id.startsWith('lesson:')||state.drop.includes(id)))send.push({id,data:'',deleted:true,base:k.seq,h:null});
   let missed=tooBig.length;
   while(send.length){
     const group=[];let size=0;
     while(send.length&&group.length<20&&(!group.length||size+send[0].data.length<180000)){const x=send.shift();size+=x.data.length;group.push(x);}
+    for(const x of group)if(!x.deleted)x.data=await vault.lock(x.id,x.data);
     const d=await post('/sync',{pull:false,items:group.map(({id,data,deleted,base})=>({id,data,deleted,base}))});
     if(stopped)return;
     for(const x of group){const seq=d.saved[x.id];if(!seq){missed++;continue;}if(x.deleted){delete state.known[x.id];state.drop=state.drop.filter(i=>i!==x.id);}else state.known[x.id]={h:x.h,seq};}
@@ -1316,10 +1422,10 @@ async function work(){
   }
   allSaved=!missed;
   if(missed&&!tooBig.length)throw Error('newer');
-  say(tooBig.length?'One item is too large to save to your account. It is saved on this device only.':'Saved to your account.');
+  say(tooBig.length?'One item is too large to save to your account. It is saved on this device only.':'Locked and saved to your account.');
 }
 function run(){
-  if(stopped||!tokenFor)return Promise.resolve(false);
+  if(stopped||!tokenFor||!vault.ready())return Promise.resolve(false);
   if(running)return running;
   const go=async()=>{try{await work();failures=0;nextTry=0;return allSaved;}
     catch(e){allSaved=false;if(e.message==='busy'||e.message==='newer'){nextTry=Date.now()+1500;return false;}
@@ -1342,6 +1448,16 @@ window.addEventListener('online',()=>{nextTry=0;run();});
 window.addEventListener('storage',e=>{if(e.key!==CLASS_KEY||!e.newValue||directorBusy)return;try{const x=JSON.parse(e.newValue);study={...study,done:x.done||{},work:x.work||{}};if(!$('courseHome').classList.contains('hidden'))renderCourses();else renderLesson();}catch{}});
 setInterval(tick,1500);
 return{
+  // Waits for the lock before anything is saved to the account.
+  async begin(getToken,uid,password,tools){
+    tokenFor=getToken;const all={...tools,keyRecord:async body=>{for(let i=0;;i++)try{return await post('/account/key',body);}catch(e){if(i===3)throw e;await new Promise(r=>setTimeout(r,800*(i+1)));}}};
+    for(let wait=3000;;wait=Math.min(wait*2,60000)){
+      try{if(!await vault.open(uid,password,all)){tools.signOut();return;}break;}
+      catch(e){console.error(e);const b=document.getElementById('vaultBox');if(b.open)b.close();say('Not saved to your account yet. It is safe on this device, and the app will keep trying.');await new Promise(r=>setTimeout(r,wait));if(!await tokenFor())return;}
+    }
+    return this.start(getToken);
+  },
+  newCode:()=>vault.newRecoveryCode({keyRecord:body=>post('/account/key',body)}),
   start(getToken){tokenFor=getToken;stopped=false;say('Checking your account…');lastSeen=snapshot();return run();},
   // Waits for a run that includes everything written so far.
   async finish(ms=8000){const all=(async()=>{if(running)await running;for(let i=0;i<3;i++)if(await run())return true;return false;})();return Promise.race([all,new Promise(r=>setTimeout(()=>r(false),ms))]);},
@@ -1411,7 +1527,7 @@ function setBusy(value){[signInBtn,createBtn,resetBtn,signOutBtn].forEach(x=>{if
 function getEmail(){const email=emailField.value.trim();if(!email){status("Enter your email address.",true);emailField.focus();return null;}return email;}
 // Study data on this device is kept separate for each account.
 const OWNER_KEY="lamp-record-owner";
-const STUDY_KEYS=["lamp-record-sync-v1","lamp-record-director-v5","lamp-record-saved-chats-v1","lamp-record-journal-v1","lamp-record-bishop-v9-clean","lamp-record-bishop-history-v9-clean","lamp-record-director-v4-clean","lamp-record-history-v9-clean","lamp-record-theology-v9-clean","lamp-record-apologist-v9-clean","lamp-record-young-v9-clean","lds-answer-personal-notes-v1"];
+const STUDY_KEYS=["lamp-record-sync-v2","lamp-record-sync-v1","lamp-record-director-v5","lamp-record-saved-chats-v1","lamp-record-journal-v1","lamp-record-bishop-v9-clean","lamp-record-bishop-history-v9-clean","lamp-record-director-v4-clean","lamp-record-history-v9-clean","lamp-record-theology-v9-clean","lamp-record-apologist-v9-clean","lamp-record-young-v9-clean","lds-answer-personal-notes-v1"];
 const accountKey=(uid,key)=>"lamp-record-account:"+uid+":"+key;
 function putAway(uid){
  for(const key of STUDY_KEYS){
@@ -1448,10 +1564,10 @@ window.deleteLampAccount=async password=>{
  try{await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,password));}catch(error){throw Error(friendly(error)==="The email address or password is incorrect."||error?.code==="auth/wrong-password"?"That password is not right.":friendly(error));}
  await accountSync.finish(4000);accountSync.stop();
  try{await accountSync.deleteStored();}catch{location.reload();throw Error("Your saved writing could not be deleted. Nothing was changed. Please try again.");}
- clearThisDevice();
+ clearThisDevice();await vault.forget();
  try{await deleteUser(user);}catch(error){throw Error("Your saved writing was deleted, but the sign-in could not be removed. Refresh the page and try again.");}
 };
-let auth;
+let auth,heldPassword=null;
 try{
  const app=initializeApp(firebaseConfig);
  // App Check adds an attestation token to supported Firebase requests.
@@ -1476,26 +1592,29 @@ signInBtn.addEventListener("click",async()=>{
  if(!auth)return;const email=getEmail();if(!email)return;
  if(!passwordField.value){status("Enter your password.",true);passwordField.focus();return;}
  setBusy(true);status("Signing you in…");
+ heldPassword=passwordField.value;
  try{await signInWithEmailAndPassword(auth,email,passwordField.value);passwordField.value="";}
- catch(error){status(friendly(error),true);}finally{setBusy(false);}
+ catch(error){heldPassword=null;status(friendly(error),true);}finally{setBusy(false);}
 });
 createBtn.addEventListener("click",async()=>{
  if(!auth)return;const email=getEmail();if(!email)return;
- if(passwordField.value.length<6){status("Use a password with at least 6 characters.",true);passwordField.focus();return;}
+ if(passwordField.value.length<10){status("Use a password with at least 10 characters. It also locks your private writing, so make it hard to guess. A few unrelated words work well.",true);passwordField.focus();return;}
  setBusy(true);status("Creating your account…");
+ heldPassword=passwordField.value;
  try{await createUserWithEmailAndPassword(auth,email,passwordField.value);passwordField.value="";}
- catch(error){status(friendly(error),true);}finally{setBusy(false);}
+ catch(error){heldPassword=null;status(friendly(error),true);}finally{setBusy(false);}
 });
 resetBtn.addEventListener("click",async()=>{
  if(!auth)return;const email=getEmail();if(!email)return;
  setBusy(true);status("Sending password-reset email…");
- try{await sendPasswordResetEmail(auth,email);status("If an account exists for that address, a reset email has been sent. Check your inbox and spam folder.");}
+ try{await sendPasswordResetEmail(auth,email);status("If an account exists for that address, a reset email has been sent. Check your inbox and spam folder. After you choose a new password, you will also need your recovery code to open your saved writing.");}
  catch(error){status(friendly(error),true);}finally{setBusy(false);}
 });
 signOutBtn.addEventListener("click",async()=>{
  if(!auth)return;setBusy(true);signOutBtn.textContent="Saving…";
  // Once everything is in the account, nothing needs to stay on this device.
  if(await accountSync.finish())clearThisDevice();
+ await vault.forget();
  try{await signOut(auth);}catch(error){location.reload();}
 });
 if(auth){
@@ -1506,7 +1625,10 @@ if(auth){
   if(shownUid&&shownUid!==user?.uid){try{switchAccount(user?user.uid:null);}catch(error){console.error(error);}location.reload();return;}
   try{if(switchAccount(user?user.uid:null)){location.reload();return;}}catch(error){console.error("Could not switch study data between accounts:",error);}
   shownUid=user?user.uid:null;
-  if(user)accountSync.start(force=>auth.currentUser?auth.currentUser.getIdToken(Boolean(force)):Promise.resolve(null));
+  if(user){const held=heldPassword;heldPassword=null;accountSync.begin(force=>auth.currentUser?auth.currentUser.getIdToken(Boolean(force)):Promise.resolve(null),user.uid,held,{
+   checkPassword:async password=>{try{await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(auth.currentUser.email,password));return"";}catch(error){return error?.code==="auth/wrong-password"||error?.code==="auth/invalid-credential"?"That password is not right.":friendly(error);}},
+   signOut:()=>signOut(auth).catch(()=>location.reload())
+  });}
   loginScreen.classList.toggle("hidden",signedIn);
   appShell.classList.toggle("hidden",!signedIn);
   if(!signedIn){document.getElementById("loginFields").classList.remove("hidden");status("Sign in to continue, or create your account.");}
