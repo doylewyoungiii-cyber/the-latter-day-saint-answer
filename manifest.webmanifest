@@ -1,0 +1,24 @@
+{
+ "name": "The Lamp and the Record",
+ "short_name": "Lamp & Record",
+ "description": "An independent place for Restoration study.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#102b46",
+ "theme_color": "#102b46",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lamp &amp; Record">
 <title>The Lamp and the Record</title>
 <style>
 :root{--navy:#142438;--navy2:#203b55;--blue:#315d78;--gold:#b99a5a;--cream:#f4f0e7;--paper:#fffdf7;--ink:#202c35;--muted:#68737a;--line:#ded8ca;--pale:#eee9dd;--red:#783b38}
@@ -158,6 +163,41 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 @media(max-width:680px){.lesson-grid,.course-top{grid-template-columns:minmax(0,1fr)}.step{font-size:12.5px;padding:9px 2px}.step span{margin-right:4px}.dash-face svg{width:48px;height:48px}.avatar{width:62px;height:62px}}
 
 </style>
+<style>
+/* ---- Phones ---- */
+.picker{display:none}.wide{font-style:normal}
+@media(max-width:700px),(pointer:coarse){
+.sendkey:not(:focus-visible),.sendkey{position:static!important;width:auto;height:auto;min-height:46px;padding:10px 26px;margin:0;overflow:visible;clip:auto}
+.keyhint{display:none}button,.savedbox summary{touch-action:manipulation}.savedbox summary{padding-top:12px;padding-bottom:12px}
+}
+@media(max-width:700px){
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+.wide,.tag{display:none!important}
+.head{padding:9px 13px;gap:10px}.seal{width:36px;height:36px}.seal svg{width:21px}.brand{font-size:19px}.header-signout{margin-left:auto;white-space:nowrap;min-height:38px}
+.topnav{position:sticky;top:0;z-index:20}
+.topnavin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 4px;overflow:visible;white-space:normal}
+.topnav a{font-size:clamp(10.5px,3vw,12px);letter-spacing:0;text-transform:none;text-align:center;padding:11px 1px 9px;min-height:40px}
+.wrap{padding-top:12px}
+#problem,.specialist textarea,#youngInput,#assignmentReply{min-height:0;height:78px}.rolehead{margin-bottom:8px}.modebar{margin:8px 0}.role-note{font-size:12.5px;line-height:1.45;padding:9px 11px;margin:8px 0}#bishop-young-page .rolehead .intro{margin:2px 0 0;font-size:12.5px;line-height:1.4}
+.page-hero{padding:14px 16px;margin-bottom:14px}.page-hero h1{font-size:21px;line-height:1.25;margin:0}.page-hero p,.page-hero .eyebrow,.page-hero .herofoot{display:none}
+.pageview.hero-bishop.active-page,.hero-young{display:none!important}
+.layout{margin-top:0}
+.chat,.specialist .chat{max-height:none;overflow:visible}
+.bubble,#lessonView,#stepBar,#assessmentOutput{scroll-margin-top:92px}.avatar{width:52px;height:52px}
+#bishops-office>.intro,#classroom-chat-page>.intro{display:none}
+.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.picker button{background:#f0f3f5;border:1px solid #cbd6dd;border-bottom:3px solid #cbd6dd;color:var(--navy);font-family:inherit;font-weight:700;font-size:clamp(10px,3vw,12px);line-height:1.3;padding:8px 0;min-width:0;min-height:44px}
+.picker button[aria-pressed=true]{background:#fff;border-color:var(--gold)}
+.picker svg{display:block;width:38px;height:38px;margin:0 auto 4px}
+.specialist-grid .specialist{display:none}
+.specialist-grid[data-show=history] [data-specialist=history],.specialist-grid[data-show=theology] [data-specialist=theology],.specialist-grid[data-show=apologist] [data-specialist=apologist],.specialist-grid[data-show=missionary] [data-specialist=missionary]{display:block}
+}
+.install{margin-top:14px;background:#fffefa;color:var(--ink);border-top:4px solid var(--gold);padding:4px 18px 12px}.install[hidden]{display:none}.install summary{padding:10px 0;font-weight:700;color:var(--navy);cursor:pointer}.install ol{margin:0;padding-left:20px;font-size:15px}.install p{font-size:14px;margin:8px 0 0;color:var(--muted)}
+.privacy input{width:100%;margin-bottom:8px;min-height:46px;padding:10px 12px;border:1px solid #bdcbd4;font:inherit;font-size:16px}#deleteAccountBox{margin-top:14px}.syncnote{color:var(--muted)}
+.linkish{background:none;border:0;padding:8px 0;color:var(--navy);text-decoration:underline;font:inherit;cursor:pointer}
+.privacy{width:min(640px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:22px;border:1px solid var(--line);border-top:4px solid var(--gold);background:#fffefa;color:var(--ink)}
+.privacy::backdrop{background:#0b2238b3}.privacy h2{font:700 24px/1.2 Georgia,serif;color:var(--navy);margin:0 0 6px}.privacy h3{font:700 17px Georgia,serif;color:var(--navy);margin:18px 0 4px}.privacy p{margin:0 0 8px;font-size:15px}.privacy ul{margin:0;padding-left:20px;font-size:15px}.privacy li{margin:5px 0}.privacy .actions{margin-top:14px;flex-wrap:wrap}
+</style>
 </head>
 <body>
 <section id="loginScreen" class="login-screen">
@@ -179,6 +219,7 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
       <button class="login-link" id="resetPasswordBtn" type="button" disabled>Forgot your password?</button>
     </div>
     <p id="authStatus" class="login-status" role="status" aria-live="polite">Preparing secure sign-in…</p>
+    <button class="login-link" data-privacy type="button">How your information is handled</button>
     <p class="login-foot">Independent and unofficial · Your study begins here</p>
   </div>
 </section>
@@ -189,9 +230,9 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 <div><div class="brand">The Lamp and the Record</div><div class="tag">Scripture · History · Theology · Restoration Studies</div></div>
 <div class="headnote">AN INDEPENDENT<br>STUDY &amp; RESEARCH RESOURCE</div><button id="signOutBtn" class="header-signout" type="button">Sign out</button>
 </div></header>
-<nav class="topnav"><div class="topnavin"><a href="#dashboard" data-page-link="dashboard">Home</a><a href="#bishops-office" data-page-link="bishop">Bishop</a><a href="#classroom" data-page-link="director">Director of Studies</a><a href="#classroom-chat-page" data-page-link="classroom-chat-page">Classroom</a><a href="#bishop-young-page" data-page-link="bishop-young-page">Bishop Young</a><a href="#study-room" data-page-link="library">Scripture Library</a><a href="#research" data-page-link="research">Research</a><a href="#notes" data-page-link="notes">Journal</a></div></nav>
+<nav class="topnav"><div class="topnavin"><a href="#dashboard" data-page-link="dashboard">Home</a><a href="#bishops-office" data-page-link="bishop">Bishop</a><a href="#classroom" data-page-link="director">Director<i class="wide"> of Studies</i></a><a href="#classroom-chat-page" data-page-link="classroom-chat-page">Classroom</a><a href="#bishop-young-page" data-page-link="bishop-young-page">Bishop Young</a><a href="#study-room" data-page-link="library">Scripture<i class="wide"> Library</i></a><a href="#research" data-page-link="research">Research</a><a href="#notes" data-page-link="notes">Journal</a></div></nav>
 <main class="wrap">
-<section id="dashboard" class="hero pageview active-page"><div class="eyebrow">An independent place for Restoration study</div><h1>Faith illuminated. History examined.</h1><p>Explore scripture, investigate the historical record, examine theological ideas, and bring difficult questions into thoughtful conversation.</p><div class="dashboard-grid"><button class="dash-card" data-go="bishop"><span class="dash-face" data-face="bishop"></span><span class="dash-text"><strong>The Bishop</strong><span>Personal counsel · listening · challenge · scripture reflection</span></span></button><button class="dash-card" data-go="director"><span class="dash-face" data-face="director"></span><span class="dash-text"><strong>Director of Studies</strong><span>Ten short lessons · real sources · discussion and feedback</span></span></button><button class="dash-card" data-go="classroom-chat-page"><span class="dash-face" data-face="history theology apologist missionary"></span><span class="dash-text"><strong>The Classroom</strong><span>Historian · Theologian · Apologist · Missionary</span></span></button><button class="dash-card" data-go="bishop-young-page"><span class="dash-face" data-face="young"></span><span class="dash-text"><strong>Bishop Young</strong><span>Historically grounded Brigham Young-inspired perspective</span></span></button><button class="dash-card" data-go="library" style="grid-column:1/-1"><strong>Scripture Library</strong><span>Bible · Book of Mormon · Doctrine and Covenants · Pearl of Great Price</span></button></div></section>
+<section id="dashboard" class="hero pageview active-page"><div class="eyebrow">An independent place for Restoration study</div><h1>Faith illuminated. History examined.</h1><p>Explore scripture, investigate the historical record, examine theological ideas, and bring difficult questions into thoughtful conversation.</p><div class="dashboard-grid"><button class="dash-card" data-go="bishop"><span class="dash-face" data-face="bishop"></span><span class="dash-text"><strong>The Bishop</strong><span>Personal counsel · listening · challenge · scripture reflection</span></span></button><button class="dash-card" data-go="director"><span class="dash-face" data-face="director"></span><span class="dash-text"><strong>Director of Studies</strong><span>Two levels, 20 lessons · real sources · discussion and feedback</span></span></button><button class="dash-card" data-go="classroom-chat-page"><span class="dash-face" data-face="history theology apologist missionary"></span><span class="dash-text"><strong>The Classroom</strong><span>Historian · Theologian · Apologist · Missionary</span></span></button><button class="dash-card" data-go="bishop-young-page"><span class="dash-face" data-face="young"></span><span class="dash-text"><strong>Bishop Young</strong><span>Historically grounded Brigham Young-inspired perspective</span></span></button><button class="dash-card" data-go="library" style="grid-column:1/-1"><strong>Scripture Library</strong><span>Bible · Book of Mormon · Doctrine and Covenants · Pearl of Great Price</span></button></div><details class="install" id="installBox" hidden><summary>Put this app on your home screen</summary><div id="installSteps"></div></details></section>
 
 
 <section class="hero pageview page-hero hero-bishop" data-page="bishop">
@@ -210,8 +251,8 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 <button class="mode" data-mode="counsel" aria-pressed="true">Counsel</button>
 <button class="mode" data-mode="challenge" aria-pressed="false">Challenge</button>
 </div>
-<label>Perspective</label>
-<div class="voicebar" aria-label="Audience"><span class="voice" aria-pressed="true">For Latter-day Saint members</span></div>
+<label class="wide">Perspective</label>
+<div class="voicebar wide" aria-label="Audience"><span class="voice" aria-pressed="true">For Latter-day Saint members</span></div>
 <div id="chat" class="chat" aria-live="polite">
 <div class="bubble ai"><span class="who">Welcome</span><p>Take a breath. You don't need to have the question perfectly organized. Tell me what's happening, and we'll work through it carefully—without rushing to a conclusion.</p></div>
 </div>
@@ -222,7 +263,7 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 <div class="status" id="status" aria-live="polite"></div>
 </div>
 <section class="panel" style="margin-top:18px;background:#fbfaf5"><h2 style="font-size:21px">Scripture to Read &amp; Reflect On</h2><p class="small">Every scripture the Bishop mentions in this conversation is collected here.</p><div id="passages" class="reading-list" aria-live="polite"><div class="reading-empty">Scriptures the Bishop mentions will collect here.</div></div></section><section class="sources-panel" id="sources" aria-live="polite"><h3>Sources for this response</h3></section>
-<div class="notice">Each visit starts a fresh conversation. Earlier ones are saved under Past conversations until you delete them. They stay in this browser, on this device, separately for each account. They do not sync to your other devices and are not encrypted, so avoid entering highly sensitive information on a shared computer. This is an independent, unofficial resource—not an actual bishop or Church authority. The Bishop uses a measured, pragmatic, polished, evidence-minded voice; it does not imitate a real public figure.</div>
+<div class="notice">Each visit starts a fresh conversation. Earlier ones are saved under Past conversations until you delete them. They are saved to your account, so you can pick them up on another device. Avoid entering highly sensitive information. This is an independent, unofficial resource—not an actual bishop or Church authority. The Bishop uses a measured, pragmatic, polished, evidence-minded voice; it does not imitate a real public figure.</div>
 </section>
 
 </div>
@@ -241,7 +282,7 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 </aside>
 </div>
 
-<section class="panel pageview" data-page="director" id="classroom"><div class="hero page-hero hero-director"><div class="eyebrow">A serious education in Restoration thought</div><h1>Study deeply. Reason carefully. Grow intellectually.</h1><p>Ten short lessons, each built around one real question. Learn the idea, read the sources for yourself, check your understanding, then defend your thinking in conversation.</p><div class="herofoot"><span>Written lessons</span><span>Real sources</span><span>Honest feedback</span></div></div>
+<section class="panel pageview" data-page="director" id="classroom"><div class="hero page-hero hero-director"><div class="eyebrow">A serious education in Restoration thought</div><h1>Study deeply. Reason carefully. Grow intellectually.</h1><p>Two levels of ten lessons, each built around one real question. Learn the idea, read the sources for yourself, check your understanding, then defend your thinking in conversation.</p><div class="herofoot"><span>Written lessons</span><span>Real sources</span><span>Honest feedback</span></div></div>
 <div class="rolehead"><div class="avatar" data-face="director" role="img" aria-label="Illustration of the Director of Studies"></div><div><h3>Director of Studies</h3><p>Learn the idea, read the real sources, check yourself, then talk it through</p></div></div>
 <div id="courseHome">
  <div class="course-top"><div><strong id="classProgress"></strong><div class="course-track"><span id="courseFill" style="width:0"></span></div></div><div><div class="modebar" role="group" aria-label="Level" style="margin:0"><button class="mode" type="button" data-level="level1" aria-pressed="true">Level 1 · Foundations</button><button class="mode" type="button" data-level="level2" aria-pressed="false">Level 2 · Advanced</button></div></div></div>
@@ -265,10 +306,10 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
  </section>
  <div class="status" id="lessonStatus" aria-live="polite"></div>
 </div>
-<div class="notice">Your progress and discussions are saved in this browser, on this device. The lessons are written in advance and link to their sources. The AI leads the discussion and gives feedback, and it can be wrong. The Director is an educational simulation, not an actual Church calling or ecclesiastical evaluation.</div>
+<div class="notice">Your progress and discussions are saved to your account. The lessons are written in advance and link to their sources. The AI leads the discussion and gives feedback, and it can be wrong. The Director is an educational simulation, not an actual Church calling or ecclesiastical evaluation.</div>
 </section>
 
-<section class="panel pageview" data-page="classroom-chat-page" id="classroom-chat-page"><div class="hero page-hero hero-classroom"><div class="eyebrow">Four voices. One shared pursuit of truth.</div><h1>Bring your questions into the classroom.</h1><p>Examine the historical record, explore Restoration theology, test arguments with a fair-minded apologist, and learn to explain or share the gospel with a missionary.</p><div class="herofoot"><span>History</span><span>Theology</span><span>Apologetics</span><span>Sharing</span></div></div><p class="intro">Choose a specialist. Each has a distinct discipline, personality, source focus, and separately saved conversation. They do not share chats automatically. Use “Bring into Discussion” beneath a response to transfer selected context to another specialist or your Director of Studies.</p><div class="specialist-grid">
+<section class="panel pageview" data-page="classroom-chat-page" id="classroom-chat-page"><div class="hero page-hero hero-classroom"><div class="eyebrow">Four voices. One shared pursuit of truth.</div><h1>Bring your questions into the classroom.</h1><p>Examine the historical record, explore Restoration theology, test arguments with a fair-minded apologist, and learn to explain or share the gospel with a missionary.</p><div class="herofoot"><span>History</span><span>Theology</span><span>Apologetics</span><span>Sharing</span></div></div><p class="intro">Choose a specialist. Each has a distinct discipline, personality, source focus, and separately saved conversation. They do not share chats automatically. Use “Bring into Discussion” beneath a response to transfer selected context to another specialist or your Director of Studies.</p><div class="picker" role="group" aria-label="Choose a specialist"><button type="button" data-pick="history" aria-pressed="true"><span data-face="history"></span>Historian</button><button type="button" data-pick="theology" aria-pressed="false"><span data-face="theology"></span>Theologian</button><button type="button" data-pick="apologist" aria-pressed="false"><span data-face="apologist"></span>Apologist</button><button type="button" data-pick="missionary" aria-pressed="false"><span data-face="missionary"></span>Missionary</button></div><div class="specialist-grid" data-show="history">
 <article class="specialist" data-specialist="history"><div class="rolehead"><div class="avatar" data-face="history" role="img" aria-label="Illustration of the Church Historian"></div><div><h3>Church Historian</h3><p>Archives · chronology · primary sources · historical method</p></div></div><div id="historyChat" class="chat"><div class="bubble ai"><span class="who">Church Historian</span><p>Bring me a historical question, document, event, or claim. We will separate what the sources say from what they can establish.</p></div></div><label for="historyInput">Your historical question</label><textarea id="historyInput" enterkeyhint="send" maxlength="5000" placeholder="Ask about a person, event, document, chronology, or historical controversy…"></textarea><div class="actions"><button class="primary sendkey" id="historySend" type="button">Send</button><span class="keyhint">Press Return to send · Shift+Return for a new line</span><button class="secondary" id="historyClear" type="button">New conversation</button></div><details class="savedbox"><summary>Past conversations</summary><div id="historySaved" class="savedlist"></div></details><div class="status" id="historyStatus" aria-live="polite"></div><div class="sources-panel" id="historySources"></div></article>
 <article class="specialist" data-specialist="theology"><div class="rolehead"><div class="avatar" data-face="theology" role="img" aria-label="Illustration of the Restoration Theologian"></div><div><h3>Restoration Theologian</h3><p>Doctrine · cosmology · scripture · theological interpretation</p></div></div><div id="theologyChat" class="chat"><div class="bubble ai"><span class="who">Restoration Theologian</span><p>Bring a doctrinal or theological question. We will distinguish canon, current Church teaching, historical interpretation, inference, and speculation.</p></div></div><label for="theologyInput">Your theological question</label><textarea id="theologyInput" enterkeyhint="send" maxlength="5000" placeholder="Ask about God, creation, agency, exaltation, revelation, temple theology, or another Restoration concept…"></textarea><div class="actions"><button class="primary sendkey" id="theologySend" type="button">Send</button><span class="keyhint">Press Return to send · Shift+Return for a new line</span><button class="secondary" id="theologyClear" type="button">New conversation</button></div><details class="savedbox"><summary>Past conversations</summary><div id="theologySaved" class="savedlist"></div></details><div class="status" id="theologyStatus" aria-live="polite"></div><div class="sources-panel" id="theologySources"></div></article>
 <article class="specialist" data-specialist="apologist"><div class="rolehead"><div class="avatar" data-face="apologist" role="img" aria-label="Illustration of the LDS Apologist"></div><div><h3>LDS Apologist</h3><p>Objections · argument analysis · rebuttal · debate practice</p></div></div><div id="apologistChat" class="chat"><div class="bubble ai"><span class="who">LDS Apologist</span><p>Bring an objection or an LDS argument. I will present the strongest fair version of both sides and examine the evidence without promising easy answers.</p></div></div><label for="apologistInput">Your objection or argument</label><textarea id="apologistInput" enterkeyhint="send" maxlength="5000" placeholder="Present an objection, ask for a rebuttal, or request debate practice…"></textarea><div class="actions"><button class="primary sendkey" id="apologistSend" type="button">Send</button><span class="keyhint">Press Return to send · Shift+Return for a new line</span><button class="secondary" id="apologistClear" type="button">New conversation</button></div><details class="savedbox"><summary>Past conversations</summary><div id="apologistSaved" class="savedlist"></div></details><div class="status" id="apologistStatus" aria-live="polite"></div><div class="sources-panel" id="apologistSources"></div></article>
@@ -282,7 +323,7 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
 <div><div class="journal-meta"><div><label for="journalTitle">Title</label><input id="journalTitle" type="text" maxlength="160" placeholder="Give this entry a title (optional)"></div><div><label for="journalDate">Date</label><input id="journalDate" type="date"></div></div>
 <label for="journalBody">Entry</label><textarea id="journalBody" placeholder="What did you learn, question, or feel today?"></textarea>
 <div class="actions"><span class="small" id="journalStatus" aria-live="polite">Entries save as you type.</span><button class="secondary" id="journalDelete" type="button" style="margin-left:auto">Delete entry</button></div></div>
-</div><div class="notice">Your journal is saved in this browser, on this device, separately for each account. It does not sync to your other devices, and it is not encrypted.</div></section>
+</div><div class="notice">Your journal is saved to your account and is not sent to the AI. <button class="linkish" data-privacy type="button">How your information is handled</button><br><span class="syncnote" role="status"></span></div></section>
 
 <section class="panel pageview" data-page="research" id="church-search"><div class="hero page-hero hero-research"><div class="eyebrow">Primary resources · official publications · conference archive</div><h1>Go to the sources. Read beyond the summary.</h1><p>Find official Latter-day Saint resources and General Conference talks to support careful study. Follow the material to its original context and evaluate what it actually says.</p><div class="herofoot"><span>Official resources</span><span>Conference talks</span><span>Source-first study</span></div></div><p class="intro">The Bishop, the Theologian, and the Missionary draw on a library of 82 talks and teachings, from Joseph Smith to 2026, summarized from the originals. Use this page to search for more.</p><label for="churchQuery">Search official Church resources</label><input id="churchQuery" type="search" placeholder="e.g. grace, revelation, agency, forgiveness" style="width:100%;padding:12px;border:1px solid #bdcbd4;font:inherit"><div class="actions"><button class="primary" id="churchSearchBtn" type="button">Search Church website</button><button class="secondary" id="conferenceSearchBtn" type="button">Find conference talks on YouTube</button></div><p class="small">YouTube results are searched through the official General Conference channel. Check the channel and talk title before relying on a result.</p></section>
 
@@ -317,7 +358,7 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
  <div class="perspective"><h3>Theological</h3><p>How have Latter-day Saints interpreted the question? Separate official teaching, historical interpretation, common culture, and reasoned inference.</p></div>
 </div>
 </section>
-<footer class="foot">The Lamp and the Record is independent and unofficial. It is not affiliated with, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints and does not speak for the Church.</footer>
+<footer class="foot">The Lamp and the Record is independent and unofficial. It is not affiliated with, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints and does not speak for the Church. <button class="linkish" data-privacy type="button">How your information is handled</button></footer>
 </main>
 </div>
 <script>
@@ -348,7 +389,9 @@ document.querySelectorAll('[data-face]').forEach(n=>{n.innerHTML=n.dataset.face.
 
 // Sends a request, and quietly tries once more if the connection drops.
 async function callWorker(payload){
-  const send=()=>fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const post=async force=>fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,idToken:await accountSync.token(force)})});
+  // An expired sign-in is renewed once.
+  const send=async()=>{const r=await post(false);return r.status===401?post(true):r;};
   try{return await send();}catch{await new Promise(r=>setTimeout(r,1200));try{return await send();}catch{throw Error('The connection dropped before an answer came back.');}}
 }
 const problem=document.getElementById('problem'),chat=document.getElementById('chat'),statusBox=document.getElementById('status'),passagesBox=document.getElementById('passages');
@@ -397,11 +440,16 @@ const THINKING={
   director:['Reading your answer','Making notes in the margin','Checking your reasoning','Framing a question'],
   assess:['Reviewing your work','Uncapping the red pen','Weighing your evidence','Writing your feedback']
 };
+const onPhone=()=>window.matchMedia('(max-width:700px)').matches;
+// On a phone the page itself scrolls, so bring the wait and then the answer into view.
+function pickSpecialist(kind){document.querySelector('.specialist-grid').dataset.show=kind;document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===kind)));}
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>pickSpecialist(b.dataset.pick)));
 function showThinking(container,who,kind){
   const lines=THINKING[kind];let i=0;const b=el('div','bubble ai thinking');b.append(whoLabel(who));const text=el('div','bubble-content',lines[0]);text.setAttribute('role','status');b.append(text);container.append(b);
   if(container.scrollHeight>container.clientHeight)container.scrollTop=container.scrollHeight;
+  const phone=onPhone();if(phone){document.activeElement?.blur?.();b.scrollIntoView({block:'center'});}
   const timer=setInterval(()=>{i=(i+1)%lines.length;text.textContent=lines[i];},2600);
-  return ()=>{clearInterval(timer);b.remove();};
+  return ()=>{clearInterval(timer);b.remove();if(phone&&kind!=='assess')setTimeout(()=>{const bad=[...document.querySelectorAll('.status.error,.error')].find(n=>n.offsetParent&&n.textContent.trim());if(bad){bad.scrollIntoView({block:'center'});return;}const mine=[...container.querySelectorAll('.bubble.user')].pop();if(mine&&mine.offsetParent)mine.scrollIntoView({block:'start'});},60);};
 }
 // ---- Return sends, Shift+Return adds a line
 function sendOnReturn(input,send){input.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing||e.keyCode===229)return;e.preventDefault();if(!e.repeat)send();});}
@@ -623,6 +671,305 @@ ask1:'Describe a situation, real or invented, where saying no could be the lovin
 ask2:'Matthew 18 puts firm confrontation and unlimited forgiveness in one chapter. Are they in tension? Show how the chapter holds them together, or argue that it does not.',
 keys:'Charity includes truth. It is not control, agreement, rescue, or accepting mistreatment. Forgiveness is given, and trust is rebuilt. Matthew 18 joins confrontation and forgiveness. No one must stay in danger.'}]}
 ];
+// Extra teaching for each Foundations lesson.
+const MORE={
+r1:{learn:['### Words worth knowing',
+'- **Apostasy**: a falling away. Here it means the loss of divine authority, not the end of sincere faith.\n- **Dispensation**: a period when God gives authority and truth to people on earth.\n- **Priesthood**: authority to act for God.\n- **Ordinance**: a sacred act, such as baptism, done by that authority.',
+'### Joseph’s own question',
+'It is easy to forget how small the first question was. In Joseph Smith—History, a boy hears ministers compete for converts and asks which church he should join. Verse 12 says different teachers understood the same Bible passages so differently that appealing to the Bible could not settle it. That is the doorway to the whole claim. If readers of the same book cannot agree, something besides the book is needed: God must speak, and someone must be authorized.',
+'### Say it fairly',
+'A good student can state a view so that the people who hold it would say, “Yes, that is what we mean.” Many Protestants hold that authority rests in scripture and belongs to all believers. Catholics hold that it has passed down from the Apostles without a break. Latter-day Saints say it was lost and returned. These are three answers to one question: **who may act for God, and how do we know?**'],
+check:[{q:'What problem does Joseph Smith—History 1:12 describe?',o:['People had no access to a Bible','Teachers read the same passages in conflicting ways','Ministers refused to answer questions'],a:1,why:'He says the conflict destroyed confidence in settling the matter by the Bible alone.'},{q:'In this lesson, what does apostasy mean?',o:['The loss of authority to act for God','A time when no one believed in Christ','A disagreement about music and worship'],a:0,why:'The claim concerns authority. It does not deny that people had sincere faith.'}]},
+r2:{learn:['### A short timeline',
+'- **1832**: baptized in New York.\n- **1835**: called to the first Quorum of the Twelve.\n- **1839–1841**: missions, including England, where thousands joined the Church.\n- **1844**: Joseph Smith is killed, and the Saints sustain the Twelve.\n- **1846–1847**: the exodus from Nauvoo to the Salt Lake Valley.\n- **1851**: begins serving as governor of Utah Territory.\n- **1877**: dies in Salt Lake City.',
+'### Read one source closely',
+'Doctrine and Covenants 136 was given at Winter Quarters in January 1847. Notice how ordinary it is. It organizes people into companies. It tells each company to carry a share of the poor, the widows, the fatherless, and the families of men who had joined the army. It tells people to return what they borrow. Zion appears here as a list of duties to particular neighbors.',
+'### Two easy mistakes',
+'- **The hero story** leaves out the harm, or explains it away so quickly that the people who were hurt disappear.\n- **The villain story** leaves out the good, or treats every decision as proof of bad motives.\n\nBoth save us the work of thinking. A better sentence usually has the word “and” in it: he did this, **and** he did that, and here is how we know each one.'],
+check:[{q:'What does Doctrine and Covenants 136 ask of each traveling company?',o:['To elect its own prophet','To leave the poor until a later season','To share in caring for the poor and the families left behind'],a:2,why:'The revelation spreads that care across the companies.'},{q:'What do the hero story and the villain story have in common?',o:['Both leave out evidence','Both rely on too many sources','Both are neutral'],a:0,why:'Each is tidy because it drops the part that does not fit.'}]},
+d1:{learn:['### Read it closely',
+'In 2 Nephi 2:14, Lehi divides creation into things that act and things that are acted upon. A stone is only acted upon. A person can act. In verse 27 he names what is at stake: people are free to choose liberty and eternal life, or captivity and death. Agency, for Lehi, is not the freedom to do anything at all. It is the freedom to choose what I will become, with real results.',
+'### A sorting tool',
+'When something goes wrong, try four questions in order:\n- What did I choose?\n- What did I know at the time?\n- What did I influence but not decide?\n- What simply happened?',
+'Try it on this: a manager gives a worker a hard deadline. The worker hurries, skips a safety step, and is hurt. The manager chose the deadline. She may or may not have known the risk. She influenced the shortcut but did not decide it. The injury is the outcome. She may owe honesty and repair without being guilty of everything.',
+'### What to do with what is mine',
+'Sorting is not a way to escape. If the first question turns up something that is mine, the next step is repentance, which the next lesson takes up. If nothing there is mine, I can grieve without confessing to something I did not do.'],
+check:[{q:'In 2 Nephi 2:14, how does Lehi describe creation?',o:['Everything is fixed in advance','Some things act, and some are acted upon','Only God can act'],a:1,why:'That division is the ground of his teaching about choice.'},{q:'In the example, what did the manager decide?',o:['The deadline','The skipped safety step','The injury'],a:0,why:'She influenced the shortcut, but the worker decided it, and the injury was the outcome.'}]},
+d2:{learn:['### Read the story slowly',
+'In Luke 15 the younger son rehearses a speech with three parts: I have sinned, I am not worthy to be your son, make me a hired servant (verses 18–19). When he arrives he says the first two parts. He never says the third. His father is already calling for the robe, the ring, and the shoes. The son planned to earn his way back to a lower place. The father gives him his place back.',
+'Then comes the older brother. He never left, and he is furious. He describes his years at home as service that deserved a reward. He too thinks the family runs on wages. The story ends without telling us whether he goes in.',
+'### What repentance includes',
+'- **Honesty**: naming what I did without softening it.\n- **Turning**: to God, and not only away from a habit.\n- **Repair**: returning, telling the truth, or making right what can be made right.\n- **Change**: slow, with setbacks, and helped by grace.',
+'None of these buys forgiveness. They are what it looks like to receive it.',
+'### A useful comparison',
+'If a teacher offers free piano lessons, practicing does not pay for them. Practicing is how the gift does its work. That is close to the picture in Brad Wilcox’s talk.'],
+check:[{q:'Which part of his planned speech does the younger son never say?',o:['That he has sinned','That he is not worthy','The request to be a hired servant'],a:2,why:'His father interrupts with gifts that belong to a son.'},{q:'What mistake does the older brother share with the younger one’s plan?',o:['Thinking a place in the family is earned','Thinking sin does not matter','Refusing to work'],a:0,why:'Both picture the family as wages. The father does not.'}]},
+p1:{learn:['### Why this mattered to them',
+'These texts were not written by comfortable people. Latter-day Saints had been driven from Jackson County, Missouri, in 1833. Doctrine and Covenants 101 came that December and told them to keep seeking help through the law. In 1838 Missouri’s governor ordered that they be driven out or exterminated. People who had lost their homes for their religion had good reason to want conscience protected for everyone.',
+'### Three circles',
+'- **What I believe**: my own faith and practice. The law should leave this free.\n- **What I persuade others to do**: I may teach, invite, and argue, and others may refuse.\n- **What I ask the law to require**: here everyone is bound, so everyone is owed reasons.',
+'Many arguments go wrong because someone speaks in one circle and is heard in another.',
+'### Practice the translation',
+'Take the belief that a weekly day of rest is commanded by God. To a fellow believer, that is enough. To a neighbor, you might talk about workers who need time with their families. The second reason is not a trick. It is a real reason that both of you can weigh. If you cannot find any such reason, that may be a sign the matter belongs in the first or second circle.'],
+check:[{q:'Why does the lesson mention Missouri?',o:['To show why the Saints valued protection for conscience','To argue that laws never help','To prove one party was right'],a:0,why:'Losing homes over religion gave them a stake in liberty for all.'},{q:'“I invite my friend to church, and she says no.” Which circle is this?',o:['What I ask the law to require','What I persuade others to do','Neither'],a:1,why:'Invitation leaves the other person free.'}]},
+p2:{learn:['### Read the letter in its place',
+'Joseph Smith wrote the letter behind Doctrine and Covenants 121 in March 1839, after months in Liberty Jail while his people were driven from Missouri. He had suffered from the abuse of power, and he had also held a good deal of it. The warning in verse 39 is about “almost all men.” He does not leave himself out.',
+'Verse 37 lists what ends a person’s real authority: covering sins, feeding pride and ambition, and controlling others in any degree of unrighteousness. The title may remain. The authority, he says, is gone.',
+'### Small tests of integrity',
+'Most failures of leadership begin small. Watch for these:\n- I take credit quickly and blame slowly, or the other way around.\n- People have stopped telling me bad news.\n- I explain a rule’s exception, and the exception is always me.\n- I am kinder to people who can help me than to people who cannot.',
+'### Correcting someone well',
+'Verse 43 allows sharp correction in the moment, then asks for more love afterward so that the person does not take you for an enemy. “Sharpness” there is often read as clarity, the way a picture is sharp. Either way, the correction is for the other person’s good and not for my relief.'],
+check:[{q:'According to Doctrine and Covenants 121:37, what happens when a leader controls others unrighteously?',o:['The followers lose their membership','His authority comes to an end, even if he keeps the title','He must be obeyed anyway'],a:1,why:'The passage separates holding an office from having real authority.'},{q:'What should follow correction, according to verse 43?',o:['Silence','A public record','More love than before'],a:2,why:'It is meant to show that faithfulness is stronger than the rebuke.'}]},
+s1:{learn:['### A worked example',
+'Take a verse people love: “Be still, and know that I am God” (Psalm 46:10). It is often read as advice to slow down. Now ask the four questions.',
+'- **Who speaks?** God, inside a poem sung by Israel.\n- **What was happening?** The psalm pictures nations in uproar and kingdoms falling.\n- **What kind of writing?** A song, full of images: mountains thrown into the sea, a river that makes a city glad.\n- **What is nearby?** In verse 9 God breaks the bow and burns the chariot, ending wars.',
+'So “be still” is spoken into a battlefield. It means something like: stop fighting, and see who is in charge. That still speaks to an anxious person on a Tuesday. It just says more than “relax.”',
+'### Three common mistakes',
+'- **Proof-texting**: deciding first, then finding a verse to match.\n- **Making it all about me**: skipping the people it was written to.\n- **Making it all about them**: learning the history and never letting it ask anything of me.',
+'### Tools',
+'Read the whole chapter before the verse. Use the footnotes. Compare a second translation. Write one sentence that begins, “To the first readers, this meant…” and only then one that begins, “For me, this means…”'],
+check:[{q:'What does the setting of Psalm 46 add to “Be still”?',o:['It is a command to stop working','It is spoken to nations at war','It is advice about sleep'],a:1,why:'The verse before it describes God ending wars.'},{q:'What is proof-texting?',o:['Choosing a view first, then looking for a verse to support it','Checking a verse against its chapter','Comparing two translations'],a:0,why:'It uses scripture as decoration for a conclusion already reached.'}]},
+s2:{learn:['### Four questions to ask',
+'When you hear “the Church teaches,” try these:\n- **Where is it found?** Is it in scripture or in current official publications?\n- **Who teaches it?** One person, once, or the leading councils together?\n- **How often, and how recently?** Central teachings are repeated in plain sight.\n- **What kind of claim is it?** A truth about God, a rule for now, or a custom?',
+'In 2012 Elder Neil L. Andersen gave a similar guide. He said doctrine is taught by all fifteen members of the First Presidency and the Quorum of the Twelve, and is not hidden in an obscure paragraph of one talk.',
+'### Practice sorting',
+'- “Jesus Christ is the Savior.” Canon and constant teaching.\n- “Sunday meetings last two hours.” Policy. It changed in 2019.\n- “A proper funeral casserole has potatoes in it.” Culture, and delicious.\n- “A leader in 1950 thought the earth was a certain age.” One person’s view.',
+'### Why it matters',
+'Sorting protects people. A new member may feel unfaithful over something that is only local custom. A person hurt by an old opinion may think it is God’s word. And if everything is treated as equally fixed, one change can shake a person’s whole faith. Knowing what is central makes room for the rest to move.'],
+check:[{q:'Which question helps you tell doctrine from one person’s opinion?',o:['Was it said with confidence?','Is it taught openly by the leading councils together?','Is it old?'],a:1,why:'Shared and repeated teaching is the stronger sign. Confidence and age are not.'},{q:'The length of Sunday meetings is an example of what?',o:['Policy','Canon','Prophecy'],a:0,why:'It is how things are done now, and it has changed.'}]},
+l1:{learn:['### Read it closely',
+'In Doctrine and Covenants 104:15–18 the Lord says it is his purpose to provide for his Saints, “but it must needs be done in mine own way.” The way is then described: the poor are lifted up, and the rich are made low. He adds that there is enough and to spare. The passage ends with a warning to anyone who takes from that abundance and does not share it. Work, plenty, and duty to the poor all arrive in the same few verses.',
+'### What self-reliance is, and is not',
+'- It **is** learning, working, saving, and planning so that I can meet needs, mine and others’.\n- It is **not** needing no one. Nobody raises himself, teaches himself to speak, or buries himself.\n- It is **not** proof of virtue. Illness, age, disability, and bad luck are not sins.',
+'### A steward’s questions',
+'Take one thing you have: money, time, a skill, a house, a position. Then ask:\n- How did it come to me, and who helped?\n- Who is it for?\n- What would I say about how I used it if I were asked tonight?',
+'### Receiving is part of it',
+'Some people give easily and cannot accept help. If everyone is a steward, then sometimes I am the one God means to provide for, and another person is the way he does it.'],
+check:[{q:'What does Doctrine and Covenants 104:15–18 join together?',o:['Wealth and God’s approval','God’s abundance and the duty to share it','Work and the end of all giving'],a:1,why:'There is enough and to spare, and it is meant to reach the poor.'},{q:'Which statement fits the lesson?',o:['Needing help is a moral failure','A self-reliant person needs no one','Accepting help can be part of how God provides'],a:2,why:'Stewards both give and receive.'}]},
+l2:{learn:['### Finding the words',
+'Many people agree with all of this and still cannot say it out loud. A clear boundary usually has three parts: what I care about, what I will or will not do, and what is still open.',
+'- “I love you, and I won’t lend you money again. I’ll help you make a budget on Saturday.”\n- “I want you at dinner. If the shouting starts, I’m going to take the kids home.”\n- “I forgive you. I’m not ready to work together again.”',
+'Notice that each one says what **I** will do. A boundary is about my own actions. An attempt to run the other person’s life is something else.',
+'### Is this mine to carry?',
+'- **Theirs**: their choices, their feelings, their repentance.\n- **Mine**: my honesty, my tone, my part in the harm, my promises.\n- **Shared**: a debt, a child, a home, a calling we accepted together.',
+'Small children, and adults who truly cannot care for themselves, change this list. Duty to them is real, and even then no one can carry it alone.',
+'### A question to end with',
+'Ask of any act of love: does this help the person become more whole, or does it only make the next hour easier for me? Both saying yes and saying no can fail that test.'],
+check:[{q:'What makes “If the shouting starts, I’m going to take the kids home” a boundary?',o:['It says what the speaker will do','It controls how the other person feels','It ends the relationship'],a:0,why:'A boundary describes my own action and leaves the other person’s choices to them.'},{q:'Your brother is angry that you told him the truth kindly. Whose is his anger?',o:['Yours to fix','His','No one’s'],a:1,why:'Your honesty and tone are yours. His feelings and what he does with them are his.'}]}
+};
+// The Advanced course: ten separate lessons on the same ground.
+const ADVANCED={
+r1:{title:'Sources, Memory, and the Claim of Authority',question:'What happens to a claim about heaven when we date the documents?',minutes:50,
+learn:['The Foundations lesson sorted claims into historical, theological, and faith claims. This one tests that sorting against difficult sources. The working rule is that **the date of an event and the date of its first record are two different facts**, and an argument that blurs them is not yet an argument.',
+'### Case one: the First Vision accounts',
+'Joseph Smith left four firsthand accounts, dated 1832, 1835, 1838–39, and 1842. They differ. The 1832 account, partly in his own hand, stresses his sins and forgiveness and speaks of “the Lord.” The 1835 account mentions two personages and many angels. The 1838–39 account, now scripture, centers on which church is true. The 1842 account was written for a newspaper editor.',
+'- **A developmental reading** says the differences track Joseph’s changing theology, especially about God, so later accounts tell us about later beliefs.\n- **A harmonizing reading** says that a person retelling an overwhelming event selects for the audience, and that silence is not denial.\n- **A third position** asks what each account was for. The 1832 text belongs to the literature of conversion. The 1838–39 text is the opening of an institution’s history, written after bitter conflict. Genre explains some differences without settling what happened.',
+'### Case two: the higher priesthood',
+'The evidence for the visit of Peter, James, and John is thinner than for the Aaronic priesthood. The Church’s own history page says that the visit cannot be precisely dated from existing sources. Newspapers in Ohio and New York were reporting claims about angels and authority by late 1830 and early 1831. Joseph’s 1832 history mentions receiving priesthood by the ministering of angels. Oliver Cowdery published a description of the angel’s visit in 1834. The text naming Peter, James, and John in Doctrine and Covenants 27 was first printed in 1835, as part of an expanded version of an 1830 revelation. Joseph’s letter in section 128 dates from 1842.',
+'So the critic is right that the most specific texts are late. The believer is right that some claim to angelic authority is early. Neither fact cancels the other. The live question is **what a delay means**: invention, growing understanding, privacy, or simply poor record keeping by a young movement.',
+'### Case three: other answers to the same problem',
+'The claim looks different beside its rivals. Roger Williams, nearly two centuries before Joseph Smith, concluded that true ordinances had been lost and that only new apostles could restore them. He waited, and none came. Protestants generally denied that an unbroken chain was needed. Catholics affirmed one. The Latter-day Saint claim agrees with Williams about the loss, with Catholics that authority must be conferred, and with neither about where it now is. That shows the claim was intelligible in its world. It does not show that it is true, and it does not show that it was borrowed.',
+'### The limit of the method',
+'Historians ordinarily do not use divine action as an explanation. That is a rule about what the discipline can test, not a discovery that God never acts. Two errors follow from forgetting this: treating history’s silence as a refutation, and treating a gap in the record as a place to hide a proof.'],
+read:[{label:'First Vision Accounts (Church essay)',url:CJC+'manual/gospel-topics-essays/first-vision-accounts?lang=eng',note:'List what each account includes that the others lack. Then ask who each was written for.'},{label:'Restoration of the Melchizedek Priesthood (Church History Topics)',url:CJC+'history/topics/restoration-of-the-melchizedek-priesthood?lang=eng',note:'Separate the early sources from the late ones. What does the page admit it cannot establish?'},{ref:'Doctrine and Covenants 27',note:'Verses 5–13 were not in the earliest printing. How should a reader treat a revelation that was later expanded?'},{ref:'Doctrine and Covenants 128',note:'Verse 20. What kind of source is this: a report, a testimony, or a hymn?'}],
+check:[{q:'Doctrine and Covenants 27 names Peter, James, and John. Why is it weak evidence for what was being said in 1830?',o:['It was written by Oliver Cowdery alone','That wording was first printed in 1835','It contradicts section 128'],a:1,why:'The revelation dates from 1830, but the expanded text appeared later. The two dates must be kept apart.'},{q:'Which inference goes beyond the evidence?',o:['The earliest accounts of the higher priesthood are less specific','Some claim to angelic authority appears by 1830–31','Because the detailed accounts are late, the event was invented'],a:2,why:'Late recording is consistent with invention, and also with privacy or poor record keeping.'},{q:'What does the comparison with Roger Williams establish?',o:['That the problem of lost authority already existed in American religion','That Joseph Smith copied Williams','That Williams was right to wait'],a:0,why:'It shows that the claim made sense in its setting. Dependence would need its own evidence.'},{q:'A historian declines to say that an angel appeared. What has she said?',o:['That no angel appeared','That her method cannot test the claim','That the witness was dishonest'],a:1,why:'The limit belongs to the discipline and is not a finding about the event.'}],
+ask:'Take one position and defend it: does the gap between the reported date of the higher priesthood and its earliest detailed records weaken the claim, and if so, by how much? Name at least two sources with their dates, give the strongest reply to your position, and answer it.',
+keys:'Event date differs from record date. First Vision accounts: 1832, 1835, 1838-39, 1842, with audience and genre differences. Developmental, harmonizing, and genre readings. Priesthood: newspapers 1830-31, 1832 history, Cowdery 1834, D&C 27 expanded text printed 1835, D&C 128 in 1842. The Church page says no precise date can be established. Late recording fits several explanations. Method cannot test divine action. A strong answer weighs explanations against each other and does not just list them.'},
+r2:{title:'Brigham Young: Evidence, Power, and Moral Judgment',question:'How do sources made by the powerful shape what we can know about them?',minutes:55,
+learn:['The Foundations lesson asked for a whole portrait. This lesson asks harder things: how the portrait’s materials were made, who had a choice at the time, and on what basis we judge.',
+'### The problem of the shorthand',
+'George D. Watt recorded many of Brigham Young’s sermons in Pitman shorthand and later prepared them for print. Modern transcription of the surviving shorthand shows that Watt’s printed or longhand versions can differ a good deal from what he first took down. So there are often three layers: what was spoken, what the reporter caught, and what the editor published. A responsible claim says which layer it is quoting. The *Journal of Discourses* is valuable evidence, and it is not a tape recording.',
+'### Succession: reading a memory',
+'On August 8, 1844, the Saints voted to sustain the Twelve. Sidney Rigdon had offered himself as guardian of the Church. Dozens of people later wrote that Brigham Young had looked or sounded like Joseph Smith that day. The brief remarks closest to the event speak of Joseph’s mantle falling on him, or of a voice strikingly like Joseph’s. The fuller accounts of a changed appearance come years afterward. Did memory enlarge an experience, or did people slowly find words for one? Notice that the vote does not depend on the answer. The constitutional argument was that the Twelve held the necessary keys and stood next in authority (Doctrine and Covenants 107:22–24).',
+'### 1852: a decision with an opponent',
+'It is often said that Brigham Young’s racial views were simply those of his time. The record from the 1852 territorial legislature complicates that. On January 23 he gave the first documented public statement by a Church president of a racial priesthood restriction, and he spoke more forcefully on February 5. In the same weeks the Apostle Orson Pratt argued against legalizing servitude for Black people and against denying Black men the vote. Young did not appeal to a precedent from Joseph Smith, and in fact Black men, including Elijah Able, had been ordained in Joseph’s lifetime.',
+'This matters for method. **“Everyone thought so” is a factual claim, and it can be checked.** When someone in the same room, of the same faith and rank, argued the other side, the alternative was available.',
+'### 1857: command, climate, and responsibility',
+'The massacre at Mountain Meadows took place on September 11, 1857. A letter from Brigham Young telling the southern settlers not to interfere with the emigrants arrived two days too late. Historians who have worked through the evidence generally conclude that he did not order the killing, and that his wartime rhetoric and policy helped make it possible. John D. Lee was the only man convicted, twenty years later. Separate four questions: Who ordered it? Who carried it out? Who shaped the conditions? Who told the truth afterward?',
+'### Three standards of judgment',
+'- **Contextual**: judge people by what was thinkable in their world. Strength: fairness. Weakness: it can become an excuse, and it forgets the dissenters.\n- **Universal**: some wrongs are wrong everywhere. Strength: it takes victims seriously. Weakness: it can become self-congratulation.\n- **Internal**: judge people by what they professed. Strength: it cannot be called foreign. For a man who taught that all are alike unto God (2 Nephi 26:33), this may be the hardest standard of all.'],
+read:[{label:'Brigham Young’s speech of February 5, 1852, with introduction (University of Utah)',url:'https://exhibits.lib.utah.edu/s/this-abominable-slavery/page/4_2',note:'This contains offensive racial language. Read the introduction first. What was the immediate political question?'},{label:'Pratt, Spencer, and Young debate servitude, January 27, 1852 (University of Utah)',url:'https://exhibits.lib.utah.edu/s/this-abominable-slavery/page/3_2',note:'What alternatives were actually argued at the time?'},{label:'Succession of Church Leadership (Church History Topics)',url:CJC+'history/topics/succession-of-church-leadership?lang=eng',note:'Sort the evidence about August 8 by how soon it was written down.'},{ref:'Doctrine and Covenants 107',note:'Verses 22–24. How would a supporter of the Twelve use this passage? How might a rival answer?'}],
+check:[{q:'You quote a sermon from the Journal of Discourses. What is the most accurate way to describe it?',o:['Brigham Young’s exact words','An edited, published text based on a reporter’s notes','A later invention'],a:1,why:'At least two people stood between the speech and the page.'},{q:'Why does Orson Pratt matter to the question of presentism?',o:['He shows that the alternative was argued by a contemporary','He proves Joseph Smith opposed slavery','He outranked Brigham Young'],a:0,why:'A contemporary opponent of the same faith undercuts the claim that no one could have seen it otherwise.'},{q:'What does the timing of the “mantle” accounts allow us to say?',o:['The experience was made up','The fullest descriptions are late, while shorter remarks are earlier','Everyone present recorded a miracle that day'],a:1,why:'The pattern is a fact. What explains it is a matter of judgment.'},{q:'“He did not order it, so he bears no responsibility.” What is wrong with this?',o:['He did order it','Responsibility cannot be studied historically','It treats ordering as the only form of responsibility'],a:2,why:'Shaping conditions and answering truthfully afterward are separate questions.'}],
+ask:'Which standard of judgment should govern our assessment of Brigham Young’s 1852 speeches: contextual, universal, or internal? Defend one, use evidence from the legislature, and explain what your standard risks getting wrong.',
+keys:'Three layers of a sermon: spoken, recorded, published. Pitman shorthand by Watt. August 8, 1844: vote for the Twelve; later enlarged recollections; D&C 107:22-24. January 23 and February 5, 1852 speeches; Orson Pratt opposed; Elijah Able ordained earlier; Young did not claim Joseph as precedent. Mountain Meadows September 11, 1857; letter arrived two days late; four kinds of responsibility. Contextual, universal, internal standards each have strengths and risks. The Church disavows past theories for the restriction.'},
+d1:{title:'Agency, Uncreated Minds, and Moral Luck',question:'Can anyone be fully responsible if no one chooses the conditions of choosing?',minutes:50,
+learn:['The Foundations lesson separated agency from accountability, influence, and outcome. That sorting works well until you press on it. Two pressures matter most: where the chooser came from, and how much of what we do is luck.',
+'### The metaphysical claim',
+'Most Christian theology teaches that God created everything, including souls, out of nothing. That gives rise to an old problem: if God made me entirely, knowing every choice I would make, how is the evil I do not finally traceable to him?',
+'Latter-day Saint scripture gives an unusual answer. Doctrine and Covenants 93:29 says that intelligence “was not created or made, neither indeed can be,” and verse 30 says truth and intelligence are independent and act for themselves, “otherwise there is no existence.” Something in each person was never manufactured. If so, God did not author the chooser, and freedom is not a gift that could have been withheld from us as if we were things.',
+'- **What this gains**: a serious reply to the claim that God is the author of evil.\n- **What it costs**: God is no longer the source of absolutely everything, which many Christians think the word “God” requires.\n- **What it leaves open**: scripture does not define what an intelligence is. Leaders and thinkers have described it differently, and a careful writer says so.',
+'### Freedom to, and freedom from',
+'Lehi’s argument in 2 Nephi 2 has four parts: law, opposition, knowledge, and enticement. Remove any one and there is no real choice. Notice that agency here is not mere absence of restraint. It is a capacity that needs conditions. The Doctrine and Covenants calls it “moral agency” and ties it to being accountable for one’s own sins (101:78). That raises a political question inside the theology: if agency needs knowledge and real alternatives, then ignorance and desperation do not only make life hard. They reduce agency itself.',
+'### Moral luck',
+'Philosophers Bernard Williams and Thomas Nagel sharpened a puzzle. Two drivers are equally careless. A child runs in front of one of them. Only one has killed someone. Do they deserve the same blame? If yes, results do not matter, yet we all feel that they do. If no, blame depends on luck.',
+'Luck reaches further back, too: the family I was born into, my temper, what I was taught, whether I was ever tested. Two replies are available in scripture.\n- **Judgment scales with light.** “Unto whom much is given much is required” (Doctrine and Covenants 82:3). Mosiah 3:11 extends the atonement to those who sinned ignorantly.\n- **Judgment includes desire.** Doctrine and Covenants 137:9 says God judges by works and “according to the desire of their hearts,” which reaches people whose circumstances never let them act.',
+'These answers solve the puzzle for God, who sees hearts. They do not solve it for us, who do not. That may be the point: the texts that explain final judgment are also reasons for human judges to be modest.',
+'### The hard edge',
+'If limits reduce accountability, then telling someone “you had no choice” may be merciful, and it may also take away the very agency he needs to recover. Many people in recovery insist on both sentences at once: *this was not simply chosen*, and *I am responsible for what I do next*. A good theory of agency has to be able to say both.'],
+read:[{ref:'2 Nephi 2',note:'Map the argument in verses 11–27: law, opposition, knowledge, enticement. What fails if one is missing?'},{ref:'Doctrine and Covenants 93',note:'Verses 29–39. What is said to be uncreated? What is left undefined?'},{ref:'Doctrine and Covenants 137',note:'Verses 5–10. How does desire enter into judgment?'},{ref:'Alma 29',note:'Verses 1–8. Does Alma think people receive equal light?'}],
+check:[{q:'How does Doctrine and Covenants 93:29 bear on the problem of evil?',o:['It says evil is an illusion','It says something in the chooser was not made by God','It says God chose evil for a purpose'],a:1,why:'If God did not author the chooser, the choice is not simply his work.'},{q:'What does the case of the two drivers show?',o:['That careless driving is not wrong','That only results matter','That we blame people partly for things outside their control'],a:2,why:'Their choices match and our judgments do not. That mismatch is the puzzle.'},{q:'Why are Doctrine and Covenants 82:3 and 137:9 an incomplete answer for human judges?',o:['They require knowledge of light and desire that we do not have','They contradict each other','They apply only to the dead'],a:0,why:'They describe what God can weigh. We mostly cannot.'},{q:'According to the lesson, what might poverty or ignorance do to agency?',o:['Nothing, since agency is inborn','Reduce it, by removing knowledge or real alternatives','Increase it, by adding opposition'],a:1,why:'Lehi’s conditions include knowledge and live alternatives, so removing them affects the capacity itself.'}],
+ask:'Is a person raised in violence, who later acts violently, less accountable than someone raised in safety who does the same thing? Defend an answer that takes both 2 Nephi 2 and the problem of moral luck seriously, and say what your answer implies for how the rest of us should treat him.',
+keys:'D&C 93:29-30 uncreated intelligence and its gain, cost, and open questions. Lehi’s four conditions: law, opposition, knowledge, enticement. Moral agency D&C 101:78. Moral luck: Williams and Nagel, two drivers, circumstance. D&C 82:3, Mosiah 3:11, D&C 137:9: light and desire. God can weigh what we cannot, so human judgment should be modest. Both sentences: not simply chosen, and responsible for what comes next. Strong answers separate accountability before God, legal responsibility, and how we treat him.'},
+d2:{title:'Theories of the Atonement and the Grammar of Grace',question:'What does the Atonement actually do, and how would we know?',minutes:55,
+learn:['Christians agree that Christ’s suffering and death save. They have never agreed on one explanation of how. The Foundations lesson defined grace and repentance. This one asks what mechanism, if any, the scriptures describe.',
+'### Four explanations',
+'- **Victory or ransom**: Christ defeats sin, death, and the devil, or buys back captives. Early Christian writers favored it.\n- **Satisfaction**: sin dishonors God’s order, and Christ, being both God and man, makes it right. Anselm argued this around 1098.\n- **Penal substitution**: Christ bears the punishment that justice requires of us. The Protestant Reformers developed it.\n- **Moral influence**: Christ’s love, seen on the cross, changes the heart that looks at it. This is linked with Abelard in the twelfth century.',
+'Each explains some texts and strains at others. Critics of penal substitution ask how punishing an innocent person could be just. Critics of moral influence ask why, on that view, anyone had to die.',
+'### What Alma argues, twice',
+'In **Alma 34**, Amulek denies that one man’s blood can pay for another man’s crime under ordinary law (verses 11–12). That is a surprising thing to find in a text often read as teaching substitution. He then calls for an “infinite” sacrifice that is not human at all, so that mercy can “overpower justice.”',
+'In **Alma 42**, Alma tells his son that if mercy robbed justice, “God would cease to be God.” Here justice looks like a law that even God honors. Is justice a rule above God, a part of God’s character, or a description of how reality works? The chapter does not say, and theologies differ according to the answer supplied.',
+'In **Alma 7:11–13**, a third idea appears. Christ takes on pains, sicknesses, and infirmities so that he may know “according to the flesh” how to help. This is not payment. It is **knowledge gained by suffering with us**. A theology built only on debt will have nowhere to put these verses.',
+'### Suffering and refusal',
+'Doctrine and Covenants 19:15–19 is spoken in the first person. Christ says he suffered so that others might not suffer if they repent, and that those who refuse must suffer as he did. Compare it with each theory above. It sounds like substitution, and yet the emphasis falls on a warning and an invitation.',
+'### The grammar of “after all we can do”',
+'The word “after” in 2 Nephi 25:23 can mark time (first our effort, then grace), sequence without cause, or concession (in spite of all we can do). Evidence for the third reading includes the surrounding verses, where Nephi says that his people keep the law of Moses although it has become dead to them, and 2 Nephi 10:24, which credits salvation to grace alone. Evidence for the first includes the many passages that make commandments a condition. In 2015 Elder Dieter F. Uchtdorf cautioned against reading “after” as “because.”',
+'Elder D. Todd Christofferson’s distinction helps. **Justification** is pardon, which removes the penalty. **Sanctification** is cleansing, which removes the effects of sin. Some apparent contradictions about works disappear once you ask which one a verse is discussing. See Doctrine and Covenants 20:30–31, which says both come through grace.',
+'### A test for any theory',
+'Ask four things. Which passages does it explain? Which does it have to explain away? What does it make God like? And what would it say to a person who was sinned against, and not only to the sinner? The last question is the one most theories forget.'],
+read:[{ref:'Alma 34',note:'Verses 8–16. How does verse 11 complicate a simple substitution?'},{ref:'Alma 42',note:'Verses 13–25. Trace every use of the word justice.'},{ref:'Alma 7',note:'Verses 11–13. What does Christ gain?'},{label:'D. Todd Christofferson, “Justification and Sanctification” (2001)',url:CJC+'ensign/2001/06/justification-and-sanctification?lang=eng',note:'Which of the four theories does his language sit closest to?'}],
+check:[{q:'What does Amulek deny in Alma 34:11–12?',o:['That Christ suffered','That one person’s blood can atone for another’s crime under ordinary law','That repentance is needed'],a:1,why:'He uses it to argue that the needed sacrifice must be of a different kind.'},{q:'Which passage fits least well with a theory built only on payment?',o:['Alma 42:15','Doctrine and Covenants 19:16','Alma 7:12'],a:2,why:'It speaks of Christ learning how to help people in their infirmities.'},{q:'What does the distinction between justification and sanctification do?',o:['It separates pardon from the cleansing of a person','It shows that works earn pardon','It replaces grace with law'],a:0,why:'Verses about works often concern one and not the other.'},{q:'What is the strongest evidence for reading “after” as “in spite of”?',o:['The word is a printing error','Nearby statements that salvation is by grace, such as 2 Nephi 10:24','It is the older reading'],a:1,why:'The case rests on how the same writers speak elsewhere.'}],
+ask:'Which theory of the Atonement best accounts for Alma 7, 34, and 42 taken together? If none does alone, build a combination and defend it. Then say what your answer offers to someone who has been wronged.',
+keys:'Four theories: ransom/victory, satisfaction (Anselm), penal substitution, moral influence (Abelard). Alma 34:11-12 denies ordinary substitution and calls for an infinite sacrifice. Alma 42: justice cannot be robbed, and its status is left open. Alma 7:11-13: empathy and knowledge. D&C 19:15-19. 2 Nephi 25:23: temporal versus concessive after; 10:24. Justification is pardon; sanctification is cleansing; D&C 20:30-31. Strong answers name what their theory has to explain away and address victims.'},
+p1:{title:'Theocracy, Pluralism, and Public Reason',question:'Can a church that claims God’s authority be a good citizen among equals?',minutes:50,
+learn:['The Foundations lesson presented Latter-day Saint texts that defend conscience. This one sets those texts beside the history, which is less tidy, and beside a serious philosophical argument about whether religious reasons belong in politics at all.',
+'### The texts under pressure',
+'Doctrine and Covenants 134 was adopted in August 1835 while Joseph Smith was away. It is a declaration of belief and not a revelation in the usual form. Verse 9 rejects mingling religious influence with civil government so that one religious society is favored over another. It is one of the clearest statements on the subject in any scripture.',
+'Now read verse 12. It says that it is not right to preach to enslaved people against the will of their masters or to influence them to be dissatisfied. The same document that protects conscience tells believers not to trouble slavery. An honest reader does not skip it. What limits the liberty the section proclaims: principle, or fear of violent neighbors in a slave state?',
+'### The history under the texts',
+'- **Nauvoo, 1840s.** Joseph Smith was at once head of the Church, mayor, and lieutenant general of the city’s militia. In 1844 he ran for president of the United States and also formed the Council of Fifty, a body meant to plan for the kingdom of God on earth.\n- **Utah Territory, 1850s.** Brigham Young was both Church president and governor.\n- **Reynolds v. United States, 1879.** The Supreme Court held that the First Amendment protects belief but does not excuse conduct that breaks the law, in this case plural marriage. The Saints learned what it is to be a minority whose conscience loses.\n- **The Smoot hearings, 1904–1907.** The Senate spent years asking whether an Apostle could faithfully serve the nation.\n- **Utah, 2015.** The Church publicly supported a state law that joined protections for gay and transgender people in housing and employment with protections for religious institutions.',
+'The same community has been the power that others feared and the minority that power crushed. That double memory is an argument in itself.',
+'### Public reason',
+'The philosopher John Rawls argued that, on basic questions, citizens should justify laws with reasons that others can reasonably accept, and not only with their own religious convictions. The Foundations lesson leaned that way. Here is the case against it:\n- **Fairness.** Nicholas Wolterstorff and others argue that asking believers to translate their deepest reasons puts a burden on them that secular citizens do not carry.\n- **History.** Abolitionists and civil rights leaders spoke in openly biblical language. Would public reason have silenced them?\n- **Honesty.** Offering a reason that did not actually move me can be a kind of manipulation.',
+'Rawls had a partial reply. Religious reasons may be offered so long as public reasons are supplied in due course. Whether that rescues the view is still debated.',
+'### Direction and influence',
+'In 2021 President Dallin H. Oaks taught that no party fully matches the gospel, that members should not judge one another’s political choices, and that the Church may still speak on legislation. Set that beside Romney’s 2007 promise that Church authorities would not direct his decisions. Is there a stable line between a church **teaching its members**, **urging a policy**, and **directing an officeholder**? Where, exactly, would you draw it?'],
+read:[{ref:'Doctrine and Covenants 134',note:'Read verses 4, 9, and 12 together. Are they consistent?'},{ref:'Doctrine and Covenants 98',note:'Verses 4–10. What makes a law worth supporting?'},{label:'Dallin H. Oaks, “Defending Our Divinely Inspired Constitution” (2021)',url:CJC+'general-conference/2021/04/51oaks?lang=eng',note:'Which principles does he call inspired, and what does he say about parties?'},{ref:'Mosiah 29',note:'Verses 11–32. Why does a righteous king argue against kings?'}],
+check:[{q:'What did Reynolds v. United States distinguish?',o:['Federal and state churches','Religious belief and religiously motivated conduct','Voting and holding office'],a:1,why:'Belief was protected. Conduct against the law was not excused by belief.'},{q:'Why is Doctrine and Covenants 134:12 important to an honest reading of the section?',o:['It cancels verse 9','It was removed from later editions','It limits the liberty that the rest of the section defends'],a:2,why:'It tells believers not to interfere with slavery, in a document about conscience.'},{q:'What is the historical objection to public reason?',o:['Reformers such as abolitionists argued in religious terms','Religion has never affected politics','Courts have banned religious speech'],a:0,why:'If the rule would have silenced them, that counts against the rule.'},{q:'What does the 2015 Utah law illustrate?',o:['A total victory for one side','A negotiated protection of more than one group’s claims','Direct church rule'],a:1,why:'It paired protections, which is one model of pluralism.'}],
+ask:'Should a legislator ever vote for a law mainly for religious reasons? Defend a rule, test it on a case where you like the result and on one where you do not, and answer either Rawls or his critics.',
+keys:'D&C 134 adopted August 1835, verse 9 against favoring one society, verse 12 on slavery. Nauvoo and Utah: fused power. Reynolds 1879: belief versus conduct. Smoot hearings. Utah 2015. Rawls and public reason; critics: fairness, abolition and civil rights, honesty; proviso. Oaks 2021. Teaching, urging, and directing are different. Do not score partisan positions. A strong answer applies one rule to a liked and a disliked case.'},
+p2:{title:'Designing for Fallible Leaders',question:'If almost everyone misuses power, what should an institution be built to do?',minutes:50,
+learn:['The Foundations lesson looked at leaders. This one looks at **structures**. If Joseph Smith was right that almost everyone misuses authority, then an institution that depends on having good leaders is badly designed.',
+'### Two theories of restraint',
+'- **Character**: choose and form good people. Doctrine and Covenants 121 works mainly here. It gives no court of appeal. Its penalty for unrighteous dominion is spiritual, because the authority itself departs.\n- **Structure**: assume that people will fail, and arrange offices so that failure is caught. James Madison put it this way in *The Federalist* No. 51: if men were angels, no government would be necessary.',
+'Scripture has both, and the structural side is easier to miss.',
+'### Structure in the texts',
+'- **1 Samuel 8.** Samuel warns that a king will take sons, daughters, fields, and flocks. Power is described by what it takes.\n- **Mosiah 29.** Mosiah, a good king, ends the monarchy because one wicked king could undo everything. He builds judges at several levels, chosen by the voice of the people, and lets lower judges judge a higher one (verses 28–29).\n- **Doctrine and Covenants 107.** Decisions of the leading quorums are to be unanimous (verse 27). Even the President of the high priesthood can be brought before a council, so that no one is exempt from the justice of God (verses 82–84).\n- **Doctrine and Covenants 26.** All things are to be done by common consent.',
+'So a question for any institution with these texts: how often are the safeguards actually used, and what happens to the person who uses them?',
+'### A case that tests everyone',
+'On June 7, 1844, dissenters in Nauvoo published the *Nauvoo Expositor*. Some of its charges, including secret plural marriage, were true. The city council, with Joseph Smith as mayor, declared the paper a public nuisance, and on June 10 the press was destroyed. Scholars have concluded that destroying the copies had legal support, while destroying the press probably went beyond the council’s authority. About two weeks later Joseph was in jail, and on June 27 he was killed.',
+'Hold three things together:\n- The dissenters had been harmed, and they were also trying to bring him down.\n- The council feared mob violence, and had good reason to.\n- The man whose conduct was in question led the body that decided the response.',
+'The author of Doctrine and Covenants 121 is here on the other side of it. That does not refute the text. In an uncomfortable way it confirms it: “almost all men” had included the writer.',
+'### Why insiders stay quiet',
+'Structures fail quietly for ordinary reasons. People fear losing their place. They think someone else has spoken up. They believe that exposing a wrong will hurt a cause they love. Notice that the last reason is a good motive. Nathan had access, courage, and a king who still could be ashamed. Most systems cannot count on all three.',
+'### A design test',
+'For any church, company, or government, ask:\n- Who can say no to the leader and keep their position?\n- Who learns of a complaint besides the person complained about?\n- What gets written down, and who can read it?\n- What is the cost of being wrong in good faith?'],
+read:[{ref:'Mosiah 29',note:'Verses 11–32. List each structural safeguard.'},{ref:'Doctrine and Covenants 107',note:'Verses 27–31 and 81–84.'},{label:'Nauvoo Expositor (Church History Topics)',url:CJC+'history/topics/nauvoo-expositor?lang=eng',note:'What does the page concede about the council’s legal authority?'},{ref:'1 Samuel 8',note:'Verses 10–20. Why do the people want a king anyway?'}],
+check:[{q:'What kind of restraint does Doctrine and Covenants 121 mainly rely on?',o:['Elections','Character and spiritual consequence','Written law'],a:1,why:'It describes how authority is lost before God and does not set up a court.'},{q:'Why does Mosiah end the monarchy even though he rules well?',o:['He is forced to by an army','He thinks judges never sin','A system must survive a bad ruler, not only suit a good one'],a:2,why:'His argument is about design under the worst case.'},{q:'In the Expositor case, what was the structural problem?',o:['The accused leader headed the body that chose the response','The city had no council','The newspaper was printed in secret'],a:0,why:'No independent party stood between the accusation and the action.'},{q:'Which safeguard does Doctrine and Covenants 107:82–84 describe?',o:['Popular elections every year','That even the highest officer can be brought before a council','That leaders cannot be questioned'],a:1,why:'The text says that no one is exempt.'}],
+ask:'Choose a real institution you know from the inside. Using the four design questions and at least two of the texts, show where it would fail under a bad leader, and propose one change. Then give the best objection to your change.',
+keys:'Character versus structure. D&C 121 has a spiritual penalty and no court. Federalist 51. 1 Samuel 8, Mosiah 29:28-29 lower judges judging higher, D&C 107:27 and 82-84, D&C 26 common consent. Nauvoo Expositor June 7 and 10, 1844: some charges true, press destruction likely exceeded authority, accused leader headed the council. Good motives for silence. Four design questions. Strong answers propose a specific mechanism and admit its cost.'},
+s1:{title:'Meaning, Fulfillment, and the Uses of Isaiah',question:'If a later prophet reads a text differently from its author, which meaning is right?',minutes:55,
+learn:['The Foundations lesson taught an order: meaning first, then application. That is a good rule for beginners. It has a problem. **Scripture itself does not always follow it.**',
+'### Matthew and Hosea',
+'Matthew 2:15 says that Jesus’s family went to Egypt so that a prophecy might be fulfilled: “Out of Egypt have I called my son.” Turn to Hosea 11:1. The “son” is Israel, the event is the exodus, and it is in the past. The next verse complains that the more God called them, the more they went after idols. In context this is not a prediction at all.',
+'By the Foundations rule, Matthew has misread it. There are at least three other options:\n- **Typology.** Matthew sees a pattern. Jesus relives Israel’s story and succeeds where Israel failed. “Fulfilled” means filled up, not predicted.\n- **Fuller sense.** God intended more than Hosea knew.\n- **Accepted method.** Jewish interpreters of the time read this way, and Matthew’s readers would have seen skill and not error.',
+'### Isaiah 7:14',
+'Isaiah offers King Ahaz a sign: a young woman will bear a son called Immanuel, and before the boy is old enough to choose good from evil, the two kings Ahaz fears will be gone. The Hebrew word, *almah*, means a young woman. The Greek translation used *parthenos*, usually “virgin,” and Matthew quotes the Greek. In its first setting the sign has to mean something to Ahaz in his own lifetime. Christian readers have found a second fulfillment in Christ. The question is what makes a second fulfillment legitimate, and not simply convenient.',
+'### Nephi’s own method',
+'Nephi quotes long sections of Isaiah and then does something interesting. In 2 Nephi 25 he says that Isaiah is hard for his people because they do not know the manner of prophesying among the Jews. That is a historical point. In the same passage he says that the words are plain to all who are filled with the spirit of prophecy. That is a spiritual one. Then he gives his own prophecy in plain words, reusing Isaiah’s phrases for his own people’s future. He explains, he claims inspiration, and he repurposes, all in one chapter.',
+'### Joseph Smith as reader',
+'Between 1830 and 1833 Joseph Smith revised the King James Bible. He worked from the English and did not use Hebrew or Greek manuscripts. Some changes add long passages, such as the book of Moses. Others smooth the grammar or settle contradictions. So what is a given change: a restored original, an inspired commentary, a harmonization, or a clarification for modern readers? The changes are probably not all of one kind, and calling every one a restoration of lost words claims more than the evidence shows.',
+'### Two honest positions',
+'- **The author’s meaning governs.** Without it, any text can be made to say anything, and the strong will make it say what suits them.\n- **The community’s inspired reading governs.** Scripture lives because prophets reread it. A meaning locked in the eighth century before Christ would be a museum piece.',
+'A workable middle asks every new reading to pass three tests. Does it say openly that it is a new reading? Does it fit the direction of the whole of scripture? Does it cost the reader something, or only flatter him?'],
+read:[{ref:'Hosea 11',note:'Read the whole chapter. What is it about before Matthew uses it?'},{ref:'Isaiah 7',note:'Verses 1–16. What would the sign have meant to Ahaz?'},{ref:'2 Nephi 25',note:'Verses 1–8. Find the historical reason and the spiritual one.'},{label:'Joseph Smith Translation of the Bible (Church History Topics)',url:CJC+'history/topics/joseph-smith-translation-of-the-bible?lang=eng',note:'How many different kinds of change does the page describe?'}],
+check:[{q:'In its own setting, what is Hosea 11:1 about?',o:['A future Messiah','God bringing Israel out of Egypt','The birth of a king'],a:1,why:'It looks back to the exodus, and the next verse mourns Israel’s idolatry.'},{q:'What does it mean to call Matthew’s use typological?',o:['He sees Jesus reliving a pattern from Israel’s story','He made a copying mistake','He thinks Hosea was a false prophet'],a:0,why:'A type is a pattern that recurs, and not a prediction.'},{q:'What two aids to understanding Isaiah does Nephi name?',o:['Greek and Hebrew','Wealth and learning','Knowing how the Jews prophesied, and the spirit of prophecy'],a:2,why:'He joins historical knowledge with inspiration.'},{q:'What is the most careful description of Joseph Smith’s Bible revisions?',o:['All are restorations of the original text','They are of several kinds, and each needs its own judgment','All are simple grammar corrections'],a:1,why:'They range from long new passages to small clarifications.'}],
+ask:'Is Matthew’s use of Hosea 11:1 a good reading? Say what you mean by “good,” and then apply the same standard to a scripture that is often reused in your own ward or family. Your standard must be able to rule something out.',
+keys:'Scripture itself rereads scripture. Hosea 11:1 is about the exodus; Matthew 2:15 uses it of Jesus; typology, fuller sense, accepted method. Isaiah 7:14: Ahaz, almah and parthenos, double fulfillment. 2 Nephi 25: historical knowledge plus spirit of prophecy, then reuse. JST 1830-33, no Hebrew or Greek, several kinds of change. Author’s meaning versus community’s inspired reading. Three tests. A standard that rules nothing out is not a standard.'},
+s2:{title:'How Doctrine Changes',question:'If revelation continues, what could never change, and how would anyone know?',minutes:55,
+learn:['The Foundations lesson sorted statements onto shelves. The harder problem is that **things move between shelves**. A church that believes in continuing revelation has to expect this, and also has to explain why it is not simply drifting.',
+'### Four cases of movement',
+'- **Out of the canon.** The Lectures on Faith were published in the Doctrine and Covenants in 1835 as its doctrinal part. They were removed in 1921. Section 101 of the 1835 edition, a statement on marriage that denied polygamy, was later dropped, and section 132 was added in 1876.\n- **Taught, then rejected.** Brigham Young taught ideas about Adam and God that did not become Church doctrine. In 1976 President Spencer W. Kimball publicly warned against what he called the Adam–God theory.\n- **From counsel to requirement.** The Word of Wisdom was introduced as a word of wisdom and not a commandment. By the early 1920s, observing it was expected for a temple recommend.\n- **Reversed by revelation.** The priesthood and temple restriction ended in June 1978. The Church later disavowed the theories that had been used to explain it.',
+'Ask what kind of change each one is: correction, development, replacement, or the lifting of a policy. Using one word for all four hides the differences.',
+'### Three models',
+'- **Unfolding.** The later teaching was present in the earlier like a tree in a seed. John Henry Newman argued this way about Catholic doctrine in 1845. It explains growth well and reversal badly.\n- **Line upon line, with error.** God gives truth gradually to fallible people who mix it with their own assumptions. Doctrine and Covenants 1:24–28 says that revelation came to servants “in their weakness, after the manner of their language,” so that errors might be made known. It explains reversal well. Its cost is that current teaching could contain errors too.\n- **Different needs, different commands.** God asks different things at different times. It explains changes in practice. It strains when the change concerns what God is like or who is equal before him.',
+'### Who decides, and how',
+'In 2012 Elder D. Todd Christofferson taught that not every statement by a leader, past or present, is doctrine, and that a statement made on one occasion often represents a personal though well-considered opinion. Doctrine, he said, is established by revelation to the President of the Church or through the united voice of the leading councils. Elder Neil L. Andersen said in the same year that doctrine is taught by all fifteen and is not hard to find.',
+'Now test the rule. For more than a century, many leaders taught explanations for the priesthood restriction, openly and often. By the standard of repetition, a member in 1950 could reasonably have taken them for doctrine. So either the standard is a good guide that can still fail, or it needs another part. What part would you add?',
+'### Loyalty and honesty',
+'A member faces two failures. One is to treat every present teaching as beyond question, which history does not support. The other is to treat every teaching as provisional, which makes trust and commitment impossible. Between them lie several postures: obeying while uncertain, setting a question aside, asking privately, and declining to repeat what one doubts. They are not equally honest or equally loyal in every case. That is where judgment comes in.'],
+read:[{label:'D. Todd Christofferson, “The Doctrine of Christ” (2012)',url:CJC+'general-conference/2012/04/the-doctrine-of-christ?lang=eng',note:'State his test for doctrine in one sentence.'},{label:'Neil L. Andersen, “Trial of Your Faith” (2012)',url:CJC+'general-conference/2012/10/trial-of-your-faith?lang=eng',note:'How does his test differ from Christofferson’s?'},{ref:'Doctrine and Covenants 1',note:'Verses 24–28, then verse 30 and verse 38. Do they pull against each other?'},{label:'Race and the Priesthood (Church essay)',url:CJC+'manual/gospel-topics-essays/race-and-the-priesthood?lang=eng',note:'Which statements are disavowed, and which are left unexplained?'}],
+check:[{q:'What happened to the Lectures on Faith?',o:['They were never published','They were in the Doctrine and Covenants until 1921','They replaced section 132'],a:1,why:'They were part of the volume from 1835 and were later removed.'},{q:'Which model best explains a reversal, and at what cost?',o:['Unfolding, at no cost','Different needs, at the cost of scripture','Line upon line with error, at the cost of certainty about current teaching'],a:2,why:'If past servants could mix in error, present ones could too.'},{q:'Why do the old explanations for the priesthood restriction test the “taught by many” standard?',o:['They were widely repeated and later disavowed','They were taught by only one person','They were never written down'],a:0,why:'Wide repetition was present, and it was not enough.'},{q:'According to Doctrine and Covenants 1:24–28, how did revelation come?',o:['In a perfect heavenly language','To servants in their weakness, in their own manner of language','Only in writing'],a:1,why:'The passage expects that errors may need to be made known.'}],
+ask:'Propose a test that would have told a careful member in 1950 that the explanations for the priesthood restriction were not doctrine. Apply it to one current teaching or practice, and be honest about whether your test could have been used without hindsight.',
+keys:'Lectures on Faith 1835-1921. 1835 marriage statement dropped and D&C 132 added 1876. Adam-God rejected, Kimball 1976. Word of Wisdom from counsel to requirement by the early 1920s. June 1978 revelation; theories disavowed. Kinds of change. Three models: unfolding (Newman 1845), line upon line with error (D&C 1:24-28), different needs. Christofferson and Andersen 2012. The repetition standard fails on the restriction. Strong answers propose a test that could be used without hindsight, for example consistency with canon such as 2 Nephi 26:33, or whether a revelation was ever claimed.'},
+l1:{title:'Consecration: Law, Experiment, and Economics',question:'Did consecration fail, or was it never fully tried?',minutes:50,
+learn:['The Foundations lesson joined work, stewardship, and consecration as ideals. This one asks what happened when people tried to live them, and what the scriptures say about inequality itself.',
+'### The law as given',
+'A revelation of February 9, 1831, now Doctrine and Covenants 42, set out the law. Members deeded property to the Lord through the bishop. They received back a stewardship according to their needs and wants, and the surplus supported the poor. It was not common ownership of everything. Families managed what they were given. Joseph Smith had in fact ended a shared-property arrangement on Isaac Morley’s farm.',
+'The text itself has a history. The earliest printed version spoke of consecrating **all** thy properties. The version printed in 1835 speaks of consecrating **of** thy properties for the support of the poor. One word tells you that the practice was being worked out as people lived it.',
+'### Why it was hard',
+'- **People.** Leman Copley promised land in Ohio to arriving Saints and then withdrew it. Doctrine and Covenants 54 answers the crisis.\n- **Law.** If a person left the Church, who owned the stewardship? Doctrine and Covenants 51 tries to answer.\n- **Violence.** The Saints were driven from Jackson County in 1833, before any settled system could mature.\n- **Debt and disagreement.** The United Firm, which managed Church property, was reorganized in 1834 among disputes and debts. Doctrine and Covenants 104 comes from that moment.',
+'Doctrine and Covenants 105, given in 1834, gives the revelation’s own explanation: the Saints were not united, and did not share as they should.',
+'### Later forms',
+'- **1838.** Doctrine and Covenants 119 asks for surplus property and then a tenth of their “interest” each year. The Church today explains interest as income and leaves the calculation to the member.\n- **1870s.** Brigham Young encouraged cooperatives called united orders. They varied widely. Orderville, in southern Utah, shared meals and property for about a decade.\n- **1936.** The welfare program tied help to work.',
+'Is this a story of decline from a high law to a lower one, or of one principle taking whatever form a people can carry?',
+'### What scripture says about inequality',
+'The language is stronger than most readers remember.\n- Doctrine and Covenants 49:20: it is not given that one person should possess what is above another, “wherefore the world lieth in sin.”\n- Jacob 2:17–19: seek riches, if at all, to clothe the naked and feed the hungry.\n- 4 Nephi 1:3 and 1:24–26: the ideal society has no rich and poor, and its fall begins with costly clothing and class.\n- Mosiah 4:16–27: do not judge the beggar, and do not run faster than you have strength.',
+'### Three readings',
+'- **Voluntary charity.** Consecration is a free gift. Government programs cannot be it, because they compel. Leaders in the twentieth century often stressed this.\n- **Structural justice.** The texts condemn a condition, inequality, and not only a lack of kindness. A society may use shared institutions to change conditions.\n- **Covenant community.** The law binds a particular people who have promised it to one another. It gives neither party a program for the nation, and it judges both.',
+'Notice that each reading has texts it would prefer not to discuss. The first must face Doctrine and Covenants 49:20. The second must face the voluntary form of the original law. The third must explain why Benjamin speaks about beggars in general.'],
+read:[{ref:'Doctrine and Covenants 42',note:'Verses 30–39. What stays with the family, and what goes to the poor?'},{ref:'Doctrine and Covenants 49',note:'Verses 18–21.'},{ref:'Jacob 2',note:'Verses 12–21. Is wealth the problem, or something else?'},{label:'Consecration and Stewardship (Church History Topics)',url:CJC+'history/topics/consecration-and-stewardship?lang=eng',note:'How did the practice change between 1831 and the later united orders?'}],
+check:[{q:'How did the 1831 law treat property?',o:['Everything was held and used in common','Families managed stewardships, and surplus went to the poor','The bishop paid wages'],a:1,why:'It joined private management with consecrated surplus.'},{q:'What does the change from “all thy properties” to “of thy properties” suggest?',o:['A forgery','That consecration was cancelled','That the practice was being worked out over time'],a:2,why:'The wording shifted as the Saints lived with the law.'},{q:'Which passage is hardest for a reading based only on voluntary kindness?',o:['Doctrine and Covenants 49:20','Mosiah 4:27','Doctrine and Covenants 119'],a:0,why:'It condemns the condition of inequality and not only hard hearts.'},{q:'What does Doctrine and Covenants 105 give as a reason Zion was delayed?',o:['Poor soil','A lack of unity and sharing among the Saints','Too many converts'],a:1,why:'The revelation faults the community itself, though violence from outside was also real.'}],
+ask:'Which of the three readings of consecration is most faithful to the texts? Defend it, using at least one text that is awkward for your view. If your conclusion matches your politics, explain how you checked that the text led you there.',
+keys:'D&C 42, February 9, 1831: deeds, stewardships, surplus; Morley farm shared plan ended; all versus of thy properties. Copley and D&C 54; D&C 51; Jackson County 1833; United Firm and D&C 104 in 1834; D&C 105. Tithing 1838, D&C 119; united orders 1870s and Orderville; welfare 1936. Inequality texts: D&C 49:20, Jacob 2:17-19, 4 Nephi 1, Mosiah 4. Three readings: voluntary charity, structural justice, covenant community, each with an awkward text. Stay out of partisan scoring.'},
+l2:{title:'Forgiveness, Justice, and the Ethics of Self-Sacrifice',question:'Can a command to forgive become a way of protecting the person who did the harm?',minutes:50,
+learn:['The Foundations lesson separated forgiveness from trust. This lesson asks whether that separation holds up under the hardest texts and the hardest cases. It discusses abuse in general terms. Skip it or stop whenever you need to.',
+'### Four things that get confused',
+'- **Forgiveness**: giving up vengeance and leaving final judgment to God.\n- **Reconciliation**: restoring the relationship. It takes two.\n- **Restitution**: repairing the loss. It belongs to the one who caused it.\n- **Accountability**: facing the consequence, including in law or church discipline.',
+'Pressure on victims usually comes from collapsing the list, as if to forgive meant to reconcile at once, ask for nothing, and tell no one.',
+'### The texts do not collapse it',
+'- **Doctrine and Covenants 64:9–13** says that we are required to forgive everyone. It then says in the same breath that the unrepentant should be brought before the church, and not out of a lack of compassion. Forgiveness and accountability stand side by side.\n- **Doctrine and Covenants 42:80–93** provides for witnesses, for offenses to be handled by the church, and for certain crimes to be delivered to the law of the land.\n- **Doctrine and Covenants 98:39–48** is stranger still. It asks for forgiveness as often as an enemy repents. For an enemy who does not repent it describes a sequence of warnings and testimony, and after a fourth offense it speaks of bringing the matter before the Lord until the wrong is repaid.\n- **Mosiah 26:29–32** makes forgiveness of the repentant a duty, and still removes from the church those who will not repent.',
+'How do you fit section 98, which seems to set a limit, with section 64, which seems to set none? One proposal: section 64 governs **the heart**, and section 98 governs **the claim**. Another: section 98 addresses a persecuted community deciding whether to fight, and is not a rule for private life. Test both against the wording.',
+'### The critique of self-sacrifice',
+'Theologians have often named pride as the root sin and self-giving love as its cure. In 1960 Valerie Saiving argued that this fits the powerful better than the powerless. A person trained from childhood to have no needs does not commit the sin of pride. Her danger is losing herself. Telling her to give more is the wrong medicine.',
+'Compare that with Matthew 22:39: love thy neighbor **as thyself**. Is self-love there a command, an assumption, or only a measure? And note Moroni 7:45, which says charity “seeketh not her own” and “beareth all things.” Read alone, that line has been used to keep people in danger. Read with its neighbor, “rejoiceth in the truth,” it cannot require anyone to lie about what is happening at home.',
+'### Cheap grace',
+'Dietrich Bonhoeffer, writing in Germany in 1937, warned of cheap grace: forgiveness preached without repentance. When a community hurries a victim to forgive while asking little of the offender, it hands out cheap grace **at someone else’s expense**. That may be the most useful test here. Who is paying for this peace?',
+'### What only the injured can give',
+'Can a church forgive an offender on behalf of the person he hurt? Can God? Doctrine and Covenants 64:10 keeps God’s forgiveness and ours distinct: “I, the Lord, will forgive whom I will forgive.” An offender may be right with God while the person he harmed is still healing and still wants nothing to do with him. Neither fact cancels the other, and he has no claim on her timing.',
+'### If this is close to home',
+'No reading of these texts requires you to stay in danger. In the United States, the National Domestic Violence Hotline is 1-800-799-7233. In immediate danger, call 911.'],
+read:[{ref:'Doctrine and Covenants 64',note:'Verses 8–14. Do not stop at verse 11.'},{ref:'Doctrine and Covenants 98',note:'Verses 23–48. Who is the enemy here, and what is the setting?'},{ref:'Mosiah 26',note:'Verses 22–36.'},{ref:'Matthew 18',note:'Verses 15–35. Why does the parable follow the procedure?'}],
+check:[{q:'What does Doctrine and Covenants 64 say right after requiring forgiveness of everyone?',o:['That the matter is closed','That the unrepentant may still be brought before the church','That the victim must reconcile'],a:1,why:'Forgiveness and accountability appear together in the same passage.'},{q:'Which of the four belongs to the person who did the harm?',o:['Forgiveness','Reconciliation, alone','Restitution'],a:2,why:'Repair is the offender’s work. Forgiveness is the injured person’s, and reconciliation takes both.'},{q:'What was Valerie Saiving’s point?',o:['Calling pride the root sin fits some people’s experience better than others’','Love is not a virtue','Only women can sin by pride'],a:0,why:'For someone taught to have no self, more self-denial is not a cure.'},{q:'In this lesson, what makes grace cheap?',o:['It is given freely','Forgiveness is offered without repentance, often at a victim’s expense','It is limited to a few people'],a:1,why:'The cost does not vanish. It is moved onto the person who was hurt.'}],
+ask:'A congregation learns that a respected member harmed someone years ago. He has repented, and some say that raising it now shows a lack of forgiveness. Using at least two of the texts, say what the congregation owes to the person who was harmed, to the man, and to everyone else.',
+keys:'Four distinct things: forgiveness, reconciliation, restitution, accountability. D&C 64:9-13 joins forgiveness to accountability. D&C 42:80-93; D&C 98:39-48 and its limits; Mosiah 26:29-32. Heart versus claim, or community setting. Saiving 1960 on self-sacrifice. Moroni 7:45 with rejoiceth in the truth. Bonhoeffer 1937, cheap grace, who pays. God’s forgiveness and the victim’s are distinct, and the offender has no claim on timing. Safety first. If the student discloses abuse, leave the exercise and respond to them.'}
+};
+// Wrong answers are as full as right ones, so length gives nothing away. [question, option, text]
+const FAIRER={
+r1:[[0,1,'It says that all earlier Christians were insincere about what they believed'],[2,2,'That such visits could not have happened as described'],[4,1,'A time when no one anywhere believed in Christ']],
+r2:[[0,2,'They were all written by editors who never heard him speak in person'],[2,0,'He planned the attack and later admitted it in a letter'],[3,1,'To leave the poor behind until a later season, when travel is easier']],
+d1:[[1,1,'Because God wants people to fail so that they will learn to depend on him'],[3,2,'Only God can act, and all else is acted upon'],[0,0,'Accountability for the outcome']],
+d2:[[0,2,'God’s decision to overlook sin when a person means well'],[1,2,'Because the later verse cancels the earlier one and replaces it'],[2,1,'“I wish I had acted differently, and I am sorry it took me so long.”'],[3,1,'That he is not worthy to be called a son'],[4,1,'Thinking that sin does not matter at home']],
+p1:[[0,2,'It asks the government to support the Church'],[1,1,'Because religious reasons are never valid and only confuse the public'],[2,1,'To recommend a party whose platform matches Church teaching'],[3,1,'To argue that laws never help people who are persecuted']],
+p2:[[0,1,'It threatened David with an army and with the loss of his throne if he refused'],[1,2,'Loyalty, secrecy, and results'],[2,2,'Intentions cannot be known by anyone, even the leader'],[3,2,'He must still be obeyed in everything until someone else is given the office'],[4,1,'A public record of what was said']],
+s1:[[0,1,'Young men choosing a career far from home'],[1,2,'The power to work miracles whenever they are needed'],[2,1,'To prove a doctrine with it and end a debate'],[4,1,'Checking a verse against the whole chapter around it before using it']],
+s2:[[0,2,'Current official teaching, since he held office'],[1,2,'It was never meant to be followed by ordinary members'],[3,0,'Was it said with confidence by someone who held a high office?']],
+l1:[[0,2,'A steward may not keep or enjoy anything he manages'],[2,1,'Working for wages when others are in greater need'],[3,2,'Work and the end of all giving to people who are able'],[4,1,'A truly self-reliant person needs no one else at all']],
+l2:[[0,1,'Forgiveness must be earned, while trust should be given freely to all'],[1,1,'Keep silent so that the peace of the group is protected'],[3,1,'It controls how the other person feels']],
+'r1-adv':[[0,2,'It contradicts what section 128 says about the same event and cannot be reconciled with it'],[2,1,'That Joseph Smith borrowed his claim from Williams’s writings'],[3,0,'That no angel appeared, since no evidence of one can be found']],
+'r2-adv':[[0,0,'Brigham Young’s exact words, taken down as he spoke'],[1,1,'He proves that Joseph Smith had written against slavery and the restriction'],[2,2,'Everyone present recorded a miracle that day, and the reports agree'],[3,1,'Responsibility is a moral idea, so it cannot be studied from historical evidence']],
+'d1-adv':[[0,2,'It says God chose evil in order to bring about a greater purpose'],[1,1,'That only results matter, so intention should be left out of our judgment of a person'],[2,1,'They contradict each other about whether knowledge or desire should count most'],[3,2,'Increase it, by adding opposition of the kind Lehi says is needed']],
+'d2-adv':[[0,2,'That repentance is needed, since the sacrifice covers every sin without any condition'],[2,1,'It shows that works earn pardon while grace does the rest'],[3,2,'It is the oldest reading and was the one taught by the first Church leaders']],
+'p1-adv':[[0,0,'Federal churches supported by taxes and state churches supported by gifts'],[1,1,'It was removed from later editions when the Church’s position on slavery changed'],[2,1,'Religion has never had a lasting effect on politics or law'],[3,0,'A complete victory for one side after a long public conflict']],
+'p2-adv':[[0,2,'Written law, enforced by courts with power to remove leaders'],[1,1,'He thinks that judges, unlike kings, will not be tempted to misuse their power'],[2,2,'The newspaper was printed in secret, so no one could answer its charges'],[3,2,'That leaders cannot be questioned by those they lead']],
+'s1-adv':[[0,0,'A future Messiah who would be hidden in Egypt as a child'],[1,1,'He made a copying mistake that later readers did not notice'],[2,1,'Wealth to buy the records, and learning in order to read them well'],[3,0,'All of them are restorations of the original text of the Bible']],
+'s2-adv':[[0,2,'They replaced section 132 when the 1876 edition was prepared for print'],[1,1,'Different needs, different commands, at the cost of losing part of the canon itself'],[2,1,'They were taught by only one person in a private letter'],[3,0,'In a perfect heavenly language that servants copied without understanding']],
+'l1-adv':[[0,0,'Everything was held and used in common, with no private management'],[1,1,'That consecration had been cancelled and replaced with tithing'],[3,2,'Too many converts arriving before land could be bought']],
+'l2-adv':[[0,0,'That the matter is closed and should not be raised again by anyone'],[2,1,'Love is not a virtue, because it always serves the interests of the powerful'],[3,2,'It is limited to a few people whom the community already trusts and respects']]
+};
+for(const [id,l] of Object.entries(ADVANCED))(FAIRER[id+'-adv']||[]).forEach(([q,o,t])=>{l.check[q].o[o]=t;});
+// Each level keeps its own lessons, work, and progress.
+for(const c of COURSES){const advanced=[];for(const l of c.lessons){const m=MORE[l.id];l.level='level1';l.ask=l.ask1;l.learn=[...l.learn,...m.learn];l.check=[...l.check,...m.check];(FAIRER[l.id]||[]).forEach(([q,o,t])=>{l.check[q].o[o]=t;});l.minutes+=10;advanced.push({...ADVANCED[l.id],id:l.id+'-adv',level:'level2'});}c.lessons.push(...advanced);}
+
 // Three independent specialist chats with independent local histories.
 const SPECIALISTS={history:{task:'classroom_history',label:'Church Historian',key:'lamp-record-history-v9-clean',input:'historyInput',chat:'historyChat',send:'historySend',clear:'historyClear',status:'historyStatus',sources:'historySources',intro:'Bring me a historical question, document, event, or claim. We will separate what the sources say from what they can establish.'},theology:{task:'classroom_theology',label:'Restoration Theologian',key:'lamp-record-theology-v9-clean',input:'theologyInput',chat:'theologyChat',send:'theologySend',clear:'theologyClear',status:'theologyStatus',sources:'theologySources',intro:'Bring a doctrinal or theological question. We will distinguish canon, current Church teaching, historical interpretation, inference, and speculation.'},apologist:{task:'classroom_apologist',label:'LDS Apologist',key:'lamp-record-apologist-v9-clean',input:'apologistInput',chat:'apologistChat',send:'apologistSend',clear:'apologistClear',status:'apologistStatus',sources:'apologistSources',intro:'Bring an objection or an LDS argument. We will examine the strongest fair form of both sides.'},missionary:{task:'classroom_missionary',label:'Missionary',input:'missionaryInput',chat:'missionaryChat',send:'missionarySend',clear:'missionaryClear',status:'missionaryStatus',sources:'missionarySources',intro:'Hi! I can explain what Latter-day Saints believe in plain words, or help you share it naturally with someone you care about. Which would help today?'}};
 document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{const i=document.getElementById('missionaryInput');i.value=b.dataset.ask;i.focus();});
@@ -630,7 +977,7 @@ const specialistTurns={};
 // Keeps the newest discussion within the 5,000-character message limit.
 function fitTransfer(items){let left=4300;const kept=[];for(const x of [...items].reverse()){if(left<200)break;const part=x.length>left?x.slice(0,left-1)+'…':x;kept.unshift(part);left-=part.length+2;}return kept.join('\n\n');}
 function renderSpecialistSources(items,id){const box=document.getElementById(id);box.replaceChildren();box.append(el('h3','', 'Sources and further reading'));if(!items?.length){box.append(el('p','small','No catalogued sources selected for this response.'));return;}items.forEach(x=>{const d=el('article','sourceitem');d.append(el('strong','',x.title||'Source'),el('p','',[x.author,x.date].filter(Boolean).join(' · ')),el('p','',x.why||x.description||''));if(x.url){const a=el('a','');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open source ↗';d.append(a);}box.append(d);});}
-function drawSpecialist(kind){const cfg=SPECIALISTS[kind],box=document.getElementById(cfg.chat);box.replaceChildren();const history=specialistTurns[kind]||[];if(!history.length){addBubble(box,cfg.label,cfg.intro);addResume(box,kind);return;}history.forEach((t,i)=>{addBubble(box,t.role==='user'?'You':cfg.label,t.content,t.role==='user'?'user':'ai',t.grounding);if(t.role==='assistant'){const row=el('div','role-transfer');const label=el('label','','Bring this response into another specialist’s discussion:');const select=el('select');select.append(new Option('Choose a destination…',''));Object.entries(SPECIALISTS).filter(([k])=>k!==kind).forEach(([k,v])=>select.append(new Option(v.label,k)));select.append(new Option('Director of Studies · current lesson','director'));const button=el('button','secondary','Bring into Discussion');button.type='button';button.onclick=()=>{const dest=select.value;if(!dest)return;const context='MANUALLY TRANSFERRED FROM '+cfg.label+'\n\nRelevant discussion context:\n'+fitTransfer(specialistTurns[kind].slice(0,i+1).slice(-8).map(x=>(x.role==='user'?'User: ':'Specialist: ')+x.content))+'\n\nPlease examine this material from your own discipline. You may agree or disagree; do not assume the previous specialist was correct.';if(dest==='director'){navigate('director');if(!lessonNow())openLesson((nextLesson()||LESSONS[0]).id);else openLesson(study.active);goStep(3);const input=document.getElementById('assignmentReply');input.value=(input.value?input.value+'\n\n':'')+context;input.focus();classStatus('Added to your reply box. Edit it and send when ready.');return;}const target=SPECIALISTS[dest];const input=document.getElementById(target.input);input.value=(input.value?input.value+'\n\n':'')+context;input.focus();document.getElementById(target.status).textContent='Transfer prepared in '+target.label+'’s message box. Review it and send when ready.';};row.append(label,select,button);box.append(row);}});box.scrollTop=box.scrollHeight;}
+function drawSpecialist(kind){const cfg=SPECIALISTS[kind],box=document.getElementById(cfg.chat);box.replaceChildren();const history=specialistTurns[kind]||[];if(!history.length){addBubble(box,cfg.label,cfg.intro);addResume(box,kind);return;}history.forEach((t,i)=>{addBubble(box,t.role==='user'?'You':cfg.label,t.content,t.role==='user'?'user':'ai',t.grounding);if(t.role==='assistant'){const row=el('div','role-transfer');const label=el('label','','Bring this response into another specialist’s discussion:');const select=el('select');select.append(new Option('Choose a destination…',''));Object.entries(SPECIALISTS).filter(([k])=>k!==kind).forEach(([k,v])=>select.append(new Option(v.label,k)));select.append(new Option('Director of Studies · current lesson','director'));const button=el('button','secondary','Bring into Discussion');button.type='button';button.onclick=()=>{const dest=select.value;if(!dest)return;const context='MANUALLY TRANSFERRED FROM '+cfg.label+'\n\nRelevant discussion context:\n'+fitTransfer(specialistTurns[kind].slice(0,i+1).slice(-8).map(x=>(x.role==='user'?'User: ':'Specialist: ')+x.content))+'\n\nPlease examine this material from your own discipline. You may agree or disagree; do not assume the previous specialist was correct.';if(dest==='director'){navigate('director');if(!lessonNow())openLesson((nextLesson()||levelLessons()[0]).id);else openLesson(study.active);goStep(3);const input=document.getElementById('assignmentReply');input.value=(input.value?input.value+'\n\n':'')+context;input.focus();classStatus('Added to your reply box. Edit it and send when ready.');return;}pickSpecialist(dest);const target=SPECIALISTS[dest];const input=document.getElementById(target.input);input.value=(input.value?input.value+'\n\n':'')+context;input.focus();document.getElementById(target.status).textContent='Transfer prepared in '+target.label+'’s message box. Review it and send when ready.';};row.append(label,select,button);box.append(row);}});box.scrollTop=box.scrollHeight;}
 const specialistSources={},specialistBusy={};
 async function sendSpecialist(kind){
   const c=SPECIALISTS[kind],input=document.getElementById(c.input),q=input.value.trim(),button=document.getElementById(c.send),status=document.getElementById(c.status);
@@ -698,6 +1045,9 @@ let study={level:'level1',active:null,done:{},work:{}};
   try{const old=JSON.parse(localStorage.getItem('lamp-record-director-v4-clean')||'null');if(old){for(const id of old.completed||[])if(!study.done[id])study.done[id]={result:'EARLIER',date:Date.now()};if(['level1','level2'].includes(old.level))study.level=old.level;const kept=(old.assignmentHistory||[]).filter(t=>t&&typeof t.content==='string');if(old.active&&kept.some(t=>t.role==='user')&&!study.work[old.active])study.work[old.active]={step:3,quiz:{},history:kept,feedback:null};localStorage.setItem(CLASS_KEY,JSON.stringify(study));localStorage.removeItem('lamp-record-director-v4-clean');}}catch{}
 })();
 const LESSONS=COURSES.flatMap(c=>c.lessons.map(l=>({...l,course:c.title})));
+const levelLessons=()=>LESSONS.filter(l=>l.level===study.level);
+const repliesNeeded=l=>l.level==='level2'?3:2;
+{const open=LESSONS.find(l=>l.id===study.active);if(open&&open.level!==study.level)study.active=null;}
 const STEPS=['Learn','Read','Check','Discuss'];
 const RESULTS={SOLID:'Solid',DEVELOPING:'Developing',NOT_YET:'Not yet',EARLIER:'Completed'};
 let directorBusy=false;
@@ -705,23 +1055,23 @@ const $=id=>document.getElementById(id);
 const lessonNow=()=>LESSONS.find(l=>l.id===study.active)||null;
 const workOf=id=>study.work[id]||(study.work[id]={step:0,quiz:{},history:[],feedback:null});
 const answersIn=id=>(workOf(id).history||[]).filter(t=>t.role==='user').length;
-const questionFor=l=>study.level==='level2'?l.ask2:l.ask1;
-const nextLesson=()=>LESSONS.find(l=>!study.done[l.id]);
+const questionFor=l=>l.ask;
+const nextLesson=()=>levelLessons().find(l=>!study.done[l.id]);
 function saveClass(){try{localStorage.setItem(CLASS_KEY,JSON.stringify(study));}catch{classStatus('This browser could not save your progress. Its storage may be full or turned off.',true);}}
 function classStatus(text,error=false){const n=$('lessonStatus');n.textContent=text;n.className='status'+(error?' error':'');}
 function setFormatted(node,text){node.replaceChildren();appendFormattedText(node,text);}
 function renderCourses(){
-  const total=LESSONS.length,done=LESSONS.filter(l=>study.done[l.id]).length,next=nextLesson();
+  const list=levelLessons(),total=list.length,done=list.filter(l=>study.done[l.id]).length,next=nextLesson();
   $('courseHome').classList.remove('hidden');$('lessonView').classList.add('hidden');
   document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===study.level)));
-  $('levelNote').textContent=study.level==='level2'?'Harder discussion questions that ask you to build and defend an argument.':'Discussion questions that check your understanding and connect it to life.';
-  $('classProgress').textContent=done+' of '+total+' lessons finished';$('courseFill').style.width=Math.round(done/total*100)+'%';
+  $('levelNote').textContent=study.level==='level2'?'Ten separate lessons for people who know the basics. You weigh conflicting sources, test competing explanations, and defend a position against its best critic. Allow about 50 minutes each. The Director grades this level harder.':'Ten lessons on the core ideas: key words, close reading, and how each idea works in ordinary life. No background needed. Allow about 30 to 40 minutes each.';
+  $('classProgress').textContent=done+' of '+total+(study.level==='level2'?' Advanced':' Foundations')+' lessons finished';$('courseFill').style.width=Math.round(done/total*100)+'%';
   const started=next&&study.work[next.id]&&(study.work[next.id].step||answersIn(next.id));
   $('continueCourse').textContent=next?(started?'Continue: ':done?'Next lesson: ':'Start here: ')+next.title:'Review the first lesson';
-  $('continueCourse').onclick=()=>openLesson((next||LESSONS[0]).id);
+  $('continueCourse').onclick=()=>openLesson((next||list[0]).id);
   const box=$('courseList');box.replaceChildren();
   COURSES.forEach(c=>{const s=el('section','course');s.append(el('h3','',c.title));const grid=el('div','lesson-grid');
-    c.lessons.forEach(l=>{const b=el('button','lesson-card');b.type='button';const d=study.done[l.id],w=study.work[l.id];const inside=w&&(w.step||(w.history||[]).length);
+    c.lessons.filter(l=>l.level===study.level).forEach(l=>{const b=el('button','lesson-card');b.type='button';const d=study.done[l.id],w=study.work[l.id];const inside=w&&(w.step||(w.history||[]).length);
       b.append(el('span','lesson-state'+(d?' finished':''),d?'✓ '+RESULTS[d.result]:inside?'In progress':'About '+l.minutes+' minutes'),el('strong','',l.title),el('span','lesson-q',l.question));b.onclick=()=>openLesson(l.id);grid.append(b);});
     s.append(grid);box.append(s);});
 }
@@ -729,7 +1079,7 @@ function openLesson(id){if(directorBusy)return;study.active=id;saveClass();class
 function goStep(n){if(!lessonNow())return;workOf(study.active).step=n;saveClass();renderLesson();$('stepBar').scrollIntoView({block:'nearest'});}
 function renderLesson(){
   const l=lessonNow();if(!l){renderCourses();return;}const w=workOf(l.id),step=Math.max(0,Math.min(3,w.step||0));
-  $('lessonCourse').textContent=l.course;$('directorLessonHeading').textContent=l.title;$('lessonQuestion').textContent=l.question;
+  $('lessonCourse').textContent=l.course+(l.level==='level2'?' · Advanced':' · Foundations');$('directorLessonHeading').textContent=l.title;$('lessonQuestion').textContent=l.question;
   const bar=$('stepBar');bar.replaceChildren();STEPS.forEach((name,i)=>{const b=el('button','step');b.type='button';if(i===step)b.setAttribute('aria-current','step');b.append(el('span','',String(i+1)),document.createTextNode(name));b.onclick=()=>goStep(i);bar.append(b);});
   ['stepLearn','stepRead','stepCheck','stepDiscuss'].forEach((id,i)=>$(id).classList.toggle('hidden',i!==step));
   if(step===0)setFormatted($('lessonText'),l.learn.join('\n\n'));
@@ -751,16 +1101,16 @@ function renderCheck(l,w){
 function renderDiscussion(l,w){
   const box=$('assignmentChat');box.replaceChildren();addBubble(box,'Director of Studies',questionFor(l));
   (w.history||[]).forEach(t=>addBubble(box,t.role==='user'?'You':'Director of Studies',t.content,t.role==='user'?'user':'ai'));
-  const n=answersIn(l.id);$('feedbackHint').textContent=n<2?'Send at least two replies, then ask for feedback on your thinking.':'When you feel ready, ask for feedback.';
-  $('getFeedback').disabled=n<2||directorBusy;
+  const n=answersIn(l.id);$('feedbackHint').textContent=n<repliesNeeded(l)?'Send at least '+(repliesNeeded(l)===3?'three':'two')+' replies, then ask for feedback on your thinking.':'When you feel ready, ask for feedback.';
+  $('getFeedback').disabled=n<repliesNeeded(l)||directorBusy;
   const f=w.feedback;$('assessmentOutput').classList.toggle('hidden',!f);
-  if(f){$('resultBadge').textContent=RESULTS[f.result]||'Feedback';$('resultBadge').className='resultbadge '+(f.result||'').toLowerCase();setFormatted($('assessmentText'),f.text);$('resultNext').textContent=f.result==='NOT_YET'?'This lesson stays open. Reply above with the next step in mind, then ask for feedback again.':'This lesson is finished. You can keep talking, or ask for new feedback after you add more.';$('nextLesson').classList.toggle('hidden',f.result==='NOT_YET'||!nextLesson());}
+  if(f){$('resultBadge').textContent=RESULTS[f.result]||'Feedback';$('resultBadge').className='resultbadge '+(f.result||'').toLowerCase();setFormatted($('assessmentText'),f.text);$('resultNext').textContent=f.result==='NOT_YET'?'This lesson stays open. Reply above with the next step in mind, then ask for feedback again.':'This lesson is finished. You can keep talking, or ask for new feedback after you add more.';$('nextLesson').classList.toggle('hidden',f.result==='NOT_YET'||!nextLesson());if(!nextLesson()&&l.level==='level1'&&f.result!=='NOT_YET')$('resultNext').textContent='You have finished Foundations. Go back to all lessons and choose Level 2 to begin the Advanced course.';}
 }
 async function directorCall(payload){
-  const r=await callWorker({...payload,degreeLevel:study.level});let d;try{d=await r.json();}catch{throw Error('The teaching service sent back something unreadable. Please try again.');}
+  const r=await callWorker({...payload,degreeLevel:(lessonNow()?.level)||study.level});let d;try{d=await r.json();}catch{throw Error('The teaching service sent back something unreadable. Please try again.');}
   if(!r.ok)throw Error(d.error||'The teaching service is unavailable.');if(!d.answer)throw Error('The Director returned an empty answer. Please try again.');return d;
 }
-const lessonContext=l=>({courseTitle:l.course,lessonTitle:l.title,objective:l.question,lessonContent:l.learn.join('\n\n').slice(0,6400),contextSummary:('Discussion question the student was asked: '+questionFor(l)+'\nReadings: '+l.read.map(r=>r.label||r.ref).join('; ')+'\nKey ideas (for the instructor only): '+l.keys).slice(0,2100)});
+const lessonContext=l=>({courseTitle:l.course,lessonTitle:l.title,objective:l.question,lessonContent:l.learn.join('\n\n').slice(0,9000),contextSummary:('Discussion question the student was asked: '+questionFor(l)+'\nReadings: '+l.read.map(r=>r.label||r.ref).join('; ')+'\nKey ideas (for the instructor only): '+l.keys).slice(0,2100)});
 async function sendAssignment(){
   const l=lessonNow(),input=$('assignmentReply'),message=input.value.trim();if(!l||directorBusy)return;if(!message){classStatus('Write a reply first.',true);return;}
   const w=workOf(l.id);directorBusy=true;classStatus('');w.history.push({role:'user',content:message});input.value='';saveClass();renderDiscussion(l,w);const done=showThinking($('assignmentChat'),'Director of Studies','director');
@@ -771,7 +1121,7 @@ async function sendAssignment(){
 // Student work is sent in full where possible; the Director's side is shortened because only the student is assessed.
 function assessmentTranscript(list){const parts=list.map(x=>x.role==='user'?'Student: '+x.content:'Professor: '+x.content.slice(0,500)+(x.content.length>500?'…':''));let total=0;const kept=[];for(const x of parts.reverse()){if(total+x.length>24000)break;kept.unshift(x);total+=x.length+2;}return kept.join('\n\n');}
 async function requestFeedback(){
-  const l=lessonNow();if(!l||directorBusy||answersIn(l.id)<2)return;const w=workOf(l.id);directorBusy=true;classStatus('');renderDiscussion(l,w);const done=showThinking($('assignmentChat'),'Director of Studies','assess');
+  const l=lessonNow();if(!l||directorBusy||answersIn(l.id)<repliesNeeded(l))return;const w=workOf(l.id);directorBusy=true;classStatus('');renderDiscussion(l,w);const done=showThinking($('assignmentChat'),'Director of Studies','assess');
   try{const d=await directorCall({task:'assess',...lessonContext(l),problem:'Give feedback on the student’s side of this discussion.',studentResponse:assessmentTranscript(w.history)});
     const result=RESULTS[d.result]?d.result:'DEVELOPING';w.feedback={text:d.answer,result,date:Date.now()};if(result!=='NOT_YET'&&study.done[l.id]?.result!=='SOLID')study.done[l.id]={result,date:Date.now()};}
   catch(e){classStatus(e.message,true);}
@@ -792,9 +1142,238 @@ document.getElementById('churchSearchBtn').onclick=()=>{const q=document.getElem
 const pageNames=['dashboard','bishop','director','classroom-chat-page','bishop-young-page','library','notes','research'];function routeFromHash(){let h=location.hash.replace(/^#/,'');if(h==='classroom')h='director';if(h==='bishops-office')h='bishop';if(h==='study-room')h='library';if(h==='journal')h='notes';return pageNames.includes(h)?h:'dashboard';}function showPage(name){const target=pageNames.includes(name)?name:'dashboard';document.querySelectorAll('.pageview').forEach(n=>n.classList.toggle('active-page',n.id==='dashboard'?target==='dashboard':n.dataset.page===target));document.querySelectorAll('[data-page-link]').forEach(a=>a.classList.toggle('active',a.dataset.pageLink===target));window.scrollTo({top:0,behavior:'instant'});}function navigate(name){history.pushState(null,'','#'+name);showPage(name);}document.querySelectorAll('[data-page-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigate(a.dataset.pageLink);}));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));window.addEventListener('hashchange',()=>showPage(routeFromHash()));window.addEventListener('popstate',()=>showPage(routeFromHash()));/* Every visit, refresh, and sign-in opens on Home. */history.replaceState(null,'',location.pathname+location.search);showPage('dashboard');startFresh('bishop');
 </script>
 
+<dialog class="privacy" id="privacyBox" aria-labelledby="privacyTitle">
+<h2 id="privacyTitle">How your information is handled</h2>
+<h3>What protects you</h3>
+<ul>
+<li><strong>Your password</strong> is handled by Google Firebase, a sign-in service. This app does not save it, and the person who runs the app cannot see it.</li>
+<li><strong>Your chats, journal, and lessons</strong> are saved to your account, so you see them on any device where you sign in. The app shows them only to someone signed in as you.</li>
+<li><strong>Everything travels</strong> over an encrypted connection.</li>
+<li><strong>Messages you send</strong> go to Cloudflare, whose AI writes the replies. Cloudflare says it <a href="https://developers.cloudflare.com/workers-ai/privacy/" target="_blank" rel="noopener noreferrer">does not use them to train AI and does not keep them</a> longer than it needs to answer, with limited exceptions.</li>
+<li><strong>Your journal</strong> is not sent to the AI. It is only stored.</li>
+</ul>
+<h3>What to know</h3>
+<ul>
+<li><strong>The person who runs this app</strong> can see your email address. Your saved writing is kept in the app’s online database, which that person manages and could open. Do not write anything here that you could not accept that person seeing.</li>
+<li>While you are signed in, a working copy is on this device, and someone using the device could read it. Signing out removes the copy once everything is saved to your account. On a shared computer, always sign out.</li>
+<li>No online service can promise perfect security. Use a password you do not use anywhere else.</li>
+<li>These chats are not confidential the way a talk with a real bishop, counselor, or lawyer may be. Leave out other people’s names, and do not enter account numbers or passwords.</li>
+<li><strong>No one is watching these chats.</strong> In an emergency in the United States, call 911. For a crisis, call or text 988.</li>
+</ul>
+<div id="privacyTools"><h3>Your choices</h3><p class="small syncnote"></p>
+<div class="actions"><button class="secondary" id="saveCopy" type="button">Save a copy</button><button class="secondary" id="eraseAll" type="button">Erase my chats, journal, and lessons</button><button class="secondary" id="deleteAccountOpen" type="button">Delete my account</button></div>
+<div id="deleteAccountBox" hidden><p>This permanently deletes your sign-in and everything saved to your account. It cannot be undone. Enter your password to confirm.</p><label for="deletePassword">Password</label><input id="deletePassword" type="password" autocomplete="current-password"><div class="actions"><button class="primary" id="deleteAccountGo" type="button">Delete my account for good</button><button class="secondary" id="deleteAccountStop" type="button">Keep my account</button></div></div>
+<p class="small" id="privacyStatus" role="status"></p></div>
+<div class="actions"><button class="primary" id="privacyClose" type="button">Close</button></div>
+</dialog>
+<script>
+(function(){
+const box=document.getElementById('privacyBox'),note=document.getElementById('privacyStatus');
+document.querySelectorAll('[data-privacy]').forEach(b=>b.addEventListener('click',()=>{note.textContent='';document.getElementById('deleteAccountBox').hidden=true;document.getElementById('deletePassword').value='';document.getElementById('privacyTools').hidden=!document.getElementById('appShell').offsetParent&&!document.querySelector('.topnav').offsetParent;box.showModal();box.scrollTop=0;}));
+document.getElementById('privacyClose').onclick=()=>box.close();
+document.getElementById('saveCopy').onclick=()=>{
+  const names={bishop:'The Bishop',history:'Church Historian',theology:'Restoration Theologian',apologist:'LDS Apologist',missionary:'Missionary',young:'Bishop Young'};
+  const out=['THE LAMP AND THE RECORD','Saved '+new Date().toLocaleString(),'','JOURNAL',''];
+  const entries=journalEntries(),chats=allChats();
+  if(!entries.length)out.push('No entries.','');
+  entries.forEach(e=>out.push((e.date||'')+'  '+(e.title||'Untitled'),e.body||'',''));
+  out.push('CONVERSATIONS','');if(!chats.length)out.push('No conversations.','');
+  chats.forEach(c=>{out.push('--- '+(names[c.kind]||c.kind)+' ---');(c.turns||[]).forEach(t=>out.push((t.role==='user'?'You: ':(names[c.kind]||'Reply')+': ')+t.content,''));});
+  const file=new File([out.join('\n')],'lamp-and-record-copy.txt',{type:'text/plain'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){navigator.share({files:[file]}).catch(()=>{});return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='lamp-and-record-copy.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  note.textContent='Your copy was sent to this device’s downloads. Lesson discussions are not included.';
+};
+const tools=['saveCopy','eraseAll','deleteAccountOpen','deleteAccountGo','deleteAccountStop'].map(id=>document.getElementById(id)),lock=v=>tools.forEach(b=>b.disabled=v);
+document.getElementById('eraseAll').onclick=async()=>{
+  if(!confirm('Erase all your saved chats, journal entries, and lesson progress from your account and every device? This cannot be undone.'))return;
+  lock(true);note.textContent='Erasing…';
+  if(await accountSync.eraseAll())location.reload();else{lock(false);note.textContent='Not everything could be erased yet. Check your connection and try again.';}
+};
+const del=document.getElementById('deleteAccountBox'),pass=document.getElementById('deletePassword');
+document.getElementById('deleteAccountOpen').onclick=()=>{del.hidden=false;pass.focus();};
+document.getElementById('deleteAccountStop').onclick=()=>{del.hidden=true;pass.value='';note.textContent='';};
+document.getElementById('deleteAccountGo').onclick=async()=>{
+  if(!pass.value){note.textContent='Enter your password to confirm.';return;}
+  lock(true);note.textContent='Deleting your account…';
+  try{await window.deleteLampAccount(pass.value);location.reload();}catch(e){lock(false);pass.value='';note.textContent=e.message;}
+};
+})();
+</script>
+<script>
+// ---- Saving to the account. This device keeps a working copy; the account keeps the lasting one.
+const accountSync=(function(){
+const KEY='lamp-record-sync-v1',LESSON_IDS=new Set(LESSONS.map(l=>l.id));
+let tokenFor=null,running=null,stopped=true,failures=0,nextTry=0,lastSeen='',lastChange=0,waitingSince=0,lastPull=0,allSaved=false;
+const say=text=>document.querySelectorAll('.syncnote').forEach(n=>{if(n.textContent!==text)n.textContent=text;});
+const read=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.known)return{cursor:s.cursor||0,known:s.known,drop:s.drop||[]};}catch{}return{cursor:0,known:{},drop:[]};};
+const write=s=>localStorage.setItem(KEY,JSON.stringify(s));
+function mark(text){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)+'.'+text.length;}
+const lessonHas=id=>{const w=study.work[id];return Boolean(study.done[id]||(w&&(w.step||w.feedback||(w.history||[]).length||Object.keys(w.quiz||{}).length)));};
+const lessonText=id=>JSON.stringify({done:study.done[id]||null,work:study.work[id]||null});
+// null means the browser lost this list; an empty list means the person emptied it.
+function rawList(key){const raw=localStorage.getItem(key);if(raw===null)return null;const x=JSON.parse(raw);if(!Array.isArray(x))throw Error('unreadable');return x;}
+function here(){
+  const out=new Map(),lost=[];
+  const chats=rawList(CHATS_KEY),journal=rawList(JOURNAL_KEY);
+  if(chats)allChats().forEach(c=>out.set('chat:'+c.id,JSON.stringify(c)));else lost.push('chat:');
+  if(journal)journalEntries().forEach(e=>out.set('journal:'+e.id,JSON.stringify(e)));else lost.push('journal:');
+  [...LESSON_IDS].filter(lessonHas).forEach(id=>out.set('lesson:'+id,lessonText(id)));
+  return{out,lost};
+}
+const put=(key,ok)=>{if(!ok)throw Error('space');};
+const split=id=>[id.slice(0,id.indexOf(':')),id.slice(id.indexOf(':')+1)];
+const touched=new Set();
+function store(id,value){
+  const[kind,key]=split(id);touched.add(id);
+  if(kind==='chat')put(id,writeChats([...allChats().filter(c=>c.id!==key),...(value?[value]:[])]));
+  else if(kind==='journal')put(id,writeJournal([...(value?[value]:[]),...journalEntries().filter(e=>e.id!==key)]));
+  else if(LESSON_IDS.has(key)){
+    if(value?.done)study.done[key]=value.done;else delete study.done[key];
+    if(value?.work)study.work[key]=value.work;else delete study.work[key];
+    localStorage.setItem(CLASS_KEY,JSON.stringify(study));
+  }
+}
+const asIs=(kind,v)=>kind==='chat'?v&&v.id&&v.kind&&Array.isArray(v.turns):kind==='journal'?v&&v.id&&typeof v.body==='string':Boolean(v&&typeof v==='object');
+const startsWith=(long,short)=>short.every((t,i)=>long[i]&&long[i].role===t.role&&long[i].content===t.content);
+// Both sides changed. Keep the fuller one, and when they truly differ keep both.
+function combine(id,mine,theirs){
+  const[kind,key]=split(id);
+  if(kind==='lesson'){
+    const a=mine.work,b=theirs.work,done=[mine.done,theirs.done].filter(Boolean).sort((x,y)=>(y.result==='SOLID')-(x.result==='SOLID')||(y.date||0)-(x.date||0))[0]||null;
+    const size=w=>w?(w.history||[]).length*100+(w.feedback?50:0)+Object.keys(w.quiz||{}).length*5+(w.step||0):-1;
+    store(id,{done,work:size(a)>=size(b)?a:b});return;
+  }
+  if(kind==='chat'){
+    if(startsWith(mine.turns,theirs.turns))return;
+    if(startsWith(theirs.turns,mine.turns)){store(id,theirs);return;}
+    const copy={...mine,id:makeId()};store('chat:'+copy.id,copy);if(currentChat[mine.kind]===key)currentChat[mine.kind]=copy.id;store(id,theirs);return;
+  }
+  if(mine.title===theirs.title&&mine.date===theirs.date&&(mine.body.startsWith(theirs.body)||theirs.body.startsWith(mine.body))){if(theirs.body.length>mine.body.length)store(id,theirs);return;}
+  const copy={...mine,id:makeId(),title:(mine.title||'Untitled')+' (other version)'};
+  store('journal:'+copy.id,copy);if(journalId===key){journalId=copy.id;jTitle.value=copy.title;}store(id,theirs);
+}
+function take(change,state){
+  const id=change.id,[kind]=split(id),known=state.known[id];
+  if(known&&change.seq<=known.seq)return;
+  const text=here().out.get(id),changed=text===undefined?Boolean(known&&known.h):!known||mark(text)!==known.h;
+  if(change.deleted){
+    if(text!==undefined&&changed&&known){state.known[id]={h:'',seq:change.seq};return;}
+    if(text!==undefined)store(id,null);
+    delete state.known[id];return;
+  }
+  let theirs;try{theirs=JSON.parse(change.data);}catch{return;}
+  if(!asIs(kind,theirs))return;
+  if(kind==='lesson'&&!LESSON_IDS.has(split(id)[1]))return;
+  if(text===undefined||!changed||text===change.data)store(id,theirs);else combine(id,JSON.parse(text),theirs);
+  // Compared with this mark, anything still different here is sent back up.
+  state.known[id]={h:mark(change.data),seq:change.seq};
+}
+const busyNow=()=>directorBusy||Object.values(chatUI).some(u=>u.busy());
+function show(){
+  if(!touched.size)return;const ids=[...touched];touched.clear();
+  if(ids.some(i=>i.startsWith('chat:')))for(const kind of Object.keys(chatUI)){
+    const open=currentChat[kind];
+    if(open&&ids.includes('chat:'+open)){const c=allChats().find(x=>x.id===open);if(c)chatUI[kind].show(c);else{currentChat[kind]=null;chatUI[kind].show({turns:[]});}}
+    else if(!open)chatUI[kind].show({turns:[]});
+    renderSaved(kind);
+  }
+  if(ids.some(i=>i.startsWith('journal:'))){if(journalId&&ids.includes('journal:'+journalId)&&jBody.value!==journalEntries().find(e=>e.id===journalId)?.body)openEntry(journalId);else renderJournal();}
+  if(ids.some(i=>i.startsWith('lesson:'))){if(!$('courseHome').classList.contains('hidden'))renderCourses();else if(ids.includes('lesson:'+study.active))renderLesson();}
+}
+async function post(path,body,again=true){
+  const token=await tokenFor(!again);if(!token)throw Error('signed_out');
+  const text=JSON.stringify({...body,idToken:token});
+  const r=await fetch(WORKER_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:text,keepalive:text.length<60000});
+  if(r.status===401&&again)return post(path,body,false);
+  const d=await r.json().catch(()=>({}));if(!r.ok){const e=Error(d.code||'http_'+r.status);e.item=d.id;throw e;}return d;
+}
+async function work(){
+  const state=read();
+  {const{lost}=here();for(const prefix of lost){let gone=false;for(const id of Object.keys(state.known))if(id.startsWith(prefix)){delete state.known[id];gone=true;}if(gone)state.cursor=0;}
+   if(lost.includes('chat:'))put('',writeChats([]));if(lost.includes('journal:'))put('',writeJournal([]));}
+  for(let round=0;round<400;round++){
+    const d=await post('/sync',{since:state.cursor});
+    if(stopped)return;
+    if(busyNow())throw Error('busy');
+    for(const c of d.changes){take(c,state);state.cursor=Math.max(state.cursor,c.seq);}
+    write(state);show();
+    if(!d.more)break;
+  }
+  lastPull=Date.now();
+  // Send what is new or different here, in small groups.
+  const{out}=here(),send=[],tooBig=[];
+  for(const[id,text]of out){const k=state.known[id],h=mark(text);if(k&&k.h===h)continue;if(text.length>850000){tooBig.push(id);continue;}send.push({id,data:text,deleted:false,base:k?.seq||0,h});}
+  for(const[id,k]of Object.entries(state.known))if(!out.has(id)&&(!id.startsWith('lesson:')||state.drop.includes(id)))send.push({id,data:'',deleted:true,base:k.seq,h:null});
+  let missed=tooBig.length;
+  while(send.length){
+    const group=[];let size=0;
+    while(send.length&&group.length<20&&(!group.length||size+send[0].data.length<180000)){const x=send.shift();size+=x.data.length;group.push(x);}
+    const d=await post('/sync',{pull:false,items:group.map(({id,data,deleted,base})=>({id,data,deleted,base}))});
+    if(stopped)return;
+    for(const x of group){const seq=d.saved[x.id];if(!seq){missed++;continue;}if(x.deleted){delete state.known[x.id];state.drop=state.drop.filter(i=>i!==x.id);}else state.known[x.id]={h:x.h,seq};}
+    write(state);
+  }
+  allSaved=!missed;
+  if(missed&&!tooBig.length)throw Error('newer');
+  say(tooBig.length?'One item is too large to save to your account. It is saved on this device only.':'Saved to your account.');
+}
+function run(){
+  if(stopped||!tokenFor)return Promise.resolve(false);
+  if(running)return running;
+  const go=async()=>{try{await work();failures=0;nextTry=0;return allSaved;}
+    catch(e){allSaved=false;if(e.message==='busy'||e.message==='newer'){nextTry=Date.now()+1500;return false;}
+      failures++;nextTry=Date.now()+Math.min(120000,4000*2**Math.min(failures,5));
+      say(e.message==='space'?'This device is out of space, so it may not show everything in your account.':e.message==='full'?'Your account is full. New writing is saved on this device only. Deleting old conversations frees up space.':'Not saved to your account yet. It is safe on this device, and the app will keep trying.');return false;}};
+  running=(navigator.locks?navigator.locks.request('lamp-record-sync',go):go()).finally(()=>{running=null;});
+  return running;
+}
+const snapshot=()=>[CHATS_KEY,JOURNAL_KEY,CLASS_KEY].map(k=>{const v=localStorage.getItem(k);return v===null?'-':mark(v);}).join('|');
+function tick(){
+  if(stopped||busyNow())return;const now=Date.now(),seen=snapshot();
+  if(seen!==lastSeen){lastSeen=seen;lastChange=now;waitingSince=waitingSince||now;return;}
+  if(now<nextTry)return;
+  if(waitingSince&&(now-lastChange>2500||now-waitingSince>20000)){waitingSince=0;run().then(()=>{lastSeen=snapshot();});}
+  else if(nextTry||(document.visibilityState==='visible'&&now-lastPull>60000))run();
+}
+document.addEventListener('visibilitychange',()=>{if(!stopped){if(document.visibilityState==='hidden'&&!waitingSince&&lastSeen===snapshot())return;run();}});
+window.addEventListener('online',()=>{nextTry=0;run();});
+// Another tab changed the lessons, so do not overwrite them from this one.
+window.addEventListener('storage',e=>{if(e.key!==CLASS_KEY||!e.newValue||directorBusy)return;try{const x=JSON.parse(e.newValue);study={...study,done:x.done||{},work:x.work||{}};if(!$('courseHome').classList.contains('hidden'))renderCourses();else renderLesson();}catch{}});
+setInterval(tick,1500);
+return{
+  start(getToken){tokenFor=getToken;stopped=false;say('Checking your account…');lastSeen=snapshot();return run();},
+  // Waits for a run that includes everything written so far.
+  async finish(ms=8000){const all=(async()=>{if(running)await running;for(let i=0;i<3;i++)if(await run())return true;return false;})();return Promise.race([all,new Promise(r=>setTimeout(()=>r(false),ms))]);},
+  stop(){stopped=true;},
+  async eraseAll(){
+    if(busyNow()||!await this.finish(20000))return false;
+    const s=read();s.drop=Object.keys(s.known).filter(i=>i.startsWith('lesson:'));write(s);
+    writeChats([]);writeJournal([]);study={level:study.level,active:null,done:{},work:{}};localStorage.setItem(CLASS_KEY,JSON.stringify(study));
+    return this.finish(20000);
+  },
+  deleteStored:()=>post('/account/delete',{}),
+  token:force=>tokenFor?tokenFor(force):Promise.resolve(null)
+};
+})();
+</script>
+<script>
+// ---- Home screen help, shown only on phones and tablets that have not added the app yet.
+(function(){
+const box=document.getElementById('installBox'),steps=document.getElementById('installSteps');
+const added=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),android=/Android/.test(navigator.userAgent);
+if(added||(!apple&&!android))return;
+steps.innerHTML=(apple?'<ol><li>Open this page in <strong>Safari</strong>.</li><li>Tap the <strong>Share</strong> button (a square with an arrow pointing up). You may need to tap the three dots first.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li></ol>':'<ol><li>Open this page in <strong>Chrome</strong> and tap the three dots.</li><li>Tap <strong>Add to Home screen</strong>, then <strong>Install</strong>.</li></ol>')+'<p>You may need to sign in once more the first time you open it from the icon.</p>';
+box.hidden=false;
+let ask=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;const b=document.createElement('button');b.type='button';b.className='primary';b.textContent='Add it now';b.onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;box.hidden=true;};steps.replaceChildren(b);});
+window.addEventListener('appinstalled',()=>{box.hidden=true;});
+})();
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, EmailAuthProvider, reauthenticateWithCredential, deleteUser } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
 
 const firebaseConfig = {
@@ -832,7 +1411,7 @@ function setBusy(value){[signInBtn,createBtn,resetBtn,signOutBtn].forEach(x=>{if
 function getEmail(){const email=emailField.value.trim();if(!email){status("Enter your email address.",true);emailField.focus();return null;}return email;}
 // Study data on this device is kept separate for each account.
 const OWNER_KEY="lamp-record-owner";
-const STUDY_KEYS=["lamp-record-director-v5","lamp-record-saved-chats-v1","lamp-record-journal-v1","lamp-record-bishop-v9-clean","lamp-record-bishop-history-v9-clean","lamp-record-director-v4-clean","lamp-record-history-v9-clean","lamp-record-theology-v9-clean","lamp-record-apologist-v9-clean","lamp-record-young-v9-clean","lds-answer-personal-notes-v1"];
+const STUDY_KEYS=["lamp-record-sync-v1","lamp-record-director-v5","lamp-record-saved-chats-v1","lamp-record-journal-v1","lamp-record-bishop-v9-clean","lamp-record-bishop-history-v9-clean","lamp-record-director-v4-clean","lamp-record-history-v9-clean","lamp-record-theology-v9-clean","lamp-record-apologist-v9-clean","lamp-record-young-v9-clean","lds-answer-personal-notes-v1"];
 const accountKey=(uid,key)=>"lamp-record-account:"+uid+":"+key;
 function putAway(uid){
  for(const key of STUDY_KEYS){
@@ -863,6 +1442,15 @@ function switchAccount(uid){
  const restored=uid?bringBack(uid):false;
  return Boolean(owner)||restored;
 }
+function clearThisDevice(){accountSync.stop();for(const key of [...STUDY_KEYS,OWNER_KEY])localStorage.removeItem(key);}
+window.deleteLampAccount=async password=>{
+ const user=auth?.currentUser;if(!user)throw Error("Please sign in again first.");
+ try{await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,password));}catch(error){throw Error(friendly(error)==="The email address or password is incorrect."||error?.code==="auth/wrong-password"?"That password is not right.":friendly(error));}
+ await accountSync.finish(4000);accountSync.stop();
+ try{await accountSync.deleteStored();}catch{location.reload();throw Error("Your saved writing could not be deleted. Nothing was changed. Please try again.");}
+ clearThisDevice();
+ try{await deleteUser(user);}catch(error){throw Error("Your saved writing was deleted, but the sign-in could not be removed. Refresh the page and try again.");}
+};
 let auth;
 try{
  const app=initializeApp(firebaseConfig);
@@ -905,8 +1493,10 @@ resetBtn.addEventListener("click",async()=>{
  catch(error){status(friendly(error),true);}finally{setBusy(false);}
 });
 signOutBtn.addEventListener("click",async()=>{
- if(!auth)return;setBusy(true);
- try{await signOut(auth);}catch(error){status(friendly(error),true);}finally{setBusy(false);}
+ if(!auth)return;setBusy(true);signOutBtn.textContent="Saving…";
+ // Once everything is in the account, nothing needs to stay on this device.
+ if(await accountSync.finish())clearThisDevice();
+ try{await signOut(auth);}catch(error){location.reload();}
 });
 if(auth){
  let shownUid=null;
@@ -916,6 +1506,7 @@ if(auth){
   if(shownUid&&shownUid!==user?.uid){try{switchAccount(user?user.uid:null);}catch(error){console.error(error);}location.reload();return;}
   try{if(switchAccount(user?user.uid:null)){location.reload();return;}}catch(error){console.error("Could not switch study data between accounts:",error);}
   shownUid=user?user.uid:null;
+  if(user)accountSync.start(force=>auth.currentUser?auth.currentUser.getIdToken(Boolean(force)):Promise.resolve(null));
   loginScreen.classList.toggle("hidden",signedIn);
   appShell.classList.toggle("hidden",!signedIn);
   if(!signedIn){document.getElementById("loginFields").classList.remove("hidden");status("Sign in to continue, or create your account.");}
