@@ -193,6 +193,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
 .specialist-grid[data-show=history] [data-specialist=history],.specialist-grid[data-show=theology] [data-specialist=theology],.specialist-grid[data-show=apologist] [data-specialist=apologist],.specialist-grid[data-show=missionary] [data-specialist=missionary]{display:block}
 }
 .vaultcode{font:700 19px/1.6 ui-monospace,Menlo,monospace;background:#f2eee3;border:1px solid var(--gold);padding:12px;text-align:center;letter-spacing:.5px;user-select:all}.vaultcheck{display:flex;gap:10px;align-items:center;margin:14px 0 0}.privacy .vaultcheck input{width:22px;height:22px;min-height:0;margin:0;flex:none}
+.reading-group{font:700 16px Georgia,serif;color:var(--navy);margin:14px 0 6px}.reading-group:first-child{margin-top:0}
 .install{margin-top:14px;background:#fffefa;color:var(--ink);border-top:4px solid var(--gold);padding:4px 18px 12px}.install[hidden]{display:none}.install summary{padding:10px 0;font-weight:700;color:var(--navy);cursor:pointer}.install ol{margin:0;padding-left:20px;font-size:15px}.install p{font-size:14px;margin:8px 0 0;color:var(--muted)}
 .privacy input{width:100%;margin-bottom:8px;min-height:46px;padding:10px 12px;border:1px solid #bdcbd4;font:inherit;font-size:16px}#deleteAccountBox{margin-top:14px}.syncnote{color:var(--muted)}
 .linkish{background:none;border:0;padding:8px 0;color:var(--navy);text-decoration:underline;font:inherit;cursor:pointer}
@@ -263,7 +264,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
 <div class="actions"><button class="primary sendkey" id="submit" type="button">Send</button><span class="keyhint">Press Return to send · Shift+Return for a new line</span><button class="secondary" id="new">New conversation</button><span class="small counter" id="counter">0 / 1,500</span></div>
 <div class="status" id="status" aria-live="polite"></div>
 </div>
-<section class="panel" style="margin-top:18px;background:#fbfaf5"><h2 style="font-size:21px">Scripture to Read &amp; Reflect On</h2><p class="small">Every scripture the Bishop mentions in this conversation is collected here.</p><div id="passages" class="reading-list" aria-live="polite"><div class="reading-empty">Scriptures the Bishop mentions will collect here.</div></div></section><section class="sources-panel" id="sources" aria-live="polite"><h3>Sources for this response</h3></section>
+<section class="panel" style="margin-top:18px;background:#fbfaf5"><h2 style="font-size:21px">Scriptures and Resources to Read &amp; Reflect On</h2><p class="small">Every scripture and talk from this conversation is collected here, with a link to read it.</p><div id="passages" class="reading-list" aria-live="polite"><div class="reading-empty">Scriptures and talks will collect here as you talk.</div></div></section>
 <div class="notice">Each visit starts a fresh conversation. Earlier ones are saved under Past conversations until you delete them. They are locked and saved to your account, so you can pick them up on another device and only you can open them. This is an independent, unofficial resource—not an actual bishop or Church authority. The Bishop uses a measured, pragmatic, polished, evidence-minded voice; it does not imitate a real public figure.</div>
 </section>
 
@@ -477,10 +478,20 @@ function appendFormattedText(parent,value){
 const GROUNDING={checked:'The key facts here came from the official page listed under Sources.',linked:'Related sources are listed below.'};
 function addBubble(container,who,text,kind='ai',grounding=''){const b=el('div','bubble '+kind);b.append(whoLabel(who));const content=el('div','bubble-content');if(kind==='ai')appendFormattedText(content,text);else content.textContent=normalizeAssistantText(text);b.append(content);if(kind==='ai'&&GROUNDING[grounding])b.append(el('span','grounding',GROUNDING[grounding]));container.append(b);}
 function renderSources(items,targetId='sources'){const box=document.getElementById(targetId);if(!box)return;box.replaceChildren();box.append(el('h3','', 'Sources for this response'));if(!Array.isArray(items)||!items.length){box.append(el('p','small','No library source matched this response.'));return;}items.forEach(x=>{const d=el('article','sourceitem');d.append(el('strong','',x.title||'Source'));d.append(el('p','',[x.author,x.date].filter(Boolean).join(' · ')));d.append(el('p','',x.why||x.description||''));if(x.url){const a=el('a','');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open original source ↗';d.append(a)}box.append(d)});}
-function renderPassages(){passagesBox.replaceChildren();if(!conversationPassages.length){passagesBox.append(el('div','reading-empty','Scriptures the Bishop mentions will collect here.'));return;}conversationPassages.forEach(p=>{const d=el('article','passage');d.append(el('strong','',p.reference));d.append(el('p','',p.summary||'Suggested reading for this conversation.'));if(p.question)d.append(el('p','small','Reflect: '+p.question));const a=el('a','');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open official scripture ↗';d.append(a);passagesBox.append(d)});}
+function renderPassages(){
+  passagesBox.replaceChildren();const talks=bishopSources.filter(x=>x?.url&&x?.title);
+  if(!conversationPassages.length&&!talks.length){passagesBox.append(el('div','reading-empty','Scriptures and talks will collect here as you talk.'));return;}
+  const link=(d,url,text)=>{const a=el('a','',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';d.append(a);};
+  if(conversationPassages.length)passagesBox.append(el('h3','reading-group','Scriptures'));
+  conversationPassages.forEach(p=>{const d=el('article','passage');d.append(el('strong','',p.reference),el('p','',p.summary||'Suggested reading for this conversation.'));if(p.question)d.append(el('p','small','Reflect: '+p.question));link(d,p.url,'Read this chapter ↗');passagesBox.append(d);});
+  if(talks.length)passagesBox.append(el('h3','reading-group','Talks and resources'));
+  talks.forEach(x=>{const d=el('article','passage');d.append(el('strong','',x.title),el('p','small',[x.author,x.date].filter(Boolean).join(' · ')));if(x.why||x.description)d.append(el('p','',x.why||x.description));link(d,x.url,'Read or watch ↗');passagesBox.append(d);});
+}
+// Resources stay in the list for the whole conversation, newest first.
+function addConversationSources(items){const fresh=(Array.isArray(items)?items:[]).filter(x=>x?.url&&x?.title);bishopSources=[...fresh,...bishopSources.filter(o=>!fresh.some(n=>n.url===o.url))].slice(0,40);renderPassages();}
 function addConversationPassages(items){for(const p of (Array.isArray(items)?items:[])){if(!p?.reference||!p?.url)continue;const key=p.reference.toLowerCase();const old=conversationPassages.find(x=>x.reference.toLowerCase()===key);if(old){if(p.summary&&!old.summary)old.summary=p.summary;if(p.question&&!old.question)old.question=p.question;}else conversationPassages.push({id:p.id,reference:p.reference,summary:p.summary||'',question:p.question||'',url:p.url});}renderPassages();}
 const BISHOP_GREETING="I'm here. What would you like to work through today?";
-chatUI.bishop={busy:()=>busy,show(c){turns=[...c.turns];conversationPassages=[...(c.passages||[])];bishopSources=c.sources||[];chat.replaceChildren();if(!turns.length){addBubble(chat,'Bishop’s Office',BISHOP_GREETING);addResume(chat,'bishop');}turns.forEach(t=>addBubble(chat,t.role==='user'?'You':'The Bishop',t.content,t.role==='user'?'user':'ai',t.grounding));renderPassages();renderSources(bishopSources);statusBox.textContent='';statusBox.className='status';if(!turns.length){problem.value='';problem.dispatchEvent(new Event('input'));}}};
+chatUI.bishop={busy:()=>busy,show(c){turns=[...c.turns];conversationPassages=[...(c.passages||[])];bishopSources=c.sources||[];chat.replaceChildren();if(!turns.length){addBubble(chat,'Bishop’s Office',BISHOP_GREETING);addResume(chat,'bishop');}turns.forEach(t=>addBubble(chat,t.role==='user'?'You':'The Bishop',t.content,t.role==='user'?'user':'ai',t.grounding));renderPassages();statusBox.textContent='';statusBox.className='status';if(!turns.length){problem.value='';problem.dispatchEvent(new Event('input'));}}};
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
 problem.addEventListener('input',()=>document.getElementById('counter').textContent=problem.value.length+' / 1,500');
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{problem.value=b.dataset.q;problem.dispatchEvent(new Event('input'));problem.focus()});
@@ -494,7 +505,7 @@ async function sendBishop(){
     const r=await callWorker({task:'counsel',problem:q,history:sendableHistory(turns.slice(0,-1)),mode});
     const d=await r.json();if(!r.ok)throw Error(d.error||'The AI service is unavailable.');
     done();addBubble(chat,'The Bishop',d.answer,'ai',d.grounding);turns.push({role:'assistant',content:d.answer,grounding:d.grounding});
-    bishopSources=d.sources||[];renderSources(bishopSources);
+    addConversationSources(d.sources);
     await catalogReady;addConversationPassages([...(d.passages||[]),...scripturesIn(d.answer)]);
     if(!saveBishop()){statusBox.className='status error';statusBox.textContent=SAVE_FAILED;}
   }catch(e){done();if(turns[turns.length-1]?.role==='user'){turns.pop();chat.lastElementChild?.remove();problem.value=q;problem.dispatchEvent(new Event('input'));}saveBishop();statusBox.className='status error';statusBox.textContent=(e.message||'Connection error')+' Your message has been restored.';}
