@@ -167,7 +167,7 @@ header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.h
     <h1>The Lamp and<br>the Record</h1>
     <p class="login-lede">Faith illuminated. History examined.</p>
     <div class="login-rule"></div>
-    <div id="loginFields">
+    <div id="loginFields" class="hidden">
       <label for="authEmail">Email address</label>
       <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
       <label for="authPassword">Password</label>
@@ -538,7 +538,7 @@ read:[{ref:'Luke 15',note:'Verses 11–32. What does the father do before the so
 check:[{q:'Which statement fits the lesson’s definition of grace?',o:['Help God gives once we have earned it','Pardon and strength given because of Christ','God’s decision to overlook sin'],a:1,why:'Grace both forgives and gives power to change.'},{q:'Why compare 2 Nephi 25:23 with 2 Nephi 10:24?',o:['Because related passages limit how one phrase can be read','Because one of them is a mistake','Because the later verse cancels the earlier one'],a:0,why:'Reading passages together guards against building a doctrine on one phrase.'},{q:'Which response sounds like shame and not guilt?',o:['“I lied to her and I need to tell her.”','“I wish I had acted differently.”','“I’m just a bad person, so why try?”'],a:2,why:'Shame speaks about what I am and tends to end effort.'}],
 ask1:'Using the story in Luke 15, explain to someone who feels too far gone how grace and repentance work together.',
 ask2:'Which reading of “after all we can do” is stronger? Make your case from the text, and state the best objection to it.',
-keys:'Grace is unearned, and it both pardons and enables. Effort is a response to grace and how change happens, not a payment. In Luke 15 the father runs to meet the son before he finishes. Guilt can lead to repair, while shame leads to hiding. Compare 2 Nephi 25:23 with 10:24 and Moroni 10:32-33.'}]},
+keys:'Grace is unearned, and it both pardons and enables. Effort is a response to grace and how change happens, not a payment. In Luke 15 the son plans to ask to be a hired servant (verses 18-19), but the father runs to him first, and in verse 21 the son never gets as far as that request. Guilt can lead to repair, while shame leads to hiding. Compare 2 Nephi 25:23 with 10:24 and Moroni 10:32-33.'}]},
 {id:'publiclife',title:'Faith, Character, and Public Life',lessons:[
 {id:'p1',title:'Religious Conviction and Civic Duty',question:'How can a believer act on conviction in a country shared with people who disagree?',minutes:25,
 learn:['Every believer in public life faces two pressures: to hide faith so as not to offend, or to use the law to require it. Latter-day Saint scripture gives reasons to resist both.',
@@ -879,8 +879,10 @@ try{
  }
  auth=getAuth(app);
  [signInBtn,createBtn,resetBtn].forEach(x=>x.disabled=false);
- status("Sign in to continue, or create your account.");
-}catch(error){console.error(error);status("Firebase sign-in could not start. Please reload or contact the site administrator.",true);}
+ status("Checking whether you are signed in…");
+ // The form appears once the check is done, or after a few seconds if it is slow.
+ setTimeout(()=>document.getElementById("loginFields").classList.remove("hidden"),4000);
+}catch(error){console.error(error);document.getElementById("loginFields").classList.remove("hidden");status("Firebase sign-in could not start. Please reload or contact the site administrator.",true);}
 
 signInBtn.addEventListener("click",async()=>{
  if(!auth)return;const email=getEmail();if(!email)return;
@@ -916,7 +918,7 @@ if(auth){
   shownUid=user?user.uid:null;
   loginScreen.classList.toggle("hidden",signedIn);
   appShell.classList.toggle("hidden",!signedIn);
-  if(!signedIn)status("Sign in to continue, or create your account.");
+  if(!signedIn){document.getElementById("loginFields").classList.remove("hidden");status("Sign in to continue, or create your account.");}
  });
 }
 </script>
